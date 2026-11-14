@@ -6,7 +6,7 @@ type: "c"
 place: "IEEE NFV-SDN 2026"
 date: "2026/10/02"
 # status: "a"
-# award: "Best Poster Award"
+award: "Best Paper Award"
 # pdf: "https://dl.acm.org/doi/pdf/10.1145/3744969.3748419"
 # link: "https://dl.acm.org/doi/10.1145/3744969.3748419"
 bibtex: |
