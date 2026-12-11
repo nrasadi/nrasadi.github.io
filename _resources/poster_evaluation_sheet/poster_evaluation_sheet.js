@@ -754,7 +754,7 @@
         y += 8;
 
         W.font(10.5, true);
-        doc.text('Notes and feedback for the student', M, y);
+        doc.text('Notes', M, y);
         y += 8;
         doc.setDrawColor(190);
         doc.setLineWidth(0.2);
