@@ -244,23 +244,44 @@
     z-index: 9999;
 }
 
-@media (max-width: 600px) {
-    .criterion {
-        grid-template-columns: 1fr;
-    }
-    .rating {
-        justify-content: space-between;
-    }
-    .rating span {
-        width: 2.6em;
-        height: 2.6em;
-    }
+/* Touch: no gray or blue flash on tap, no double-tap zoom delay */
+.rating label,
+.rating span,
+.pe-nominate,
+#evaluationForm button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
+/* Phones */
 @media (max-width: 600px) {
+    /* This stylesheet loads on this page only, so the site padding can shrink here. */
+    #main-content {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+    #main-content > .box {
+        padding: 4px !important;
+    }
+    #evaluationForm.w3-padding {
+        padding: 8px 2px !important;
+    }
+    #evaluationForm h1 {
+        font-size: 1.6em;
+        margin: .2em 0 .5em;
+    }
+    /* iOS zooms into fields with a font smaller than 16px */
+    #evaluationForm input,
+    #evaluationForm textarea {
+        font-size: 16px;
+    }
+    .pe-intro {
+        padding: 0 8px;
+        font-size: .95em;
+    }
     .pe-guide {
-        margin-left: 0;
-        margin-right: 0;
+        margin: .5em 8px 1.2em;
+        padding: .4em .7em;
     }
     .pe-guide-table,
     .pe-guide-table tbody,
@@ -268,8 +289,38 @@
     .pe-guide-table td {
         display: block;
     }
+    .pe-guide-table td {
+        padding: .2em 0;
+    }
     .pe-guide-table td:first-child {
         white-space: normal;
-        padding-bottom: 0;
+        padding-top: .6em;
+    }
+    .poster-card-head {
+        padding: 0 8px;
+    }
+    .criterion {
+        grid-template-columns: 1fr;
+        padding: .7em 8px;
+    }
+    .rating {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+    }
+    .rating span {
+        width: 100%;
+        height: 2.9em;
+        box-sizing: border-box;
+        font-size: 1.1em;
+    }
+    .pe-paper {
+        margin: 1.5em 8px .5em;
+    }
+    #notification {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        text-align: center;
     }
 }

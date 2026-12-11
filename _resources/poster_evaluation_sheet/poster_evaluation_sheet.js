@@ -341,12 +341,32 @@
             }))
         };
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        deliver(blob, `poster_evaluation_${slug(state.evaluator)}.json`);
+    });
+
+    // Phones get the share sheet (Save to Files, Mail, ...), where plain downloads often fail.
+    // Everything else, and any failed share, falls back to a normal download.
+    async function deliver(blob, name) {
+        const isPhone = window.matchMedia('(pointer: coarse)').matches;
+        if (isPhone && navigator.canShare && typeof File === 'function') {
+            const file = new File([blob], name, { type: blob.type });
+            if (navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({ files: [file], title: name });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+        }
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `poster_evaluation_${slug(state.evaluator)}.json`;
+        link.download = name;
+        document.body.appendChild(link);
         link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    });
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    }
 
     document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importJSON').click());
     document.getElementById('importJSON').addEventListener('change', e => {
@@ -662,7 +682,7 @@
             });
 
             pdfFooters(W, true);
-            doc.save(`poster_evaluation_${slug(state.evaluator)}_${state.date || today()}.pdf`);
+            await deliver(doc.output('blob'), `poster_evaluation_${slug(state.evaluator)}_${state.date || today()}.pdf`);
         } catch (err) {
             console.error(err);
             showNotification('The PDF could not be created. Please check your connection and try again.');
@@ -829,7 +849,7 @@
                 W.font(7.5, false, 110);
                 doc.text(scaleLegend(), M, W.pageH - 9);
             }
-            doc.save('poster_evaluation_paper_form.pdf');
+            await deliver(doc.output('blob'), 'poster_evaluation_paper_form.pdf');
         } catch (err) {
             console.error(err);
             showNotification('The PDF could not be created. Please check your connection and try again.');
@@ -846,5 +866,13 @@
     renderGuide();
     renderGlobals();
     renderCards();
-    if (!state.evaluator) document.getElementById('guide').open = true;
+    // On wide screens, show the guide to new evaluators. On phones it would push the cards far down.
+    if (!state.evaluator && window.matchMedia('(min-width: 601px)').matches) {
+        document.getElementById('guide').open = true;
+    }
+    // Load the PDF library early, so that the export runs right after the tap. Phones only allow
+    // the share sheet shortly after a tap.
+    const preload = () => { ensurePdf().catch(() => {}); };
+    form.addEventListener('focusin', preload, { once: true });
+    form.addEventListener('pointerdown', preload, { once: true });
 })();
