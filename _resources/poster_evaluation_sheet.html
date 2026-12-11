@@ -1,0 +1,126 @@
+---
+layout: full_width
+title: ""
+app_stylesheet: /resources/poster_evaluation_sheet/poster_evaluation_sheet.css
+app_stylesheet_version: 1
+---
+
+<form id="evaluationForm" class="w3-container w3-card-4 w3-padding w3-mobile" autocomplete="off" onsubmit="return false;">
+    <div class="w3-row">
+        <div class="w3-col s2 m1 w3-right" style="display: flex; justify-content: center; align-items: center;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Logo_of_the_Technical_University_of_Munich.svg" alt="TUM Logo" style="max-width: 4em; height: auto;" class="w3-margin-top" id="tumLogo" crossorigin="anonymous">
+        </div>
+    </div>
+    <div class="w3-row">
+        <div class="w3-col s12 w3-center">
+            <h1>Poster Session Evaluation Form</h1>
+        </div>
+    </div>
+
+    <p class="pe-intro">
+        Fill in one card per poster while you visit the posters. Each student presents a paper written by other authors,
+        so we grade how well they understood, explained, and judged that paper, not the research itself.
+        Your entries stay in this browser until you export them, even if you reload the page.
+    </p>
+
+    <!-- Evaluator, date, event -->
+    <div class="w3-row-padding w3-margin-bottom">
+        <div class="w3-col s12 m5">
+            <label for="evaluator">Evaluator:</label>
+            <input type="text" id="evaluator" data-global="evaluator" class="w3-input w3-border" required>
+        </div>
+        <div class="w3-col s5 m3">
+            <label for="evalDate">Date:</label>
+            <input type="date" id="evalDate" data-global="date" class="w3-input w3-border" required>
+        </div>
+        <div class="w3-col s7 m4">
+            <label for="eventName">Event:</label>
+            <input type="text" id="eventName" data-global="event" class="w3-input w3-border">
+        </div>
+    </div>
+
+    <!-- Guide: criteria, scale, questions (filled from the JS constants) -->
+    <details class="pe-guide" id="guide">
+        <summary>How to grade: criteria, scale, and questions to ask</summary>
+        <table class="pe-guide-table" id="guideCriteria"></table>
+        <p class="pe-guide-head">Scale</p>
+        <div id="guideScale" class="pe-guide-scale"></div>
+        <p class="pe-guide-head">Questions to ask at the poster</p>
+        <ol id="guideQuestions" class="pe-guide-questions"></ol>
+    </details>
+
+    <h3 id="evaluation">Posters</h3>
+    <hr style="margin-top: 0;">
+
+    <div id="posterList"></div>
+
+    <button type="button" id="addPoster" class="w3-btn pe-add"><i class="fas fa-plus evaluationForm-btn-icon"></i> Add poster</button>
+
+    <!-- Live summary -->
+    <div class="pe-summary" id="summaryBox">
+        <h3>Summary</h3>
+        <hr style="margin-top: 0;">
+        <div class="w3-responsive">
+            <table class="w3-table w3-bordered pe-summary-table" id="summaryTable"></table>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="w3-row-padding w3-margin-top w3-margin-bottom pe-actions">
+        <div class="w3-col s12 m3"><button type="button" id="exportPdf" class="w3-btn"><i class="fas fa-print evaluationForm-btn-icon"></i> Export to PDF</button></div>
+        <div class="w3-col s12 m3"><button type="button" id="saveJson" class="w3-btn"><i class="fas fa-save evaluationForm-btn-icon"></i> Save Data</button></div>
+        <div class="w3-col s12 m3"><button type="button" id="importBtn" class="w3-btn"><i class="fas fa-upload evaluationForm-btn-icon"></i> Import Data</button></div>
+        <div class="w3-col s12 m3"><button type="button" id="resetForm" class="w3-btn"><i class="fas fa-eraser evaluationForm-btn-icon"></i> Start Over</button></div>
+        <input type="file" id="importJSON" accept=".json,application/json" style="display:none">
+    </div>
+
+    <!-- Paper version -->
+    <div class="pe-paper">
+        <i class="fas fa-pen-nib"></i>
+        Prefer pen and paper?
+        <a href="#" id="blankPdf">Download the printable form (PDF)</a>
+        with a grading guide and
+        <input type="number" id="sheetCount" min="2" max="40" step="2" value="10" aria-label="Number of poster sheets">
+        poster sheets, two per A4 page.
+    </div>
+</form>
+<div id="notification" style="display:none;"></div>
+
+<!-- One poster card, cloned by the script -->
+<template id="posterTemplate">
+    <div class="poster-card w3-card">
+        <div class="poster-card-head">
+            <h4 class="poster-number"></h4>
+            <span class="poster-score"></span>
+            <button type="button" class="poster-remove" title="Remove this poster" aria-label="Remove this poster"><i class="fas fa-trash-alt"></i></button>
+        </div>
+        <div class="w3-row-padding">
+            <div class="w3-col s12 m5">
+                <label>Student (presenter):</label>
+                <input type="text" data-field="student" class="w3-input w3-border">
+            </div>
+            <div class="w3-col s12 m7">
+                <label>Paper title:</label>
+                <input type="text" data-field="paper" class="w3-input w3-border">
+            </div>
+        </div>
+        <div class="criteria"></div>
+        <div class="w3-row-padding pe-card-foot">
+            <div class="w3-col s12">
+                <label class="pe-nominate"><input type="checkbox" data-field="nominate"> Nominate for the best poster award</label>
+            </div>
+            <div class="w3-col s12">
+                <label>Notes and feedback for the student (optional):</label>
+                <textarea data-field="notes" rows="2" class="w3-input w3-border w3-round"></textarea>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+    window.POSTER_EVAL_ASSETS = {
+        jspdf: "{{ '/resources/thesis_evaluation_sheet/jspdf.umd.min.js' | relative_url }}",
+        fonts: "{{ '/resources/thesis_evaluation_sheet/thesis_evaluation_sheet.js' | relative_url }}"
+    };
+</script>
+<script src="{{ '/resources/poster_evaluation_sheet/poster_evaluation_sheet.js' | relative_url }}?v=2"></script>

@@ -1,0 +1,275 @@
+#evaluationForm {
+    max-width: 860px;
+    margin: auto;
+}
+
+#evaluationForm button.w3-btn {
+    margin-top: .5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#evaluationForm .w3-btn,
+#evaluationForm .evaluationForm-btn-icon {
+    color: white;
+}
+
+.pe-intro {
+    margin-bottom: 1.2em;
+    opacity: .85;
+    padding: 0 16px;
+}
+
+/* Guide */
+.pe-guide {
+    border-left: 4px solid #870000;
+    padding: .4em 1em;
+    margin: 1em 16px 1.5em;
+}
+.pe-guide summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+.pe-guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: .6em;
+}
+.pe-guide-table td {
+    padding: .35em .5em;
+    vertical-align: top;
+    border: none !important;
+    background: none !important;
+}
+.pe-guide-table td:first-child {
+    white-space: nowrap;
+    font-weight: bold;
+}
+.pe-guide-head {
+    font-weight: bold;
+    margin: .8em 0 .3em;
+}
+.pe-guide-scale {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+    gap: .2em 1em;
+}
+.pe-guide-questions {
+    margin-top: 0;
+}
+
+/* Poster cards */
+.poster-card {
+    padding: .3em 0 1em;
+    margin-bottom: 1.5em;
+}
+.poster-card-head {
+    display: flex;
+    align-items: center;
+    gap: .75em;
+    padding: 0 16px;
+}
+.poster-card-head h4 {
+    flex: 1;
+    margin: .4em 0;
+}
+.poster-score {
+    font-weight: bold;
+    white-space: nowrap;
+}
+.poster-score.pending {
+    font-weight: normal;
+    opacity: .6;
+}
+.poster-remove {
+    background: none;
+    border: none;
+    color: inherit;
+    opacity: .55;
+    cursor: pointer;
+    font-size: 1.05em;
+    padding: .3em;
+}
+.poster-remove:hover {
+    opacity: 1;
+    color: #cc3333;
+}
+
+.criteria {
+    margin-top: .8em;
+}
+.criterion {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .3em 1em;
+    align-items: center;
+    padding: .55em 16px;
+    border-top: 1px solid rgba(128, 128, 128, .25);
+}
+.criterion:last-child {
+    border-bottom: 1px solid rgba(128, 128, 128, .25);
+}
+.criterion-name {
+    font-weight: bold;
+}
+.criterion-weight {
+    opacity: .7;
+    margin-left: .3em;
+}
+.criterion-hint {
+    font-size: .88em;
+    opacity: .75;
+}
+.rating-wrap {
+    text-align: center;
+}
+.rating {
+    display: flex;
+    gap: .3em;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    padding: 1px;
+}
+.rating label {
+    margin: 0;
+}
+.rating input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+.rating span {
+    display: inline-flex;
+    width: 2.3em;
+    height: 2.3em;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.rating input:checked + span {
+    background: #870000;
+    border-color: #870000;
+    color: #fff;
+}
+.rating input:focus-visible + span {
+    outline: 2px solid #870000;
+    outline-offset: 2px;
+}
+.rating-label {
+    display: block;
+    font-size: .8em;
+    opacity: .75;
+    min-height: 1.2em;
+}
+
+.pe-card-foot {
+    margin-top: .8em;
+}
+.pe-nominate {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    cursor: pointer;
+    margin-bottom: .6em;
+}
+.pe-nominate input {
+    width: 1.2em;
+    height: 1.2em;
+    accent-color: #870000;
+}
+#evaluationForm textarea {
+    resize: vertical;
+}
+
+.pe-add {
+    margin-bottom: 1.5em;
+}
+
+/* Summary */
+.pe-summary {
+    margin-top: 1em;
+}
+.pe-summary-table th,
+.pe-summary-table td {
+    text-align: center;
+    padding: 6px 8px !important;
+}
+.pe-summary-table th:nth-child(2),
+.pe-summary-table td:nth-child(2) {
+    text-align: left;
+}
+.pe-summary-table a {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Paper version */
+.pe-paper {
+    margin: 1.5em 16px .5em;
+    padding-top: 1em;
+    border-top: 1px solid rgba(128, 128, 128, .4);
+}
+.pe-paper a {
+    text-decoration: underline;
+    font-weight: bold;
+}
+#sheetCount {
+    width: 3.5em;
+    text-align: center;
+    padding: 1px 2px;
+}
+
+/* Errors and notification */
+.error-border {
+    border: 2px solid red !important;
+}
+#notification {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #870000;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 9999;
+}
+
+@media (max-width: 600px) {
+    .criterion {
+        grid-template-columns: 1fr;
+    }
+    .rating {
+        justify-content: space-between;
+    }
+    .rating span {
+        width: 2.6em;
+        height: 2.6em;
+    }
+}
+
+@media (max-width: 600px) {
+    .pe-guide {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .pe-guide-table,
+    .pe-guide-table tbody,
+    .pe-guide-table tr,
+    .pe-guide-table td {
+        display: block;
+    }
+    .pe-guide-table td:first-child {
+        white-space: normal;
+        padding-bottom: 0;
+    }
+}

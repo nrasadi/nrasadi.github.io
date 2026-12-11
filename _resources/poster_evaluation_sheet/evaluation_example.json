@@ -1,0 +1,46 @@
+{
+  "evaluator": "Măster Mind",
+  "date": "2026-12-11",
+  "event": "Example data: fictional students, papers, and grades",
+  "posters": [
+    {
+      "student": "Poster Child",
+      "paper": "Packets Without Borders: Shortest Paths Through the Office Coffee Machine",
+      "ratings": {
+        "poster": 6,
+        "pitch": 5,
+        "understanding": 5,
+        "critical": 4
+      },
+      "score": 5.2,
+      "nominate": true,
+      "notes": "The headline states the result (2.1x lower latency) and one redrawn figure carries the poster. The pitch took about 40 seconds and started with the problem. Good answers on the evaluation setup and the baselines.\n\nThe student named the main assumption of the paper (static traffic) but did not say how it affects the results. Next time, add one sentence on when the approach would not work."
+    },
+    {
+      "student": "Lorem Ipsum",
+      "paper": "TCP Is All You Need",
+      "ratings": {
+        "poster": 2,
+        "pitch": 3,
+        "understanding": 4,
+        "critical": 3
+      },
+      "score": 3,
+      "nominate": false,
+      "notes": "Six text boxes in small font and no headline; from 2 m away the poster reads like a terms of service page. The figures are screenshots from the paper with unreadable axes. Explained the congestion control idea well when asked, but the pitch repeated the abstract. Suggest one big figure with the main result and far less text."
+    },
+    {
+      "student": "Max Throughput",
+      "paper": "Gigabit Ethernet over Carrier Pigeons: A Field Study",
+      "ratings": {
+        "poster": 4,
+        "pitch": 6,
+        "understanding": 3,
+        "critical": 5
+      },
+      "score": 4.4,
+      "nominate": false,
+      "notes": "Excellent, relaxed pitch that adapted to each visitor. Mixed up the latency and throughput results when asked about the evaluation. Strong critical view: pointed out that all runs used the same pigeon and questioned whether the results hold in winter."
+    }
+  ]
+}
