@@ -1,5 +1,7 @@
 ---
 title: "Towards Data-Driven Approaches for Network Digital Twins of Microservice-Based Architectures"
+slug: "data-driven-network-digital-twins"
+kind: "Workshop"
 tags: "Cloud Computing, Digital Twins, Learning (Artificial Intelligence), Resource Allocation, Kubernetes"
 authors: "Răzvan-Mihai Ursu, Navidreza Asadi, Leon Wong, Wolfgang Kellerer"
 type: "c"

@@ -1,5 +1,6 @@
 ---
 title: "FullPack: Full Vector Utilization for Sub-Byte Quantized Matrix-Vector Multiplication on General Purpose CPUs"
+slug: "fullpack"
 tags: "Edge Computing, Deep Learning, Efficient Deep Learning, Quantization, Vector Processing"
 authors: "Hossein Katebi, Navidreza Asadi, Maziar Goudarzi"
 type: "j"

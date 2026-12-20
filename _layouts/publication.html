@@ -1,0 +1,105 @@
+---
+layout: default
+---
+{%- include pub-data.html pub=page -%}
+{%- assign me_marked = page.authors | replace: "Navidreza Asadi", '<span class="pub-me">Navidreza Asadi</span>' -%}
+{%- assign author_plain = page.authors | remove: "*" -%}
+{%- capture plain_citation -%}{{ author_plain }}. {{ page.title }}.{% if page.place %} {{ page.place }},{% endif %} {{ pub_year }}.{% if page.doi %} https://doi.org/{{ page.doi }}{% endif %}{%- endcapture -%}
+{%- assign abstract = content | strip -%}
+
+<article class="w3-container box w3-mobile page-prose paper-page">
+  <nav aria-label="Breadcrumb" style="font-size:.85em;"><a href="/">Home</a> / <a href="/publication">Publications</a></nav>
+  <header class="paper-header">
+    <h1>{{ page.title }}</h1>
+    <p class="paper-authors">{{ me_marked }}</p>
+    <p>
+      {% if page.place %}<span class="venue">{{ page.place }}</span>, {% endif %}<span class="pub-kind">{{ pub_kind }}</span>, <span class="pub-date">{{ pub_year }}</span>
+      {% if page.award %}<br><span class="award-line"><i class="fas fa-trophy" aria-hidden="true"></i> {{ page.award }}</span>{% endif %}
+      {% for misc in page.misc %}{% if misc.title %}<br><span class="chip">{{ misc.title }}{{ misc.desc }}</span>{% endif %}{% endfor %}
+    </p>
+  </header>
+
+  <div class="btn-row" role="group" aria-label="Paper actions">
+    {% if page.pdf %}<a class="btn btn-primary" href="{{ pub_pdf }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> {% if pub_pdf_direct %}PDF{% else %}Paper{% endif %}</a>{% endif %}
+    {% if page.code %}<a class="btn" href="{{ page.code }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>{% endif %}
+    {% if page.demo %}<a class="btn" href="{{ page.demo }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Demo</a>{% endif %}
+    {% if page.link %}<a class="btn" href="{{ page.link }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> {% if page.link contains "github.io" %}Project page{% else %}Publisher page{% endif %}</a>{% endif %}
+    {% if page.video %}<a class="btn" href="{{ page.video }}" target="_blank" rel="noopener"><i class="fas fa-video" aria-hidden="true"></i> Video</a>{% endif %}
+    {% if page.presentation %}<a class="btn" href="{{ page.presentation }}" target="_blank" rel="noopener"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a>{% endif %}
+    {% if page.bibtex %}<button type="button" class="btn" data-copy-target="bibtex"><i class="fas fa-quote-right" aria-hidden="true"></i> <span class="btn-label">Copy BibTeX</span></button>{% endif %}
+    <button type="button" class="btn" data-copy="{{ plain_citation | escape }}"><i class="far fa-copy" aria-hidden="true"></i> <span class="btn-label">Copy citation</span></button>
+  </div>
+
+  {% if page.summary %}<p class="tldr">{{ page.summary }}</p>{% endif %}
+
+  {% if page.problem %}
+  <section class="paper-section">
+    <h2 id="problem">Problem</h2>
+    {{ page.problem | markdownify }}
+  </section>
+  {% endif %}
+
+  {% if page.contributions or page.results %}
+  <section class="paper-section">
+    <h2 id="contributions">Key contributions and measured results</h2>
+    {% if page.contributions %}<ul>{% for c in page.contributions %}<li>{{ c | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}</ul>{% endif %}
+    {% if page.results %}<ul>{% for r in page.results %}<li>{{ r | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}</ul>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if abstract != "" %}
+  <section class="paper-section">
+    <h2 id="abstract">Abstract</h2>
+    {{ content }}
+  </section>
+  {% endif %}
+
+  {% if page.cite_when %}
+  <section class="paper-section">
+    <h2 id="when-to-cite">When to cite this paper</h2>
+    {{ page.cite_when | markdownify }}
+  </section>
+  {% endif %}
+
+  {% if page.bibtex %}
+  <section class="paper-section bibtex-block">
+    <h2 id="bibtex">BibTeX</h2>
+    <pre><code id="bibtex">{{ page.bibtex | strip | escape }}</code></pre>
+    <button type="button" class="btn btn-sm" data-copy-target="bibtex"><span class="btn-label">Copy BibTeX</span></button>
+  </section>
+  {% endif %}
+
+  {%- assign posts = site.ml_systems | where: "paper_slug", page.slug -%}
+  {%- assign notes = site.notes | where: "paper_slug", page.slug -%}
+  {%- assign tools = site.resources | where: "paper_slug", page.slug -%}
+  {%- assign companion = posts.size | plus: notes.size | plus: tools.size -%}
+  {% if companion > 0 or page.code or page.link %}
+  <section class="paper-section">
+    <h2 id="resources">Companion resources</h2>
+    <ul>
+      {% for p in posts %}<li>Article: <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+      {% for p in notes %}<li>Note: <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+      {% for p in tools %}<li>Tool: <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+      {% if page.code %}<li>Source code: <a href="{{ page.code }}" rel="noopener">{{ page.code | remove: "https://" }}</a></li>{% endif %}
+      {% if page.link contains "github.io" %}<li>Project page: <a href="{{ page.link }}" rel="noopener">{{ page.link | remove: "https://" }}</a></li>{% endif %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {%- assign first_tag = page.tags | split: "," | first | strip -%}
+  {%- assign related = "" | split: "" -%}
+  {%- for p in site.publications -%}
+    {%- if p.url != page.url and p.visible != false and p.tags contains first_tag -%}{%- assign related = related | push: p -%}{%- endif -%}
+  {%- endfor -%}
+  {% if related.size > 0 %}
+  <section class="paper-section">
+    <h2 id="related">Related papers</h2>
+    <ul>
+      {% assign related = related | sort: "date" | reverse %}
+      {% for p in related limit: 4 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="venue" style="font-size:.85em;">({{ p.place | default: "preprint" }}, {{ p.date | date: "%Y" }})</span></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% include subscribe-box.html %}
+</article>

@@ -1,5 +1,7 @@
 ---
 title: "Towards Digital Network Twins: Can We Machine Learn Network Function Behaviors?"
+slug: "digital-network-twins-nf-behaviors"
+doi: "10.1109/NetSoft57336.2023.10175422"
 tags: "Cloud Computing, Digital Twins, Learning (Artificial Intelligence), Resource Allocation, Kubernetes"
 authors: "Răzvan-Mihai Ursu, Johannes Zerwas, Patrick Krämer, Navidreza Asadi, Phil Rodgers, Leon Wong, Wolfgang Kellerer"
 type: "c"

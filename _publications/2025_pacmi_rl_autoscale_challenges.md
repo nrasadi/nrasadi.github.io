@@ -1,5 +1,8 @@
 ---
 title: "Challenges in Designing Robust RL-Based Autoscalers"
+slug: "rl-autoscaler-challenges"
+doi: "10.1145/3766882.3767176"
+kind: "Workshop"
 tags: "Cloud Computing, Reinforcement Learning, Deep Learning, Distributed Systems, Adversarial Benchmarking, Containers, Orchestration, Scalability,  Anti-Patterns, Microservices, Autoscaling, ML Applications, Performance Evaluation, Resource Allocation, Partial Observability, Non-Stationary Environments"
 authors: "Navidreza Asadi*, Dalal Ali*, Răzvan-Mihai Ursu, Wolfgang Kellerer"
 type: "c"

@@ -1,5 +1,8 @@
 ---
 title: "Adaptive Decentralized Federated Gossip Learning for Resource-Constrained IoT Devices"
+slug: "decentralized-federated-gossip-learning"
+doi: "10.1145/3630048.3630181"
+kind: "Workshop"
 tags: "Decentralized Federated Learning, Gossip Learning, Communication Efficient, Embedded Systems, Microcontroller, Adaptive Learning Rate"
 authors: "Lars Wulfert, Navidreza Asadi, Wen-Yu Chung, Christian Wiede, Anton Grabmaier"
 type: "c"

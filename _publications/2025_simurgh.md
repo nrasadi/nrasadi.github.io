@@ -1,5 +1,8 @@
 ---
 title: "Simurgh: Multi-Agent Adversarial Benchmarking for Proactive Microservice Observability"
+slug: "simurgh"
+doi: "10.1145/3748496.3748991"
+kind: "Workshop"
 tags: "Cloud Computing, Deep Learning, Distributed Systems, Adversarial Benchmarking, Containers, Orchestration, Scalability,  Anti-Patterns, Microservices, Autoscaling, ML Applications, Performance Evaluation, Resource Allocation"
 authors: "Navidreza Asadi*, Răzvan-Mihai Ursu*, Leon Wong, Wolfgang Kellerer"
 type: "c"

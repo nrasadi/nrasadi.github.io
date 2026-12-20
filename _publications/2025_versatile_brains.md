@@ -1,5 +1,6 @@
 ---
 title: "Enabling a Secure and Resilient Internet of Everything: A Multi-Layer Non-Cryptocurrency Blockchain Approach"
+slug: "blockchain-internet-of-everything"
 tags: "Internet of Everything, Blockchain, Non-Cryptocurrency, P2P, Web 4.0, Security, Resiliency"
 authors: "Porya Elahi Kheibary, Navidreza Asadi, Wolfgang Kellerer"
 type: "c"

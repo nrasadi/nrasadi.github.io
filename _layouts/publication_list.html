@@ -1,163 +1,119 @@
 ---
-<!-- layout: full_width -->
 layout: default
 ---
+{%- assign pubs = site.publications | where_exp: "item", "item.visible != false" | sort: "date" | reverse -%}
 
+{%- comment -%} Topic list: tags used by two or more papers {%- endcomment -%}
+{%- assign all_tags = "" -%}
+{%- for pub in pubs -%}{%- assign all_tags = all_tags | append: pub.tags | append: "," -%}{%- endfor -%}
+{%- assign tag_list = all_tags | split: "," -%}
+{%- assign clean_tags = "" | split: "" -%}
+{%- for t in tag_list -%}{%- assign tt = t | strip -%}{%- if tt != "" -%}{%- assign clean_tags = clean_tags | push: tt -%}{%- endif -%}{%- endfor -%}
+{%- assign uniq_tags = clean_tags | uniq | sort -%}
+{%- assign topics = "" | split: "" -%}
+{%- for t in uniq_tags -%}
+  {%- assign n = 0 -%}
+  {%- for c in clean_tags -%}{%- if c == t -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if n >= 2 -%}{%- assign topics = topics | push: t -%}{%- endif -%}
+{%- endfor -%}
+{%- assign years = "" | split: "" -%}
+{%- for pub in pubs -%}{%- assign y = pub.date | date: "%Y" -%}{%- assign years = years | push: y -%}{%- endfor -%}
+{%- assign years = years | uniq -%}
+
+<div class="w3-container box w3-mobile page-prose">
+<h1>{{ page.title }}</h1>
 {{ content }}
 
-{% assign pubs = site.publications | where_exp: "item", "item.visible != false" | sort: "date" | reverse %}
+<form id="pub-filters" class="pub-filters" hidden aria-label="Filter publications">
+  <label>Year
+    <select name="year"><option value="">All years</option>{% for y in years %}<option>{{ y }}</option>{% endfor %}</select>
+  </label>
+  <label>Topic
+    <select name="topic"><option value="">All topics</option>{% for t in topics %}<option>{{ t }}</option>{% endfor %}</select>
+  </label>
+  <label>Venue type
+    <select name="kind"><option value="">All types</option><option>Conference</option><option>Journal</option><option>Workshop</option><option>Poster</option><option>Preprint</option></select>
+  </label>
+  <button type="reset" class="btn btn-sm">Reset</button>
+  <span id="pub-count" class="pub-count" aria-live="polite"></span>
+</form>
 
-{% assign n_pubs = pubs.size %}
+{% assign n_conf = pubs | where: "type", "c" | size %}
+{% assign n_jour = pubs | where: "type", "j" | size %}
+{% assign n_book = pubs | where: "type", "b" | size %}
+{% assign n_posters = pubs | where: "type", "p" | size %}
+{% assign n_report = 0 %}
+{% for pub in pubs %}{% if pub.type == 'r' or pub.type == nil %}{% assign n_report = n_report | plus: 1 %}{% endif %}{% endfor %}
 
-{% assign confs = pubs | where: "type", "c" %}
-{% assign jours = pubs | where: "type", "j" %}
-{% assign books = pubs | where: "type", "b" %}
-{% assign posters = pubs | where: "type", "p" %}
-{% assign reprts = "" | split:"" %}
-{% for pub in pubs %}{% if pub.type == 'r' or pub.type == nil %}{% assign reprts = reprts | push: pub %}{% endif %}{% endfor %}
-
-{% assign n_conf = confs.size %} {% assign n_jour = jours.size %}
-{% assign n_book = books.size %} {% assign n_report = reprts.size %} {% assign n_posters = posters.size %}
-
-{% assign current_year = pubs.first.date | date: "%Y" | plus: 0 %}
-
-<h5><b>{{ current_year }}</b></h5>
-
+{% assign current_year = "" %}
 {% for pub in pubs %}
-  {% assign year = pub.date | date: "%Y" | plus:0 %}
-
-  {% if year != current_year %}
-    {% assign current_year = year %}
-    <h5><b>{{ current_year }}</b></h5>
+  {% include pub-data.html pub=pub %}
+  {% if pub_year != current_year %}
+    {% assign current_year = pub_year %}
+    <h2 class="pub-year-head" data-year="{{ pub_year }}">{{ pub_year }}</h2>
   {% endif %}
 
   {% case pub.type %}
-    {% when "c" %}
-      {% assign pub_type = "c" %}
-      {% assign count = n_conf %}
-      {% assign n_conf = n_conf | minus:1 %}
-      {% assign pub_color = "#004c8c" %}
-    {% when "j" %}
-      {% assign pub_type = "j" %}
-      {% assign count = n_jour %}
-      {% assign n_jour = n_jour | minus:1 %}
-      {% assign pub_color = "#8c0032" %}
-    {% when "b" %}
-      {% assign pub_type = "b" %}
-      {% assign count = n_book %}
-      {% assign n_book = n_book | minus:1 %}
-      {% assign pub_color = "#1faa00" %}
-    {% when "r" %}
-      {% assign pub_type = "r" %}
-      {% assign count = n_report %}
-      {% assign n_report = n_report | minus:1 %}
-      {% assign pub_color = "#009688" %}
-    {% when "p" %}
-        {% assign pub_type = "p" %}
-        {% assign count = n_posters %}
-        {% assign n_posters = n_posters | minus:1 %}
-        {% assign pub_color = "#424242" %}
-    {% else %}
-      {% assign pub_type = "r" %}
-      {% assign count = n_report %}
-      {% assign n_report = n_report | minus:1 %}
-      {% assign pub_color = "#009688" %}
+    {% when "c" %}{% assign pub_type = "c" %}{% assign count = n_conf %}{% assign n_conf = n_conf | minus:1 %}{% assign pub_color = "#004c8c" %}
+    {% when "j" %}{% assign pub_type = "j" %}{% assign count = n_jour %}{% assign n_jour = n_jour | minus:1 %}{% assign pub_color = "#8c0032" %}
+    {% when "b" %}{% assign pub_type = "b" %}{% assign count = n_book %}{% assign n_book = n_book | minus:1 %}{% assign pub_color = "#1faa00" %}
+    {% when "p" %}{% assign pub_type = "p" %}{% assign count = n_posters %}{% assign n_posters = n_posters | minus:1 %}{% assign pub_color = "#424242" %}
+    {% else %}{% assign pub_type = "r" %}{% assign count = n_report %}{% assign n_report = n_report | minus:1 %}{% assign pub_color = "#009688" %}
   {% endcase %}
 
   {% case pub.status %}
-    {% when "a" %}
-      {% assign pub_stat = "accepted" %}
-    {% when "r" %}
-      {% assign pub_stat = "under review" %}
-    {% when "s" %}
-      {% assign pub_stat = "submitted" %}
-    {% when "f" %}
-      {% assign pub_stat = "final stages of submission" %}
-    {% when "i" %}
-      {% assign pub_stat = "in preparation" %}
-    {% else %}
-      {% assign pub_stat = nil %}
+    {% when "a" %}{% assign pub_stat = "accepted" %}
+    {% when "r" %}{% assign pub_stat = "under review" %}
+    {% when "s" %}{% assign pub_stat = "submitted" %}
+    {% when "f" %}{% assign pub_stat = "final stages of submission" %}
+    {% when "i" %}{% assign pub_stat = "in preparation" %}
+    {% else %}{% assign pub_stat = nil %}
   {% endcase %}
 
-  <div class="w3-row element" style="border-left: .4em solid {{pub_color}};">
+  {%- capture topic_attr -%}{%- assign ptags = pub.tags | split: "," -%}{%- for t in ptags -%}{{ t | strip }}{%- unless forloop.last -%}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+  {%- assign tag_id = pub_type | upcase | append: count -%}
+
+  <article class="w3-row element pub-item" style="border-left: .4em solid {{pub_color}};"
+     data-year="{{ pub_year }}" data-kind="{{ pub_kind }}" data-topics="{{ topic_attr | escape }}">
     <div class="w3-col" style="width:1em; ">
-      <span class="pub-typecount" style="background-color:{{pub_color}}; padding:.2em; margin-left:.25em; font-weight: bold; margin-right: 0.5em;">{{ pub_type | upcase }}{{count}}</span>
+      <span class="pub-typecount" style="background-color:{{pub_color}}; padding:.2em; margin-left:.25em; font-weight: bold; margin-right: 0.5em;">{{ tag_id }}</span>
     </div>
-    
+
     <div class="w3-col w3-left " style="width:95%; padding-left: 1em; margin-left: 1em; margin-top: -.1em;">
-      <a class="pub-title">{{ pub.title }}</a> <br>
-      {{pub.authors}}
+      <h3 style="font-size:1em; margin:0; font-family:inherit !important;"><a class="pub-title" href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
+      {%- assign me_marked = pub.authors | replace: "Navidreza Asadi", '<span class="pub-me">Navidreza Asadi</span>' -%}
+      <div>{{ me_marked }}</div>
       <p>
         {% if pub.place %} <span class="pub pub-name">{{pub.place}} </span> {% endif %}
-        {% if pub.IF %}
-        <span class="pub pub-goodness">
-        Impact Factor: {{pub.IF}}
-        {% elsif pub.acceptance_rate %}
-        <span class="pub pub-goodness">
-        Acceptance Rate: {{ pub.acceptance_rate }}%
-        {% endif %}
-        </span>
-        {% if pub_stat %}
-        <span class="pub pub-stat">({{pub_stat}})</span>
-        {% endif %}
-        {% if pub.award %}
-        <span class="pub pub-award">
-          <i class="fas fa-trophy"></i>{{ pub.award }}
-        </span>
-        {% endif %}
+        <span class="pub-kind">{{ pub_kind }}</span>
+        {% if pub.IF %}<span class="pub pub-goodness">Impact Factor: {{pub.IF}}</span>
+        {% elsif pub.acceptance_rate %}<span class="pub pub-goodness">Acceptance Rate: {{ pub.acceptance_rate }}%</span>{% endif %}
+        {% if pub_stat %}<span class="pub pub-stat">({{pub_stat}})</span>{% endif %}
+        {% if pub.award %}<span class="pub pub-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ pub.award }}</span>{% endif %}
       </p>
-      <p class="pub-icons">
-        {% if pub.pdf %}
-          <a href="{{pub.pdf}}" target="_blank" title="PDF File"><i class="fas fa-file-pdf icon"></i></a>
-        {% endif %}
-        {% if pub.presentation %}
-          <a href="{{pub.presentation}}" target="_blank" title="Presentation"><i class="fas fa-file-powerpoint icon"></i></a>
-        {% endif %}
-        {% if pub.video %}
-          <a href="{{pub.video}}" target="_blank" title="Video"><i class="fas fa-file-video icon"></i></a>
-        {% endif %}
-        {% if pub.poster %}
-          <a href="{{pub.poster}}" target="_blank" title="Poster"><i class="fas fa-file-image icon"></i></a>
-        {% endif %}
-        {% if pub.code %}
-          <a href="{{pub.code}}" target="_blank" title="Source Code"><i class="fas fa-file-code icon"></i></a>
-        {% endif %}
-        {% if pub.supplementary %}
-          <a href="{{pub.supplementary}}" target="_blank" title="Supplementary"><i class="fas fa-file-archive icon"></i></a>
-        {% endif %}
-        {% if pub.link %}
-          <a href="{{pub.link}}" target="_blank" title="Link"><i class="fas fa-external-link-alt icon"></i></a>
-        {% endif %}
-        {% if pub.bibtex %}
-          <span href="" onclick="copyData({{ pub.bibtex | jsonify | escape }}); notification('BibTeX copied to the clipboard.')" title="Cite (Bibtex)"><i class="fas fa-quote-right icon"></i></span>
-        {% endif %}
-        {% if pub.scholar %}
-          <a href="{{pub.scholar}}" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar-square icon"></i></a>
-        {% endif %}
-
-        {% if pub.misc.size > 0 %}
-          {% for misc in pub.misc %}
-            {% if misc.link and misc.title %}
-              <span class="pub pub-misc">
-              <a href="{{misc.link}}">{{misc.title}}{{misc.desc}}</a>
-            </span>
-            {% elsif misc.title  %}
-              <span class="pub pub-misc">{{misc.title}}{{misc.desc}}</span>
-            {% endif %}
-          {% endfor %}
-        {% endif %}
-
-        {% if pub.content %}
-          <span onclick="toggleAbstract('{{ pub_type | upcase }}{{count}}', 'pub-abstract-btn{{ pub_type | upcase }}{{count}}')" class="pub-abstract unselectable"><i class="fas fa-caret-square-down pub-abstract-icon" id="pub-abstract-btn{{ pub_type | upcase }}{{count}}"></i><span class="pub-abstract-text">Abstract</span></span>
-          <div id="{{ pub_type | upcase }}{{count}}" class="w3-animate-fading w3-animate-bottom abstract" style="text-align:justify; margin-top:.5em;display: none;">
-            <p>{{pub.content}}</p>
+      <div class="pub-icons">
+        <a class="pub-page-link" href="{{ pub.url | relative_url }}">Paper page</a>
+        {% if pub.pdf %}<a href="{{ pub_pdf }}" target="_blank" rel="noopener" title="PDF" aria-label="PDF of {{ pub.title | escape }}"><i class="fas fa-file-pdf icon" aria-hidden="true"></i></a>{% endif %}
+        {% if pub.presentation %}<a href="{{pub.presentation}}" target="_blank" rel="noopener" title="Presentation" aria-label="Slides"><i class="fas fa-file-powerpoint icon" aria-hidden="true"></i></a>{% endif %}
+        {% if pub.video %}<a href="{{pub.video}}" target="_blank" rel="noopener" title="Video" aria-label="Video"><i class="fas fa-file-video icon" aria-hidden="true"></i></a>{% endif %}
+        {% if pub.poster %}<a href="{{pub.poster}}" target="_blank" rel="noopener" title="Poster" aria-label="Poster"><i class="fas fa-file-image icon" aria-hidden="true"></i></a>{% endif %}
+        {% if pub.code %}<a href="{{pub.code}}" target="_blank" rel="noopener" title="Source code" aria-label="Source code"><i class="fas fa-file-code icon" aria-hidden="true"></i></a>{% endif %}
+        {% if pub.supplementary %}<a href="{{pub.supplementary}}" target="_blank" rel="noopener" title="Supplementary" aria-label="Supplementary material"><i class="fas fa-file-archive icon" aria-hidden="true"></i></a>{% endif %}
+        {% if pub.link %}<a href="{{pub.link}}" target="_blank" rel="noopener" title="Publisher or project page" aria-label="Publisher or project page"><i class="fas fa-external-link-alt icon" aria-hidden="true"></i></a>{% endif %}
+        {% if pub.bibtex %}<button type="button" class="icon-btn" data-copy="{{ pub.bibtex | strip | escape }}" title="Copy BibTeX" aria-label="Copy BibTeX"><i class="fas fa-quote-right icon" aria-hidden="true"></i><span class="btn-label visually-hidden">Copy BibTeX</span></button>{% endif %}
+        {% if pub.scholar %}<a href="{{pub.scholar}}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar-square icon" aria-hidden="true"></i></a>{% endif %}
+        {% for misc in pub.misc %}
+          {% if misc.link and misc.title %}<span class="pub pub-misc"><a href="{{misc.link}}">{{misc.title}}{{misc.desc}}</a></span>
+          {% elsif misc.title %}<span class="pub pub-misc">{{misc.title}}{{misc.desc}}</span>{% endif %}
+        {% endfor %}
+        {% assign abs = pub.content | strip %}{% if abs != "" %}
+          <span onclick="toggleAbstract('{{ tag_id }}', 'pub-abstract-btn{{ tag_id }}')" class="pub-abstract unselectable" role="button" tabindex="0"><i class="fas fa-caret-square-down pub-abstract-icon" id="pub-abstract-btn{{ tag_id }}" aria-hidden="true"></i><span class="pub-abstract-text">Abstract</span></span>
+          <div id="{{ tag_id }}" class="w3-animate-fading w3-animate-bottom abstract" style="text-align:justify; margin-top:.5em;display: none;">
+            {{ pub.content }}
           </div>
         {% endif %}
-
-      </p>
+      </div>
     </div>
-
-  </div>
-
+  </article>
 {% endfor %}
-</ul>
+</div>

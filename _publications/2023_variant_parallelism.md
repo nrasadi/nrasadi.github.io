@@ -1,5 +1,8 @@
 ---
 title: "Variant Parallelism: Lightweight Deep Convolutional Models for Distributed Inference on IoT Devices"
+slug: "variant-parallelism"
+featured: true
+doi: "10.1109/JIOT.2023.3285877"
 tags: "Edge Computing, Deep Learning, Distributed Systems, Distributed Deep Learning, Efficient Deep Learning, Scalable Deep Learning"
 authors: "Navidreza Asadi, Maziar Goudarzi"
 type: "j"
