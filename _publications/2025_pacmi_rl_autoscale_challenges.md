@@ -23,5 +23,10 @@ bibtex: "
 "
 misc:
     - title: "* Equal Contribution"
+summary: "Why RL autoscalers rarely reach production: drift, orchestration interference, and delayed metrics make autoscaling a partially observable problem."
+problem: "Reinforcement learning promises adaptive autoscaling, yet production systems almost never use it. We trace this gap to systemic issues that break core RL assumptions."
+contributions: ["Three challenges: generalization failure under workload and system drift, orchestration interference that hides cause and effect, and unreliable, delayed metric feedback.", "An empirical study of two PPO-based autoscalers on real and synthetic workloads."]
+results: ["These factors cause policy instability and performance loss, and together they frame autoscaling as a Partially Observable Markov Decision Process."]
+cite_when: "Cite for practical limits of reinforcement learning in cloud autoscaling, ML for systems adoption, and partial observability in resource management."
 ---
 Reinforcement learning (RL) offers a promising, adaptive alternative to heuristic-based autoscaling, yet its practical adoption in production environments remains negligible. In this paper, we argue that this gap between promise and practice is caused by three systemic challenges that violate fundamental RL assumptions: (i) generalization failures under workload and system drift; (ii) orchestration interference that obscures causality; and (iii) unreliable, delayed metric feedback. We substantiate these claims through an empirical study of two PPO-based autoscalers on real-world and synthetic workloads, demonstrating how these factors lead to policy instability and performance degradation. Our findings reveal that these challenges collectively frame autoscaling as a Partially Observable Markov Decision Process. We conclude that robust RL-based autoscaling requires a paradigm shift from purely algorithmic solutions toward systems-aware designs that model the partial observability and non-stationarity inherent in service autoscaling.
