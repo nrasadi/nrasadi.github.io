@@ -1,0 +1,14 @@
+---
+layout: boxed_narrow
+---
+<div class="post-meta">
+  <span>By <a href="/" rel="author">{{ site.data.profile.identity.name }}</a></span>
+  <span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+  {% for tag in page.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+</div>
+<div class="mlsys-article">
+{{ content }}
+</div>
+{% if page.paper_slug %}{% include paper-callout.html slug=page.paper_slug %}{% endif %}
+<p><a href="/notes">All notes</a></p>
+{% include subscribe-box.html %}
