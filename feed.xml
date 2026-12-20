@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+{%- assign items = site.ml_systems | concat: site.notes | where_exp: "i", "i.visible != false" | sort: "date" | reverse -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>ML &amp; Sys | {{ site.data.profile.identity.name | xml_escape }}</title>
+  <subtitle>Articles and notes on machine learning and systems.</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <id>{{ '/' | absolute_url }}</id>
+  <updated>{{ items.first.last_modified_at | default: items.first.date | default: site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.data.profile.identity.name | xml_escape }}</name><uri>{{ '/' | absolute_url }}</uri></author>
+  {%- for i in items limit: 30 %}
+  <entry>
+    <title type="html">{{ i.title | xml_escape }}</title>
+    <link href="{{ i.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ i.url | absolute_url }}</id>
+    <published>{{ i.date | date_to_xmlschema }}</published>
+    <updated>{{ i.last_modified_at | default: i.date | date_to_xmlschema }}</updated>
+    {%- for t in i.tags %}<category term="{{ t | xml_escape }}"/>{% endfor %}
+    <summary type="html">{{ i.description | default: i.excerpt | strip_html | strip_newlines | truncate: 400 | xml_escape }}</summary>
+    <content type="html" xml:base="{{ i.url | absolute_url }}">{{ i.content | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

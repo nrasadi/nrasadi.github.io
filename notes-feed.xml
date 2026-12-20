@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /notes/feed.xml
+sitemap: false
+---
+{%- assign items = site.notes | sort: "date" | reverse -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Notes | {{ site.data.profile.identity.name | xml_escape }}</title>
+  <link href="{{ '/notes/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/notes' | absolute_url }}" rel="alternate" type="text/html"/>
+  <id>{{ '/notes' | absolute_url }}</id>
+  <updated>{{ items.first.date | default: site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.data.profile.identity.name | xml_escape }}</name></author>
+  {%- for i in items limit: 50 %}
+  <entry>
+    <title type="html">{{ i.title | xml_escape }}</title>
+    <link href="{{ i.url | absolute_url }}"/>
+    <id>{{ i.url | absolute_url }}</id>
+    <updated>{{ i.date | date_to_xmlschema }}</updated>
+    <content type="html">{{ i.content | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>
