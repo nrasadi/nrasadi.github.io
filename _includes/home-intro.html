@@ -1,0 +1,20 @@
+{%- assign featured = site.publications | where: "featured", true | sort: "date" | reverse -%}
+<section class="w3-container box w3-mobile home-intro" aria-labelledby="home-title">
+  <h1 id="home-title">Navid Asadi</h1>
+  <p class="lead">I am a researcher in machine learning and systems at the Technical University of Munich (TUM), in the Chair of Communication Networks. I design and measure systems that train and serve machine learning models across many machines, from microcontrollers to Kubernetes clusters.</p>
+  <p>My work covers decentralized federated learning on tiny devices, distributed inference at the edge, container image distribution for ML, and the behavior of cloud autoscalers under attack. This site collects my papers, the ML &amp; Sys articles I write, and the open-source tools I build.</p>
+  <nav class="home-links" aria-label="Sections">
+    <a class="btn btn-primary" href="/publication">Publications</a>
+    <a class="btn" href="/ml_systems">ML &amp; Sys articles</a>
+    <a class="btn" href="/resources">Open-source tools</a>
+    <a class="btn" href="/notes">Notes</a>
+  </nav>
+  {% if featured.size > 0 %}
+  <h2 style="font-size:1.2em; margin-top:1.2em;">Selected papers</h2>
+  <ul class="selected-pubs">
+    {% for p in featured %}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="venue" style="font-size:.85em;">({{ p.place | default: "Preprint" }}{% if p.award %}, {{ p.award }}{% endif %})</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>

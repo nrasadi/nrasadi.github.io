@@ -1,0 +1,22 @@
+{%- comment -%}
+  Follow / early-access box. The email form appears only when site.subscribe.endpoint is set
+  (a Cloudflare Worker or newsletter POST endpoint that accepts a field named "email").
+{%- endcomment -%}
+<aside class="subscribe-box" aria-labelledby="subscribe-title">
+  <h2 id="subscribe-title">Follow new work</h2>
+  <p>I write about machine learning systems, edge AI and cloud infrastructure, and release the tools behind my papers. Follow along in the way that suits you.</p>
+  <div class="btn-row">
+    <a class="btn" href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-rss" aria-hidden="true"></i> RSS / Atom feed</a>
+    {% if site.subscribe.matrix and site.subscribe.matrix != "" %}<a class="btn" href="{{ site.subscribe.matrix }}" rel="noopener"><i class="fas fa-comments" aria-hidden="true"></i> Matrix room #mlsys:tum.de</a>{% endif %}
+    {% if site.community_app_url and site.community_app_url != "" %}<a class="btn" href="{{ site.community_app_url }}" rel="noopener">Members area</a>{% endif %}
+  </div>
+  {% if site.subscribe.endpoint and site.subscribe.endpoint != "" %}
+  <form action="{{ site.subscribe.endpoint }}" method="post">
+    <label for="subscribe-email" class="visually-hidden">Email address</label>
+    <input id="subscribe-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+    <input type="hidden" name="source" value="{{ page.url }}">
+    <button type="submit" class="btn btn-primary">Get early access</button>
+  </form>
+  <p style="font-size:.85em;">Occasional emails with new articles, open-source releases, and early invitations to private tools. Unsubscribe any time.</p>
+  {% endif %}
+</aside>

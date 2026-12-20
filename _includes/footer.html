@@ -1,10 +1,18 @@
 {% assign firstname = site.data.profile.name.firstname %}
 {% assign lastname = site.data.profile.name.lastname %}
-<div class="w3-container w3-black footer">
+<footer class="w3-container w3-black footer">
+ <nav class="w3-container footer-links" aria-label="Site">
+   <a href="/publication">Publications</a>
+   <a href="/ml_systems">ML &amp; Sys</a>
+   <a href="/notes">Notes</a>
+   <a href="/resources">Resources</a>
+   <a href="/feed.xml">RSS feed</a>
+   <a href="https://github.com/nrasadi" rel="me">GitHub</a>
+ </nav>
  <div class="w3-container w3-row">
    <div class="w3-col l8 m7 w3-left w3-mobile" style="text-align:left;">
      Copyright and all rights of the content are retained by authors or by other copyright holders;
-     &copy; <span id="footer-year">{{"now" | date: "%Y"}}</span> {{firstname}} {{lastname | rstip}}.
+     &copy; <span id="footer-year">{{"now" | date: "%Y"}}</span> {{firstname}} {{lastname | rstrip}}.
    </div>
    <div class="w3-col l4 m5 w3-right w3-mobile">
     I made <a href="https://github.com/nrasadi/nrasadi.github.io">the template</a> under MIT License.
@@ -13,7 +21,7 @@
    </div>
 
  </div>
-</div>
+</footer>
 
 <script>
   window.MathJax = {

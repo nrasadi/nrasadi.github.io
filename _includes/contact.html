@@ -1,6 +1,6 @@
 {% assign contact_vars = site.data.profile.contact %}
 
-<div id="contact-modal" class="w3-modal">
+<div id="contact-modal" class="w3-modal" role="dialog" aria-modal="true" aria-label="Contact">
  <div class="w3-modal-content contact-content w3-animate-zoom">
   <div class="w3-container" id="contact-title">
     <div class="w3-row">
@@ -64,18 +64,17 @@
   {% endif %}
   {% if contact_vars.address or contact_vars.googlemap %}
   <div id="Address" class="w3-container contactTab">
-   <!-- <h1>Paris</h1> -->
    <p class="w3-margin-bottom w3-margin-top"> {{ contact_vars.address }} </p>
    {% if contact_vars.googlemap %}
    <div class="w3-center map-container w3-margin-bottom">
-   <iframe src="{{contact_vars.googlemap}}"
+   <iframe title="Map of the office location" loading="lazy" src="{{contact_vars.googlemap}}"
     width="300" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0" class="map">
    </iframe></div>
    {% endif %}
   </div>
   {% endif %}
   <div id="Schedule" class="w3-container contactTab" style="display:none">
-    <h4><b>Schedule a meeting with me</b></h4>
+    <p><b>Schedule a meeting with me</b></p>
 
     <!-- Calendly link widget begin -->
     <div class="w3-center">

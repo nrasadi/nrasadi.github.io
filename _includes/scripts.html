@@ -1,5 +1,5 @@
 <!-- To Top Button -->
-<button onclick="topFunction()" id="toTopBtn" title="Go to Top">
+<button type="button" onclick="topFunction()" id="toTopBtn" title="Go to top" aria-label="Go to top">
   <i class="fas fa-arrow-up w3-center" id="toTopBtnTxt"></i>
 </button>
 <!-- ======================================================================  -->
@@ -16,7 +16,8 @@ window.onresize = windowSizeChanged;
 
 <script type="text/javascript"> document.getElementById("footer-year").innerHTML = new Date().getFullYear();</script>
 
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+<script src="/scripts/site.js?v=1" defer></script>
 <!-- ======================================================================  -->
 
 <script type="text/javascript">

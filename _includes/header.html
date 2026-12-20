@@ -13,8 +13,10 @@
 {% assign nocontact = "True" %}
 {% endif %}
 
-<div class="topnav" id="main-topnav">
-  <h3><a href="/" class="w3-bar-item w3-button w3-hover-none w3-hover-text-white w3-margin-right clearfix" id="index">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+<nav class="topnav" id="main-topnav" aria-label="Main">
+  <span class="site-brand"><a href="/" class="w3-bar-item w3-button w3-hover-none w3-hover-text-white w3-margin-right clearfix" id="index">
     <b>
       {% if nickname %}
       {{nickname}}
@@ -23,29 +25,27 @@
       {% else %}
       Home
       {% endif %}
-    </b></a>
-  </h3>
+    </b></a></span>
   {% for item in site.data.header %}
 
-    <a href="{{ item.link | absolute_url }}" {% if page.url == item.link %}style="color: white;"{% endif %}
+    {% assign nav_url = '/' | append: item.link %}
+    <a href="{{ nav_url | relative_url }}" {% if page.url == nav_url or page.collection == item.link %}aria-current="page" style="color: white;"{% endif %}
       class="w3-bar-item w3-button w3-hover-none w3-hover-text-white" id="{{ item.link}}">
       {{ item.name }}
     </a>
   {% endfor %}
     {% if nocontact == False %}
-      <a class="w3-bar-item w3-button w3-hover-none w3-hover-text-white w3-text-white"
-      onclick="document.getElementById('contact-modal').style.display='block';
+      <a href="#contact" role="button" class="w3-bar-item w3-button w3-hover-none w3-hover-text-white w3-text-white"
+      onclick="event.preventDefault();document.getElementById('contact-modal').style.display='block';
                openContactTab(event, '{{contact_tab}}');"
       id="contactBtn">Contact
       </a>
     {% endif %}
 
-  <!-- <a id="dark-mode-button" > -->
-    <a onclick="toggleDarkMode()" id="dark-mode-button" class="w3-right">
-      <i id="icon-dark" class="fas fa-adjust fa-lg"></i></a>
-  <!-- </a> -->
+    <button type="button" onclick="toggleDarkMode()" id="dark-mode-button" class="w3-right" aria-label="Toggle dark and light theme">
+      <i id="icon-dark" class="fas fa-adjust fa-lg" aria-hidden="true"></i></button>
 
-  <div id="burger" onclick="burgermenu()">
+  <div id="burger" onclick="burgermenu()" role="button" tabindex="0" aria-label="Menu">
     <span></span>
     <span></span>
     <span></span>
@@ -54,4 +54,5 @@
     <span></span>
   </div>
 
-</div>
+</nav>
+</header>
