@@ -1,4 +1,5 @@
 ---
+published: false # lorem-ipsum template sample
 layout: full_width
 title: My Second Post
 photo:

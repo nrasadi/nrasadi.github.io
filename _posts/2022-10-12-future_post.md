@@ -1,4 +1,5 @@
 ---
+published: false # lorem-ipsum template sample
 title: I am from future
 layout: full_width
 photo:
