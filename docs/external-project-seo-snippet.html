@@ -1,0 +1,41 @@
+<!--
+  Paste into standalone project sites (e.g. tinygist.github.io, 2dfs.github.io) so they
+  credit asadi.io and share one author identity with it. Replace [REPLACE: ...] values.
+
+  1) Author bar: put right after <body> or right before </body>.
+-->
+<div style="font: 14px/1.4 system-ui, sans-serif; padding: 8px 16px; border-bottom: 1px solid #ddd;">
+  By <a href="https://asadi.io/" rel="author">Navid Asadi</a> and co-authors.
+  Paper page with BibTeX and PDF:
+  <a href="https://asadi.io/publication/[REPLACE: slug, e.g. tinygist]">[REPLACE: paper short title] on asadi.io</a>
+</div>
+
+<!-- 2) JSON-LD: put inside <head>. Author @id matches the Person on asadi.io. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "[REPLACE: exact paper title]",
+  "url": "https://asadi.io/publication/[REPLACE: slug]",
+  "sameAs": ["https://doi.org/[REPLACE: DOI]", "https://[REPLACE: project].github.io/"],
+  "datePublished": "[REPLACE: YYYY]",
+  "isPartOf": {"@type": "Event", "name": "[REPLACE: venue, e.g. ACM MobiCom 2026]"},
+  "author": [
+    {"@type": "Person", "@id": "https://asadi.io/#person", "name": "Navid Asadi", "url": "https://asadi.io"},
+    {"@type": "Person", "name": "[REPLACE: co-author]"}
+  ],
+  "codeRepository": "[REPLACE: GitHub URL]"
+}
+</script>
+
+<!--
+  3) Canonical: keep the project site self-canonical (it is a separate page with demos).
+     Do not point its canonical at asadi.io; link to it instead, as above.
+
+  4) Optional: move the project site to a subdomain (e.g. tinygist.asadi.io)
+     - In the project repository add a file named CNAME with one line: tinygist.asadi.io
+     - GitHub repository, Settings, Pages: set the custom domain to tinygist.asadi.io and enforce HTTPS.
+     - Cloudflare DNS: add a record of type CNAME, name tinygist, target <github-user-or-org>.github.io,
+       proxy status DNS only until GitHub issues the certificate, then Proxied.
+     - GitHub redirects the old *.github.io address to the new domain automatically.
+-->

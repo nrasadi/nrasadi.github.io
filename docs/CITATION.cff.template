@@ -1,0 +1,31 @@
+# Copy to the root of a code repository as CITATION.cff.
+# GitHub then shows a "Cite this repository" button with BibTeX and APA.
+# Validate with: pip install cffconvert && cffconvert --validate
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "[REPLACE: software name]"
+repository-code: "https://github.com/[REPLACE: owner/repo]"
+url: "https://asadi.io/publication/[REPLACE: slug]"
+license: "[REPLACE: e.g. MIT]"
+authors:
+  - family-names: "Asadi"
+    given-names: "Navidreza"
+    orcid: "https://orcid.org/[REPLACE: ORCID]"
+    affiliation: "Technical University of Munich"
+    website: "https://asadi.io"
+  - family-names: "[REPLACE]"
+    given-names: "[REPLACE]"
+preferred-citation:
+  type: conference-paper            # or: article
+  title: "[REPLACE: exact paper title]"
+  authors:
+    - family-names: "Asadi"
+      given-names: "Navidreza"
+    - family-names: "[REPLACE]"
+      given-names: "[REPLACE]"
+  collection-title: "[REPLACE: proceedings name, e.g. Proceedings of ACM MobiCom 2026]"
+  conference:
+    name: "[REPLACE: e.g. MobiCom '26]"
+  year: [REPLACE: YYYY]
+  doi: "[REPLACE: DOI]"
+  url: "https://asadi.io/publication/[REPLACE: slug]"
