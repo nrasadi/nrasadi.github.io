@@ -1,0 +1,26 @@
+{%- comment -%} Google Scholar (Highwire Press) tags for one paper page. {%- endcomment -%}
+{%- include pub-data.html pub=include.pub -%}
+<meta name="citation_title" content="{{ include.pub.title | escape }}">
+{%- for a in pub_authors -%}
+  {%- assign parts = a | strip | split: " " -%}
+  {%- assign last = parts | last -%}
+  {%- assign first_n = parts.size | minus: 1 -%}
+  {%- assign first = "" -%}
+  {%- for w in parts limit: first_n -%}{%- assign first = first | append: w | append: " " -%}{%- endfor %}
+<meta name="citation_author" content="{{ last }}, {{ first | strip }}">
+{%- endfor %}
+<meta name="citation_publication_date" content="{{ pub_year }}">
+{%- if include.pub.place %}
+{%- if include.pub.type == "j" %}
+<meta name="citation_journal_title" content="{{ include.pub.place | escape }}">
+{%- else %}
+<meta name="citation_conference_title" content="{{ include.pub.place | escape }}">
+{%- endif %}
+{%- endif %}
+{%- if pub_pdf_direct %}
+<meta name="citation_pdf_url" content="{{ pub_pdf }}">
+{%- endif %}
+{%- if include.pub.doi %}
+<meta name="citation_doi" content="{{ include.pub.doi }}">
+{%- endif %}
+<meta name="citation_abstract_html_url" content="{{ pub_url }}">

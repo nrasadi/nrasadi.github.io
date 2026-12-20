@@ -1,0 +1,65 @@
+{%- comment -%}
+  Per-page metadata: title, description, canonical, robots, Open Graph, Twitter Card,
+  feed discovery, Google Scholar (Highwire) tags on paper pages, and JSON-LD.
+  jekyll-seo-tag is not used, so nothing here is emitted twice.
+{%- endcomment -%}
+{%- assign person_name = site.data.profile.identity.name | default: "Navid Asadi" -%}
+
+{%- if page.seo_title -%}
+  {%- assign seo_title = page.seo_title -%}
+{%- elsif page.url == "/" -%}
+  {%- assign seo_title = site.seo.default_title -%}
+{%- elsif page.title -%}
+  {%- assign seo_title = page.title | append: " | " | append: person_name -%}
+{%- else -%}
+  {%- assign seo_title = site.seo.default_title -%}
+{%- endif -%}
+
+{%- if page.description -%}
+  {%- assign seo_desc = page.description -%}
+{%- elsif page.summary -%}
+  {%- assign seo_desc = page.summary -%}
+{%- elsif page.collection == "publications" or page.collection == "ml_systems" or page.collection == "notes" -%}
+  {%- assign seo_desc = page.content | strip_html | strip_newlines | replace: "  ", " " | strip | truncate: 155 -%}
+{%- else -%}
+  {%- assign seo_desc = site.description -%}
+{%- endif -%}
+{%- assign seo_desc = seo_desc | strip_html | strip_newlines | strip -%}
+
+{%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
+{%- assign og_image = page.image | default: site.seo.og_image | absolute_url -%}
+{%- assign og_type = page.og_type | default: "website" -%}
+
+<title>{{ seo_title | strip_html | escape }}</title>
+<meta name="description" content="{{ seo_desc | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if page.noindex or page.url == "/notes" and site.notes.size == 0 %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<link rel="alternate" type="application/atom+xml" title="ML &amp; Sys | {{ person_name }}" href="{{ '/feed.xml' | absolute_url }}">
+
+<meta property="og:site_name" content="{{ person_name }}">
+<meta property="og:title" content="{{ page.title | default: seo_title | strip_html | escape }}">
+<meta property="og:description" content="{{ seo_desc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:image" content="{{ og_image }}">
+{%- unless page.image %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{%- endunless %}
+<meta property="og:locale" content="en_US">
+{%- if og_type == "article" and page.date and page.collection != "publications" %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@{{ site.seo.twitter }}">
+<meta name="twitter:title" content="{{ page.title | default: seo_title | strip_html | escape }}">
+<meta name="twitter:description" content="{{ seo_desc | escape }}">
+<meta name="twitter:image" content="{{ og_image }}">
+
+{%- if page.collection == "publications" %}
+{% include citation-meta.html pub=page %}
+{%- endif %}
+
+{% include jsonld.html %}

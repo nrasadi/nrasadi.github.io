@@ -77,3 +77,29 @@ hobbies:
     - name: And surely, dreaming!
       icon: #💭
       link:
+# Structured-data identity (JSON-LD Person on every page). Empty values are skipped.
+identity:
+  name: "Navid Asadi"
+  alternate_name: "Navidreza Asadi"
+  job_title: "Researcher in Machine Learning and Systems"
+  affiliation: "Technical University of Munich"
+  affiliation_url: "https://www.tum.de"
+  department: "Chair of Communication Networks"
+  knows_about:
+    - Machine learning systems
+    - Decentralized federated learning
+    - Distributed inference
+    - Edge AI and TinyML
+    - Container image distribution
+    - Kubernetes autoscaling
+    - Network digital twins
+    - Microservice performance modeling
+  same_as:
+    tum: "https://www.ce.cit.tum.de/en/lkn/team/mitarbeiter/asadi-navidreza/"
+    github: "https://github.com/nrasadi"
+    linkedin: "https://www.linkedin.com/in/navidreza-asadi/"
+    x: "https://x.com/NavidrezaAsadi"
+    google_scholar: ""     # [REPLACE: Google Scholar profile URL]
+    orcid: ""              # [REPLACE: ORCID URL]
+    semantic_scholar: ""   # [REPLACE: Semantic Scholar author URL]
+    dblp: ""               # [REPLACE: DBLP author URL]

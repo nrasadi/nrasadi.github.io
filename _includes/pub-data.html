@@ -1,0 +1,33 @@
+{%- comment -%}
+  Normalizes one publication (include.pub) into shared variables:
+  pub_authors (array), pub_year, pub_pdf (absolute or empty), pub_pdf_direct (true when it is a PDF file),
+  pub_kind (Conference, Journal, Workshop, Poster, Report), pub_url (canonical paper page).
+{%- endcomment -%}
+{%- assign p = include.pub -%}
+{%- assign pub_authors = p.authors | remove: "*" | split: ", " -%}
+{%- assign pub_year = p.date | date: "%Y" -%}
+{%- assign pub_url = p.url | absolute_url -%}
+{%- assign pub_pdf = "" -%}
+{%- assign pub_pdf_direct = false -%}
+{%- if p.pdf -%}
+  {%- assign pub_pdf = p.pdf | replace: "\", "/" -%}
+  {%- unless pub_pdf contains "://" -%}
+    {%- assign first_char = pub_pdf | slice: 0 -%}
+    {%- if first_char != "/" -%}{%- assign pub_pdf = "/" | append: pub_pdf -%}{%- endif -%}
+    {%- assign pub_pdf = pub_pdf | absolute_url -%}
+  {%- endunless -%}
+  {%- if pub_pdf contains ".pdf" or pub_pdf contains "/doi/pdf/" -%}{%- assign pub_pdf_direct = true -%}{%- endif -%}
+{%- endif -%}
+{%- assign place_lc = p.place | downcase -%}
+{%- if p.kind -%}{%- assign pub_kind = p.kind -%}{%- else -%}
+{%- case p.type -%}
+  {%- when "j" -%}{%- assign pub_kind = "Journal" -%}
+  {%- when "b" -%}{%- assign pub_kind = "Book chapter" -%}
+  {%- when "p" -%}{%- assign pub_kind = "Patent" -%}
+  {%- when "c" -%}
+    {%- if place_lc contains "poster" or place_lc contains "demo" -%}{%- assign pub_kind = "Poster" -%}
+    {%- elsif place_lc contains "workshop" or place_lc contains "fledge" or place_lc contains "eccai" or place_lc contains "aisec" or place_lc contains "pacmi" or place_lc contains "ngno" -%}{%- assign pub_kind = "Workshop" -%}
+    {%- else -%}{%- assign pub_kind = "Conference" -%}{%- endif -%}
+  {%- else -%}{%- assign pub_kind = "Preprint" -%}
+{%- endcase -%}
+{%- endif -%}

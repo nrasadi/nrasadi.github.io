@@ -1,0 +1,139 @@
+{%- comment -%}
+  Connected JSON-LD. Person and WebSite carry stable @ids; every page type links to them.
+  Values come from rendered page data, so the markup matches what readers see.
+{%- endcomment -%}
+{%- assign id = site.data.profile.identity -%}
+{%- assign home = "/" | absolute_url -%}
+{%- assign person_id = home | append: "#person" -%}
+{%- assign website_id = home | append: "#website" -%}
+{%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
+{%- assign same_as = "" | split: "" -%}
+{%- for s in id.same_as -%}{%- if s[1] and s[1] != "" -%}{%- assign same_as = same_as | push: s[1] -%}{%- endif -%}{%- endfor -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ id.name | jsonify }},
+      "alternateName": {{ id.alternate_name | jsonify }},
+      "url": {{ home | jsonify }},
+      "image": {{ site.data.profile.status.photo | prepend: "/statics/photos/" | absolute_url | jsonify }},
+      "jobTitle": {{ id.job_title | jsonify }},
+      "affiliation": {"@type": "CollegeOrUniversity", "name": {{ id.affiliation | jsonify }}, "url": {{ id.affiliation_url | jsonify }}},
+      "knowsAbout": {{ id.knows_about | jsonify }},
+      "sameAs": {{ same_as | jsonify }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ home | jsonify }},
+      "name": {{ id.name | jsonify }},
+      "inLanguage": "en",
+      "publisher": {"@id": {{ person_id | jsonify }}},
+      "author": {"@id": {{ person_id | jsonify }}}
+    }
+{%- if page.url != "/" %},
+    {
+      "@type": "WebPage",
+      "@id": {{ canonical | append: "#webpage" | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "name": {{ page.title | default: site.title | strip_html | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "author": {"@id": {{ person_id | jsonify }}},
+      {%- if page.collection == "publications" -%}{%- assign mod = page.last_modified_at | default: site.time -%}{%- else -%}{%- assign mod = page.last_modified_at | default: page.date | default: site.time -%}{%- endif %}
+      "dateModified": {{ mod | date_to_xmlschema | jsonify }},
+      "breadcrumb": {"@id": {{ canonical | append: "#breadcrumb" | jsonify }}}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical | append: "#breadcrumb" | jsonify }},
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": {{ home | jsonify }}}
+{%- if page.collection == "publications" -%},
+        {"@type": "ListItem", "position": 2, "name": "Publications", "item": {{ "/publication" | absolute_url | jsonify }}},
+        {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }}}
+{%- elsif page.collection == "ml_systems" -%},
+        {"@type": "ListItem", "position": 2, "name": "ML and Systems", "item": {{ "/ml_systems" | absolute_url | jsonify }}},
+        {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }}}
+{%- elsif page.collection == "notes" -%},
+        {"@type": "ListItem", "position": 2, "name": "Notes", "item": {{ "/notes" | absolute_url | jsonify }}},
+        {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }}}
+{%- elsif page.collection == "resources" -%},
+        {"@type": "ListItem", "position": 2, "name": "Resources", "item": {{ "/resources" | absolute_url | jsonify }}},
+        {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ canonical | jsonify }}}
+{%- else -%},
+        {"@type": "ListItem", "position": 2, "name": {{ page.title | default: site.title | jsonify }}, "item": {{ canonical | jsonify }}}
+{%- endif %}
+      ]
+    }
+{%- endif %}
+{%- if page.collection == "publications" %},
+{%- include pub-data.html pub=page %}
+    {
+      "@type": "ScholarlyArticle",
+      "@id": {{ canonical | append: "#article" | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "mainEntityOfPage": {{ canonical | jsonify }},
+      "datePublished": {{ pub_year | jsonify }},
+      "author": [
+{%- for a in pub_authors -%}
+  {%- assign an = a | strip -%}
+  {%- if an == "Navidreza Asadi" or an == "Navid Asadi" -%}
+        {"@id": {{ person_id | jsonify }}}
+  {%- else -%}
+        {"@type": "Person", "name": {{ an | jsonify }}}
+  {%- endif -%}{%- unless forloop.last -%},{%- endunless %}
+{%- endfor %}
+      ],
+{%- if page.place %}
+      "isPartOf": {"@type": {% if page.type == "j" %}"Periodical"{% else %}"Event"{% endif %}, "name": {{ page.place | jsonify }}},
+{%- endif %}
+{%- if page.doi %}
+      "sameAs": {{ "https://doi.org/" | append: page.doi | jsonify }},
+      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": {{ page.doi | jsonify }}},
+{%- endif %}
+{%- if page.code %}
+      "codeRepository": {{ page.code | jsonify }},
+{%- endif %}
+{%- if page.tags %}
+      "keywords": {{ page.tags | jsonify }},
+{%- endif %}
+      "abstract": {{ page.content | strip_html | strip_newlines | strip | jsonify }}
+    }
+{%- elsif page.collection == "ml_systems" or page.collection == "notes" %},
+    {
+      "@type": "BlogPosting",
+      "@id": {{ canonical | append: "#article" | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: page.excerpt | strip_html | strip_newlines | strip | truncate: 300 | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "mainEntityOfPage": {"@id": {{ canonical | append: "#webpage" | jsonify }}},
+      "author": {"@id": {{ person_id | jsonify }}},
+      "publisher": {"@id": {{ person_id | jsonify }}},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      "keywords": {{ page.tags | join: ", " | jsonify }}
+    }
+{%- elsif page.collection == "resources" %},
+    {
+      "@type": "SoftwareApplication",
+      "@id": {{ canonical | append: "#software" | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "applicationCategory": {{ page.app_category | default: "UtilitiesApplication" | jsonify }},
+      "operatingSystem": "Web browser",
+      "isAccessibleForFree": true,
+      "author": {"@id": {{ person_id | jsonify }}}
+{%- if page.code %},
+      "codeRepository": {{ page.code | jsonify }}
+{%- endif %}
+    }
+{%- endif %}
+  ]
+}
+</script>

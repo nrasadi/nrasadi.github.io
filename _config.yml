@@ -1,15 +1,38 @@
 title: Navid Asadi
 name: Navid's personal website
-# url: http://localhost:4000
-# baseurl: "/nrasadi"
-# url: "https://nrasadi.github.io"
+url: "https://asadi.io"
+baseurl: ""
+lang: en
+description: "Navid Asadi is a researcher at the Technical University of Munich (TUM) working on machine learning and systems, including distributed and decentralized learning, edge AI, and cloud autoscaling."
+
+# Search and social metadata (used by _includes/seo.html and _includes/jsonld.html)
+seo:
+  default_title: "Navid Asadi | ML and Systems Research, Publications, Tools"
+  og_image: /statics/photos/og-default.png
+  twitter: NavidrezaAsadi
+
+# Monetization bridges. Leave empty to hide; nothing links out while empty.
+community_app_url: ""          # e.g. https://club.asadi.io
+subscribe:
+  endpoint: ""                 # Cloudflare Worker or newsletter form action (POST, field "email")
+  matrix: "https://matrix.to/#/#mlsys:tum.de"
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+
+# jekyll-feed only covers _posts; the site feed at /feed.xml is a Liquid template.
+feed:
+  path: /feed/posts.xml
 
 constants:
   max_related_posts: 5
   max_latest_posts: 5
   load_new_posts: 5
 
-permalink: /:categories/:title:output_ext
+# Extensionless URLs (e.g. /publication, /ml_systems/<post>), the form already served live.
+permalink: /:categories/:title
 
 dir_addrs:
   statics: /statics/
@@ -25,9 +48,13 @@ collections:
   resources:
     output: true
   publications:
-    output: false
+    output: true
+    permalink: /publication/:slug
   ml_systems:
     output: true
+  notes:
+    output: true
+    permalink: /notes/:slug
 
 defaults:
   - scope:
@@ -35,13 +62,45 @@ defaults:
       type: "ml_systems"
     values:
       layout: "ml_systems_post"
+      og_type: article
+  - scope:
+      path: ""
+      type: "notes"
+    values:
+      layout: "note"
+      og_type: article
+  - scope:
+      path: ""
+      type: "publications"
+    values:
+      layout: "publication"
+      og_type: article
+  - scope:
+      path: "_resources/poster_evaluation_sheet"
+    values:
+      sitemap: false
+  - scope:
+      path: "_resources/thesis_evaluation_sheet"
+    values:
+      sitemap: false
   - scope:
       path: ""
     values:
       layout: "default"
 
+exclude:
+  - docs/
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .vscode/
+  - .guidelines/
+
 highlighter: rouge
-future: false
+# Publications use dates as sort keys, some in the future (e.g. tinyGist); keep them built.
+future: true
 
 markdown: kramdown
 kramdown:
