@@ -5,7 +5,7 @@ layout: default
 
 {%- comment -%} Topic list: tags used by two or more papers {%- endcomment -%}
 {%- assign all_tags = "" -%}
-{%- for pub in pubs -%}{%- assign all_tags = all_tags | append: pub.tags | append: "," -%}{%- endfor -%}
+{%- for pub in pubs -%}{%- assign pt = pub.tags | join: " " -%}{%- assign all_tags = all_tags | append: pt | append: "," -%}{%- endfor -%}
 {%- assign tag_list = all_tags | split: "," -%}
 {%- assign clean_tags = "" | split: "" -%}
 {%- for t in tag_list -%}{%- assign tt = t | strip -%}{%- if tt != "" -%}{%- assign clean_tags = clean_tags | push: tt -%}{%- endif -%}{%- endfor -%}
@@ -70,7 +70,7 @@ layout: default
     {% else %}{% assign pub_stat = nil %}
   {% endcase %}
 
-  {%- capture topic_attr -%}{%- assign ptags = pub.tags | split: "," -%}{%- for t in ptags -%}{{ t | strip }}{%- unless forloop.last -%}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+  {%- capture topic_attr -%}{%- assign ptags = pub.tags | join: " " | split: "," -%}{%- for t in ptags -%}{{ t | strip }}{%- unless forloop.last -%}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
   {%- assign tag_id = pub_type | upcase | append: count -%}
 
   <article class="w3-row element pub-item" style="border-left: .4em solid {{pub_color}};"

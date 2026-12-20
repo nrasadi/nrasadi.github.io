@@ -75,7 +75,8 @@ layout: boxed_narrow
 {%- assign rel_pubs = "" | split: "" -%}
 {%- for tag in page.tags -%}
   {%- for p in site.publications -%}
-    {%- if p.visible != false and p.tags contains tag -%}{%- assign rel_pubs = rel_pubs | push: p -%}{%- endif -%}
+    {%- assign p_tags = p.tags | join: " " -%}
+    {%- if p.visible != false and p_tags contains tag -%}{%- assign rel_pubs = rel_pubs | push: p -%}{%- endif -%}
   {%- endfor -%}
 {%- endfor -%}
 {%- assign rel_pubs = rel_pubs | uniq -%}

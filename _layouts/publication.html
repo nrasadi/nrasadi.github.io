@@ -26,7 +26,7 @@ layout: default
     {% if page.link %}<a class="btn" href="{{ page.link }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> {% if page.link contains "github.io" %}Project page{% else %}Publisher page{% endif %}</a>{% endif %}
     {% if page.video %}<a class="btn" href="{{ page.video }}" target="_blank" rel="noopener"><i class="fas fa-video" aria-hidden="true"></i> Video</a>{% endif %}
     {% if page.presentation %}<a class="btn" href="{{ page.presentation }}" target="_blank" rel="noopener"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a>{% endif %}
-    {% if page.bibtex %}<button type="button" class="btn" data-copy-target="bibtex"><i class="fas fa-quote-right" aria-hidden="true"></i> <span class="btn-label">Copy BibTeX</span></button>{% endif %}
+    {% if page.bibtex %}<button type="button" class="btn" data-copy-target="bibtex-code"><i class="fas fa-quote-right" aria-hidden="true"></i> <span class="btn-label">Copy BibTeX</span></button>{% endif %}
     <button type="button" class="btn" data-copy="{{ plain_citation | escape }}"><i class="far fa-copy" aria-hidden="true"></i> <span class="btn-label">Copy citation</span></button>
   </div>
 
@@ -64,8 +64,8 @@ layout: default
   {% if page.bibtex %}
   <section class="paper-section bibtex-block">
     <h2 id="bibtex">BibTeX</h2>
-    <pre><code id="bibtex">{{ page.bibtex | strip | escape }}</code></pre>
-    <button type="button" class="btn btn-sm" data-copy-target="bibtex"><span class="btn-label">Copy BibTeX</span></button>
+    <pre><code id="bibtex-code">{{ page.bibtex | strip | escape }}</code></pre>
+    <button type="button" class="btn btn-sm" data-copy-target="bibtex-code"><span class="btn-label">Copy BibTeX</span></button>
   </section>
   {% endif %}
 
@@ -86,10 +86,12 @@ layout: default
   </section>
   {% endif %}
 
-  {%- assign first_tag = page.tags | split: "," | first | strip -%}
+  {%- assign tag_str = page.tags | join: " " -%}
+  {%- assign first_tag = tag_str | split: "," | first | strip -%}
   {%- assign related = "" | split: "" -%}
   {%- for p in site.publications -%}
-    {%- if p.url != page.url and p.visible != false and p.tags contains first_tag -%}{%- assign related = related | push: p -%}{%- endif -%}
+    {%- assign p_tags = p.tags | join: " " -%}
+    {%- if p.url != page.url and p.visible != false and p_tags contains first_tag -%}{%- assign related = related | push: p -%}{%- endif -%}
   {%- endfor -%}
   {% if related.size > 0 %}
   <section class="paper-section">

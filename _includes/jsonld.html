@@ -100,7 +100,7 @@
       "codeRepository": {{ page.code | jsonify }},
 {%- endif %}
 {%- if page.tags %}
-      "keywords": {{ page.tags | jsonify }},
+      "keywords": {{ page.tags | join: " " | jsonify }},
 {%- endif %}
       "abstract": {{ page.content | strip_html | strip_newlines | strip | jsonify }}
     }
