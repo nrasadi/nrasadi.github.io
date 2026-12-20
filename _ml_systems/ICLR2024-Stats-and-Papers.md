@@ -12,7 +12,7 @@ visible: true
 
 The twelfth International Conference on Learning Representations (ICLR 2024) took place during the second week of May in Vienna, Austria. ICLR is widely recognized as one of the premier conferences in the field of machine learning, with a high volume of submissions annually. This post will first present the conference key statistics, followed by a list of papers that received outstanding paper awards and honorable mentions. Lastly, a selection of papers that I find intriguing, based solely on their titles and abstracts, with a few exceptions, will be shared.
 
-### Conference Numbers
+## Conference Numbers
 
 Here is the [ICLR '24](https://media.iclr.cc/Conferences/ICLR2024/ICLR2024-Fact_Sheet.pdf) stats:
 
@@ -28,7 +28,7 @@ If you are not familiar with the major machine learning conferences, the aforeme
 
 {:toc}
 
-### Outstanding Paper Awards
+## Outstanding Paper Awards
 
 - Generalization in diffusion models arises from geometry-adaptive harmonic representations
 - Learning Interactive Real-World Simulators
@@ -36,7 +36,7 @@ If you are not familiar with the major machine learning conferences, the aforeme
 - Protein Discovery with Discrete Walk-Jump Sampling
 - Vision Transformers Need Registers
 
-### Honorable Mentions
+## Honorable Mentions
 
 - Amortizing intractable inference in large language models
 - Approximating Nash Equilibria in Normal-Form Games via Stochastic Optimization
@@ -50,7 +50,7 @@ If you are not familiar with the major machine learning conferences, the aforeme
 - The mechanistic basis of data dependence and abrupt learning in an in-context classification task
 - Towards a statistical theory of data selection under weak supervision 
 
-### My TBR List
+## My TBR List
 
 Here are the papers that initially caught my interest, selected based on their titles and abstracts. As my analysis progresses, this list may subsequently shrink.
 

@@ -32,7 +32,7 @@ _In the above mentioned tasks, whether one can reach the same goal with a limite
 
 They try to find an answer for this question by employing the ideas behind generative adversarial neural networks (GANs). One of the key challenges in applying machine learning methods is _data scarcity_; there are very few positive samples, that cause an unexpected behavior, leading to a highly imbalanced dataset which makes it difficult for neural networks to learn.
 
-### Followings are a few point worth noting about this paper:
+## Followings are a few point worth noting about this paper:
 
 - It is a workshop paper and, therefore, is immature. They evaluate their initial findings on very simple applications:
   1. Inferring protocol-compliant packets for CAN protocols that are being used in in-vehicle networks;

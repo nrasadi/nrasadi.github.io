@@ -18,25 +18,25 @@ Below, are the notes I have taken during the talk, that might be helpful if you 
 Watch the full talk on ACM CoNEXT's YouTube Channel.
 {: .caption}
 
-#### Limited Visibility in Networking:
+## Limited Visibility in Networking:
 
 - Application layer is neglected in the networking community
 - Rethinking applications' place in networking
 - Why tighter application-network ties?
 
-#### Opportunities:
+## Opportunities:
 
 1. New classes of solutions to address or mask networks challenges
 2. New and impactful pathways to leverage networking insights
 
-#### Why Now? What Is Missing?
+## Why Now? What Is Missing?
 
-##### An increasingly pressing need:
+### An increasingly pressing need:
 
 - More users with heavier applications (e.g., video streaming, video analytics, etc.)
 - We need to rethink the stack for good performance and efficiency ➡️ A new networking subdiscipline
 
-#### How can we do this?
+## How can we do this?
 
 1. Understanding app operations
     - Automatic tools for app introspection
@@ -47,7 +47,7 @@ Watch the full talk on ACM CoNEXT's YouTube Channel.
 **Shift of Applications:** <br> Traditional Web ➡️ Video ➡️ ML/AI
 {: .note}
 
-#### Traditional Web:
+## Traditional Web:
 
 - Loading a simple page
 - Slow page loads ➡️ revenue loss, low search rank, unusable services
@@ -69,23 +69,23 @@ Watch the full talk on ACM CoNEXT's YouTube Channel.
     - How: Learning push/preload policies
     - State: Network bandwidth, latency, CPU speed, cache contents, page dependency graph
 
-##### Win from data-driven linkage of app and network ties:
+### Win from data-driven linkage of app and network ties:
 
   - Up to 61% faster page loads without any slowdown.
 
 ---
 
-#### Video Streaming
+## Video Streaming
 
 Video is partitioned into chunks of usually a few seconds.
 ABR is used: If the video rate is higher than the capacity, the bitrate should be reduced.
 
-##### Questions
+### Questions
 
 - When to download the next chunk?
 - Which bitrate to choose?
 
-##### Why is ABT Challenging:
+### Why is ABT Challenging:
 
 1. Network throughput is variable and uncertain
 2. Conflicting QoE goals
@@ -97,16 +97,16 @@ ABR is used: If the video rate is higher than the capacity, the bitrate should b
 - States: Past chunk throughput, past chunk download time, next chunk sizes, current buffer size, remaining chunks, past chunk bitrate
 - Actions: Different bitrates
 
-#### Short Video Streaming Is Popular
+## Short Video Streaming Is Popular
 
-##### Traditional vs. Short Video Streaming:
+### Traditional vs. Short Video Streaming:
 
 In short videos users swipe between different videos. Therefore, there is a need to download and buffer chunks of different videos instead of sequential chunks of the same video.
 
 - Challenges: Dealing with network uncertainty
 - Proposal: Dashlet (NSDI '23):
 
-##### Application constraints dictate priorities between most chunks:
+### Application constraints dictate priorities between most chunks:
 
 1. Later chunks in a video are only reachable via earlier ones.
 2. Later videos are only reachable via swipes from earlier ones.
@@ -121,17 +121,17 @@ In short videos users swipe between different videos. Therefore, there is a need
 
 ---
 
-#### ML/AI: ML Inference (Video Analytics)
+## ML/AI: ML Inference (Video Analytics)
 
-##### Live video analytics pipelines:
+### Live video analytics pipelines:
 
 - Video frame ➡️ CNN ➡️ model output (e.g., bounding boxes, etc.)
 
-##### Goal:
+### Goal:
 
 - Maximize query accuracy subject to latency and resource constraints.
 
-##### Exploiting temporal redundancies in video
+### Exploiting temporal redundancies in video
 
 - Key Challenge: What level of redundancy is enough for safe filtering in ML analytics?
 - insight: Cheap, Low-level CV features can help predict changes in model results.
@@ -139,7 +139,7 @@ In short videos users swipe between different videos. Therefore, there is a need
 - Challenge: Threshold values for differences must be adaptively tuned to specific scene/query.
 - Results: Filter 50-90% of frames via application introspection and linking to network observations.
 
-##### A new network bottleneck
+### A new network bottleneck
 
 - Insight: Workloads outgrowing GPU devices
 - Time-sharing of GPU memory
@@ -147,7 +147,7 @@ In short videos users swipe between different videos. Therefore, there is a need
 - Issue: PCIe links between CPUs and GPUs are not fast enough for real-time inference
 - Insight: Across 24 different architectures, 43% of the layers are shared.
 
-##### Opportunity: Merging layers
+### Opportunity: Merging layers
 
 - Benefits:
     1. Faster swaps
@@ -161,7 +161,7 @@ In short videos users swipe between different videos. Therefore, there is a need
 
 ---
 
-#### Future Work
+## Future Work
 
 - New use cases for network hardware
 - Network bottlenecks in new places

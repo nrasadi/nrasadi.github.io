@@ -28,7 +28,7 @@ This suggests that there is indeed room for simpler, more interpretable methods 
 
 Apparently, networked systems community has already reached to the same conclusion as in the last few years, we are mostly seeing ML-based methods that are either highly interpretable or are combined with rule-based and/or statistically tractable methods in a hybrid fashion that are being applied to system problems.
 
-### Fairly important notes to be considered about this paper:
+## Fairly important notes to be considered about this paper:
 
 - Whether an LSTM-based model as an ML method is good for this particular problem in the first place, would be an important question which is obviously out of the scope of this paper as they assume that _other researchers are applying it; hence, are practically applicable_.
 

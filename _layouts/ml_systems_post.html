@@ -1,69 +1,94 @@
 ---
 layout: boxed_narrow
 ---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<div id="reading-progress" aria-hidden="true"></div>
 
 {% if page.photo.link %}
     {% assign image_path = page.photo.link | relative_url %}
     {% assign static_image = site.static_files | where: "path", image_path | first %}
     {% if static_image %}
-        <div>
-            <img src="{{image_path}}" alt="{{page.photo.caption}}" class="w3-image" style="width: 100%;">
+        <figure style="margin:0;">
+            <img src="{{image_path}}" alt="{{ page.photo.alt | default: page.photo.caption | strip_html | escape }}" class="w3-image" style="width: 100%;" fetchpriority="high">
             {% if page.photo.caption != nil %}
-                <div class="article-caption">{{ page.photo.caption | markdownify }}</div>
+                <figcaption class="article-caption">{{ page.photo.caption | markdownify }}</figcaption>
             {% endif %}
-        </div>
+        </figure>
     {% endif %}
 {% endif %}
-<div><i class="far fa-calendar-alt article-icon"></i> {{ page.date | date_to_string }}{% if page.author != nil %} - <i class="fas fa-user"></i> {{ page.author }} {%endif%}</div>
-<div>
-{%for category in page.categories%}
-<i class="fas fa-th-list article-icon"></i><span class="w3-tag w3-round w3-small">{{category}}</span>
-{%endfor%}
+
+<div class="post-meta">
+  <span><i class="fas fa-user article-icon" aria-hidden="true"></i> By <a href="/" rel="author">{{ page.author | default: site.data.profile.identity.name }}</a></span>
+  <span><i class="far fa-calendar-alt article-icon" aria-hidden="true"></i> Published <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
+  {% if page.last_modified_at %}<span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></span>{% endif %}
+  <span><i class="far fa-clock article-icon" aria-hidden="true"></i> {{ minutes }} min read</span>
+  {% for category in page.categories %}<span><i class="fas fa-th-list article-icon" aria-hidden="true"></i> <span class="w3-tag w3-round w3-small">{{category}}</span></span>{% endfor %}
 </div>
 <hr>
-<div class="mlsys-article">
-{{ content }}
+
+{% if page.tldr %}<div class="tldr"><strong>Short answer.</strong> {{ page.tldr | markdownify | remove: "<p>" | remove: "</p>" }}</div>{% endif %}
+
+<div class="post-layout">
+  <details class="toc" data-auto hidden>
+    <summary>On this page</summary>
+    <nav aria-label="Table of contents"><ol></ol></nav>
+  </details>
+  <div class="mlsys-article">
+  {{ content }}
+  </div>
 </div>
-<!-- <br><br><br><br><br><br> -->
+
+{% if page.paper_slug %}{% include paper-callout.html slug=page.paper_slug %}{% endif %}
+
+{% if page.tags.size > 0 %}
 <p style="padding-left: 1em; margin-top: 1em; text-align: right;">
-    {% assign tags = page.tags %}
-    <!-- {% if tags.size >= 1 %} -->
-        {% for tag in tags %}
-            <span class="w3-tag w3-round w3-small">{{tag}}</span>
-        {% endfor %}
-    <!-- {% endif %} -->
+  {% for tag in page.tags %}<span class="w3-tag w3-round w3-small">{{tag}}</span> {% endfor %}
 </p>
-
-<!-- OTHER POSTS  -->
-
-{% if page.tags != empty or page.categories != empty %}
-  {% assign more_posts = true %}
-{% else %}
-  {% assign more_posts = false %}
 {% endif %}
+
+{%- comment -%} Related posts: shared tags or categories {%- endcomment -%}
 {% assign unique_posts = "" | split: "," %}
-{% if more_posts %}
-    {% for tag in page.tags %}
-        {% for post in site.ml_systems %}
-            {% if post.tags contains tag and post.url != page.url %}
-                {% assign unique_posts = unique_posts | push: post %}
-            {% endif %}
-        {% endfor %}
+{% for tag in page.tags %}
+  {% for post in site.ml_systems %}
+    {% if post.tags contains tag and post.url != page.url %}{% assign unique_posts = unique_posts | push: post %}{% endif %}
+  {% endfor %}
+{% endfor %}
+{% for category in page.categories %}
+  {% for post in site.ml_systems %}
+    {% if post.categories contains category and post.url != page.url %}{% assign unique_posts = unique_posts | push: post %}{% endif %}
+  {% endfor %}
+{% endfor %}
+{% assign unique_posts = unique_posts | uniq %}
+{% if unique_posts.size > 0 %}
+<section>
+  <h2 class="mlsys-latest-articles" style="font-size:1.25em;">Related posts</h2>
+  <hr>
+  <ul class="fa-ul">
+    {% for post in unique_posts limit: site.constants.max_related_posts %}
+      <li><span class="fa-li"><i class="fas fa-chevron-right" aria-hidden="true"></i></span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {% endfor %}
-    <!--  -->
-    {% for category in page.categories %}
-        {% for post in site.ml_systems %}
-            {% if post.categories contains category and post.url != page.url %}
-                {% assign unique_posts = unique_posts | push: post %}
-            {% endif %}
-        {% endfor %}
-    {% endfor %}
-    {% assign unique_posts = unique_posts | uniq %}
-    <h3 class="mlsys-latest-articles">Related Posts</h3>
-    <hr>
-    <ul class="fa-ul">
-        {% for post in unique_posts limit: site.constants.max_related_posts %}
-            <li><span class="fa-li"><i class="fas fa-chevron-right"></i></span><a href="{{ post.url }}">{{ post.title }}</a></li>
-        {% endfor %}
-    </ul>
+  </ul>
+</section>
 {% endif %}
+
+{%- assign rel_pubs = "" | split: "" -%}
+{%- for tag in page.tags -%}
+  {%- for p in site.publications -%}
+    {%- if p.visible != false and p.tags contains tag -%}{%- assign rel_pubs = rel_pubs | push: p -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign rel_pubs = rel_pubs | uniq -%}
+{% if rel_pubs.size > 0 %}
+<section>
+  <h2 class="mlsys-latest-articles" style="font-size:1.25em;">Related papers</h2>
+  <hr>
+  <ul class="fa-ul">
+    {% for p in rel_pubs limit: 3 %}
+      <li><span class="fa-li"><i class="fas fa-file-alt" aria-hidden="true"></i></span><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% include subscribe-box.html %}

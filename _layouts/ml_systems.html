@@ -16,12 +16,12 @@ layout: boxed
     {% else %}
         <div class="m10 l11s10">
     {% endif %}
-            <i class="fas fa-cut fa-lg w3-xlarge" id="mlsys-info-icon"></i>
+            <i class="fas fa-cut fa-lg w3-xlarge" id="mlsys-info-icon" aria-hidden="true"></i>
             {{ content }}
         </div>
     {% if photo_available %}
         <div class="w3-cell m4 l4 w3-cell-middle w3-margin w3-padding w3-mobile">
-            <img src="{{page.photo.link}}" class="w3-round w3-image w3-card-3" alt="{{page.photo.caption}}" style="border-radius: 5%;">
+            <img src="{{page.photo.link}}" class="w3-round w3-image w3-card-3" alt="{{page.photo.caption}}" width="510" height="509" style="border-radius: 5%;">
         </div>
     {% endif %}
 </div>
@@ -30,76 +30,45 @@ layout: boxed
 <div class="w3-container">
     <h2 class="mlsys-latest-articles">Latest</h2>
     <hr>
-    {% assign all_posts = site.ml_systems | where_exp: item, "item.visible != true" | sort: "date" | reverse %}
+    {% assign all_posts = site.ml_systems | where_exp: "item", "item.visible != false" | sort: "date" | reverse %}
     <div style="text-align:justify" class="w3-margin w3-container">
         <div id="article-list">
             <ul class="fa-ul">
-                {% for post in all_posts limit:site.constants.max_latest_posts %}
-                    {% if post.visible != false %}
-                        <li class="article-item">
-                            <span class="fa-li"><i class="fas fa-chevron-right"></i></span>
-                            <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-                            <br>
-                            <div class="mlsys-dates">{{ post.date | date: "%B %d, %Y" }}</div>
-                            <div>{{ post.excerpt | markdownify }}</div>
-                        </li>
-                    {% endif %}
+                {% for post in all_posts %}
+                    <li class="article-item{% if forloop.index > site.constants.max_latest_posts %} more-item{% endif %}"{% if forloop.index > site.constants.max_latest_posts %} data-more{% endif %}>
+                        <span class="fa-li"><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+                        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                        <br>
+                        <div class="mlsys-dates"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time></div>
+                        <div>{{ post.excerpt | markdownify }}</div>
+                    </li>
                 {% endfor %}
             </ul>
         </div>
+        {% if all_posts.size > site.constants.max_latest_posts %}
         <div style="display: flex; justify-content: center;">
-            <button id="more-button" class="w3-center">More<br><i class="fas fa-chevron-down"></i></button>
+            <button type="button" id="more-button" class="w3-center" hidden>More<br><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
         </div>
+        {% endif %}
     </div>
+    {% include subscribe-box.html %}
 </div>
 
 <script>
-    var posts = [];
-    {% for post in all_posts %}
-        var postObj = {
-            "title": "{{ post.title }}",
-            "url": "{{ post.url }}",
-            "date": "{{ post.date | date: '%B %d, %Y' }}",
-            "excerpt": "{{ post.excerpt | replace: '\n', ' ' | replace: '\r', ' ' | strip_newlines }}"
-        };
-        posts.push(postObj);
-    {% endfor %}
-
-    var articleList = document.getElementById("article-list");
-    var ulElement = articleList.querySelector("ul");
-    var moreButton = document.getElementById("more-button");
-    var articleCount = {{ site.constants.max_latest_posts }};
-    var totalArticles = posts.length;
-
-    if (articleCount >= totalArticles) {
-        moreButton.style.display = "none";
-    } else {
-        moreButton.style.display = "block";
-    }
-    
-    moreButton.addEventListener("click", function() {
-        if (articleCount < totalArticles) {
-            for (var i = articleCount; i < Math.min(articleCount + {{ site.constants.load_new_posts }}, totalArticles); i++) {
-                var post = posts[i];
-
-                var listItem = document.createElement("li");
-                listItem.classList.add("article-item");
-                listItem.innerHTML = "<span class='fa-li'><i class='fas fa-chevron-right'></i></span>" +
-                                     "<h3><a href='" + post.url + "'>" + post.title + "</a></h3>" +
-                                     "<br>" +
-                                     "<div class='mlsys-dates'>" + post.date + "</div>" +
-                                     "<div>" + post.excerpt + "</div>";
-                
-                ulElement.appendChild(listItem);
-            }
-            
-            articleCount += {{ site.constants.load_new_posts }};
-            
-            if (articleCount >= totalArticles) {
-                moreButton.style.display = "none";
-            }
-        }
+  /* All posts are in the HTML; JS only folds the older ones behind "More". */
+  (function () {
+    var btn = document.getElementById('more-button');
+    if (!btn) return;
+    var step = {{ site.constants.load_new_posts }};
+    var rest = function () { return document.querySelectorAll('#article-list li[data-more]:not(.shown)'); };
+    rest().forEach(function (li) { li.style.display = 'none'; });
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var r = rest();
+      for (var i = 0; i < Math.min(step, r.length); i++) { r[i].style.display = ''; r[i].classList.add('shown'); }
+      if (!rest().length) btn.hidden = true;
     });
+  })();
 </script>
     
 </div>
