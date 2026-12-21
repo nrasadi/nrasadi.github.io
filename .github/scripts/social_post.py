@@ -130,7 +130,23 @@ def hashtags(tags, limit=3):
     return " ".join(out)
 
 
+def profile_links():
+    prof = yaml.safe_load(open(os.path.join(ROOT, "_data", "profile.yml"), encoding="utf-8")) or {}
+    same = (prof.get("identity") or {}).get("same_as") or {}
+    return [("🌐", "asadi.io", SITE), ("📄", "Publications", SITE + "/publication"), ("✍️", "ML & Sys", SITE + "/ml_systems"),
+            ("🎓", "Scholar", same.get("google_scholar")), ("💼", "LinkedIn", same.get("linkedin"))]
+
+
+def footer():
+    return " | ".join(f'{icon} <a href="{url}">{html.escape(label)}</a>' for icon, label, url in profile_links() if url)
+
+
 def caption(item, papers, fresh):
+    text, button = caption_body(item, papers, fresh)
+    return text + "\n\n" + footer(), button
+
+
+def caption_body(item, papers, fresh):
     e = html.escape
     if item["kind"] == "paper":
         head = f"📄 <b>New paper at {e(item['venue'])}</b>" if item["venue"] else "📄 <b>New paper</b>"
@@ -139,6 +155,7 @@ def caption(item, papers, fresh):
             lines.append(f"🏆 {e(item['award'])}")
         if item["text"]:
             lines += ["", e(item["text"])]
+        lines += ["", "#paper"]
         return "\n".join(lines), "Read the paper"
     pf = papers.get(item.get("paper") or "")
     if item["kind"] == "note":
@@ -156,10 +173,9 @@ def caption(item, papers, fresh):
             extra += f"  🏆 {e(pf['award'])}"
         if extra.strip():
             lines += ["", extra.strip()]
-    tags = hashtags(item["tags"])
-    if tags:
-        lines += ["", tags]
-    return "\n".join(lines), "Read the article"
+    tags = ("#note " if item["kind"] == "note" else "#article ") + hashtags(item["tags"])
+    lines += ["", tags.strip()]
+    return "\n".join(lines), "Read the note" if item["kind"] == "note" else "Read the article"
 
 
 def send_telegram(item, text, button):
@@ -180,9 +196,43 @@ def send_telegram(item, text, button):
     return body["result"]["message_id"]
 
 
+def to_plain(text):
+    t = re.sub(r'<a href="([^"]+)">([^<]*)</a>', r"\2 (\1)", text)
+    return html.unescape(re.sub(r"<[^>]+>", "", t))
+
+
+def send_matrix(item, text, button):
+    """Post to a Matrix room (e.g. #mlsys:tum.de) as an image followed by the text."""
+    import requests, uuid, urllib.parse
+    hs = (os.environ.get("MATRIX_HOMESERVER") or "https://matrix.org").rstrip("/")
+    head = {"Authorization": "Bearer " + os.environ["MATRIX_ACCESS_TOKEN"]}
+    room = os.environ.get("MATRIX_ROOM") or "#mlsys:tum.de"
+    if room.startswith("#"):
+        r = requests.get(f"{hs}/_matrix/client/v3/directory/room/{urllib.parse.quote(room)}", headers=head, timeout=30)
+        room = r.json()["room_id"]
+    base = f"{hs}/_matrix/client/v3/rooms/{urllib.parse.quote(room)}/send/m.room.message/"
+    if item.get("photo"):
+        with open(item["photo"], "rb") as fh:
+            up = requests.post(f"{hs}/_matrix/media/v3/upload", headers={**head, "Content-Type": "image/png"},
+                               params={"filename": os.path.basename(item["photo"])}, data=fh.read(), timeout=60).json()
+        if "content_uri" in up:
+            requests.put(base + uuid.uuid4().hex, headers=head, timeout=30, json={
+                "msgtype": "m.image", "body": os.path.basename(item["photo"]), "url": up["content_uri"],
+                "info": {"mimetype": "image/png", "w": 1200, "h": 630}})
+    full = text + f'\n\n👉 <a href="{item["url"]}">{html.escape(button)}</a>' if item.get("url") else text
+    r = requests.put(base + uuid.uuid4().hex, headers=head, timeout=30, json={
+        "msgtype": "m.text", "body": to_plain(full), "format": "org.matrix.custom.html",
+        "formatted_body": full.replace("\n", "<br>")})
+    body = r.json()
+    if "event_id" not in body:
+        raise RuntimeError(f"Matrix error for {item.get('id')}: {body}")
+    return body["event_id"]
+
+
 # name: (function, environment variable that enables it)
 CHANNELS = {
     "telegram": (send_telegram, "TELEGRAM_BOT_TOKEN"),
+    "matrix": (send_matrix, "MATRIX_ACCESS_TOKEN"),
     # "x": (send_x, "X_API_KEY"),
     # "linkedin": (send_linkedin, "LINKEDIN_TOKEN"),
 }
@@ -213,9 +263,54 @@ def wait_live(url, minutes=15):
     return False
 
 
+INTRO = """📌 <b>Welcome to ML ∪ Sys</b>
+
+I am Navidreza Asadi, a researcher at the Technical University of Munich (TUM). Here I share short write-ups of our papers and of work I find worth reading, at the meeting point of machine learning and systems:
+
+🔹 Edge and tiny ML, from microcontrollers that learn together to inference on IoT devices
+🔹 Kubernetes autoscaling and digital twins, including attacks on autoscalers
+🔹 Container images that carry large ML models
+🔹 Security and privacy in mobile networks
+
+What you will find here:
+#article  one post a day from the ML &amp; Sys blog, oldest first
+#paper  an alert when a new paper comes out
+#note  short notes
+
+Each post links to the full article with figures, the paper, and BibTeX."""
+
+
+def intro(state, dry):
+    """Remove the article posts sent so far, put them back at the front of the queue,
+    then send and pin the channel intro (Telegram only)."""
+    text = INTRO + "\n\n" + footer()
+    photo = os.path.join(ROOT, "statics/brand/mlsys-intro.png")
+    if dry:
+        print(text, "\n[photo]", photo)
+        return
+    import requests
+    token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ.get("TELEGRAM_CHAT_ID") or "@mlsysblog"
+    api = f"https://api.telegram.org/bot{token}"
+    posted, queue = state.setdefault("posted", {}), state.setdefault("queue", [])
+    for item_id in sorted(posted, key=lambda k: posted[k].get("at", ""), reverse=True):
+        mid = posted[item_id].get("telegram")
+        if mid:
+            print("deleteMessage", item_id, requests.post(api + "/deleteMessage", data={"chat_id": chat, "message_id": mid}, timeout=30).json())
+        if item_id.startswith(("article:", "note:")) and item_id not in queue:
+            queue.insert(0, item_id)
+        del posted[item_id]
+    with open(photo, "rb") as fh:
+        r = requests.post(api + "/sendPhoto", data={"chat_id": chat, "caption": text, "parse_mode": "HTML"}, files={"photo": fh}, timeout=60).json()
+    if not r.get("ok"):
+        raise RuntimeError(f"intro failed: {r}")
+    mid = r["result"]["message_id"]
+    print("pinChatMessage", requests.post(api + "/pinChatMessage", data={"chat_id": chat, "message_id": mid, "disable_notification": False}, timeout=30).json())
+    state["intro"] = {"telegram": mid, "at": dt.date.today().isoformat()}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["push", "daily", "set-photo"], required=True)
+    ap.add_argument("--mode", choices=["push", "daily", "set-photo", "intro"], required=True)
     ap.add_argument("--state", required=True)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--all", action="store_true", help="dry run: print every queued item")
@@ -237,6 +332,12 @@ def main():
 
     items, papers = collect()
     state = json.load(open(args.state)) if os.path.exists(args.state) and os.path.getsize(args.state) else {}
+
+    if args.mode == "intro":
+        intro(state, args.dry_run)
+        if not args.dry_run:
+            json.dump(state, open(args.state, "w"), indent=1, sort_keys=True)
+        return
     if "seen" not in state:  # first run: queue the archive, mark papers as seen
         backlog = sorted((i for i in items.values() if i["kind"] in ("article", "note")), key=lambda i: (i["date"], i["id"]))
         state = {"seen": sorted(items), "queue": [i["id"] for i in backlog], "posted": {}}

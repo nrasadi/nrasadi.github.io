@@ -2,7 +2,8 @@
 #  - On push to main: new articles, notes, and papers are posted once the page is live.
 #  - Every day: the next post from the backlog of older articles (one per day).
 # Setup: repository secret MLSYSBOTTOKEN (bot is an admin of the channel),
-# optional repository variable TELEGRAM_CHAT_ID. State lives on the `telegram-state` branch.
+# optional repository variable TELEGRAM_CHAT_ID. Matrix (Element): secret MATRIX_ACCESS_TOKEN,
+# variables MATRIX_HOMESERVER and MATRIX_ROOM; the account must be able to post in the room. State lives on the `telegram-state` branch.
 name: Social posts
 
 on:
@@ -14,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily = post the next backlog item, push = post new items, set-photo = set the channel photo"
+        description: "daily = next backlog item, push = new items, intro = replace posted items with a pinned intro, set-photo = channel photo"
         type: choice
-        options: [daily, push, set-photo]
+        options: [daily, push, intro, set-photo]
         default: daily
       dry_run:
         description: "Print the message without sending or saving state"
@@ -59,6 +60,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.MLSYSBOTTOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@mlsysblog' }}
+          MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}
+          MATRIX_HOMESERVER: ${{ vars.MATRIX_HOMESERVER }}
+          MATRIX_ROOM: ${{ vars.MATRIX_ROOM || '#mlsys:tum.de' }}
           SITE_URL: https://asadi.io
         run: |
           MODE="${{ github.event_name == 'push' && 'push' || inputs.mode || 'daily' }}"
