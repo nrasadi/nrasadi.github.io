@@ -13,3 +13,5 @@ It is an effort aiming at keeping myself updated with new findings, recent advan
 Occasionally delving into the depth, often shallower and broader, and mostly just pointers to papers, talks and posts; with zero guarantee on the correctness of the content.     
 
 Feel free to leave comments, point out any mistakes (rest assured, there will be many), and share your own knowledge. Your contribution is greatly valued.
+
+New articles and paper alerts also appear on the Telegram channel [@mlsysblog](https://t.me/mlsysblog).
