@@ -8,7 +8,6 @@ authors: "Navidreza Asadi*, Dalal Ali*, Răzvan-Mihai Ursu, Wolfgang Kellerer"
 type: "c"
 place: "ACM SOSP 2025 Practical Adoption Challenges of ML for Systems Workshop (SOSP-PACMI '25)"
 date: "2025/10/13"
-status: "a"
 # award: "Best Poster Award"
 pdf: https://dl.acm.org/doi/pdf/10.1145/3766882.3767176
 link: "https://dl.acm.org/doi/abs/10.1145/3766882.3767176"

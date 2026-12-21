@@ -7,7 +7,6 @@ authors: "Navidreza Asadi*, Michele Guardiani*, Wolfgang Kellerer, Jafar Mohamma
 type: "c"
 place: "ACM CCS AISec 2026"
 date: "2026/11/15"
-status: "a"
 # award: "Best Poster Award"
 # pdf: files\papers\NavidrezaAsadi_MobiCom2026_TinyGist.pdf
 # link: "https://doi.org/10.1145/3737899.3768527"
