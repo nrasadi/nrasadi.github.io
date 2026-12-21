@@ -19,9 +19,9 @@ contact:
   formspree: https://formspree.io/f/mrgoybop
 
 social:
-  # - name: Google Scholar
-  #   link: /
-  #   class: fas fa-graduation-cap fa-2x
+  - name: Google Scholar
+    link: https://scholar.google.com/citations?user=XWs1jbEAAAAJ
+    class: ai ai-google-scholar ai-2x
   # - name: Telegram
   #   link: https://t.me/nrasadi
   #   class: fab fa-telegram fa-2x
@@ -99,7 +99,7 @@ identity:
     github: "https://github.com/nrasadi"
     linkedin: "https://www.linkedin.com/in/navidreza-asadi/"
     x: "https://x.com/NavidrezaAsadi"
-    google_scholar: ""     # [REPLACE: Google Scholar profile URL]
+    google_scholar: "https://scholar.google.com/citations?user=XWs1jbEAAAAJ"
     orcid: ""              # [REPLACE: ORCID URL]
     semantic_scholar: ""   # [REPLACE: Semantic Scholar author URL]
     dblp: ""               # [REPLACE: DBLP author URL]

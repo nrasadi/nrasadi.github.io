@@ -118,4 +118,17 @@
     form.addEventListener('reset', function () { setTimeout(apply, 0); });
     apply();
   }
+
+  /* Every link opens in a new tab, except in-page anchors, mail, phone, and downloads. */
+  function newTab(a) {
+    var h = a.getAttribute('href') || '';
+    if (!h || h.charAt(0) === '#' || /^(javascript|mailto|tel):/i.test(h) || a.hasAttribute('download')) return;
+    a.target = '_blank';
+    if (!/\bnoopener\b/.test(a.rel)) a.rel = (a.rel + ' noopener').trim();
+  }
+  document.querySelectorAll('a[href]').forEach(newTab);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a) newTab(a);
+  }, true);
 })();

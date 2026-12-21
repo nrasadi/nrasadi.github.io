@@ -113,7 +113,7 @@ a {  color: #c10000;}
 /* a {color: rgb(250, 250, 150);} */
 
 /* Social Icons */
-i.fab, i.fa, i.fas {color: #222; }
+i.fab, i.fa, i.fas, i.ai {color: #222; }
 i.fa-gitlab:hover{color: #E65100;}
 i.fa-github:hover{color: #4f4f98;}
 i.fa-envelope:hover{color: #870000;}

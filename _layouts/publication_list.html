@@ -3,19 +3,10 @@ layout: default
 ---
 {%- assign pubs = site.publications | where_exp: "item", "item.visible != false" | sort: "date" | reverse -%}
 
-{%- comment -%} Topic list: tags used by two or more papers {%- endcomment -%}
-{%- assign all_tags = "" -%}
-{%- for pub in pubs -%}{%- assign pt = pub.tags | join: " " -%}{%- assign all_tags = all_tags | append: pt | append: "," -%}{%- endfor -%}
-{%- assign tag_list = all_tags | split: "," -%}
-{%- assign clean_tags = "" | split: "" -%}
-{%- for t in tag_list -%}{%- assign tt = t | strip -%}{%- if tt != "" -%}{%- assign clean_tags = clean_tags | push: tt -%}{%- endif -%}{%- endfor -%}
-{%- assign uniq_tags = clean_tags | uniq | sort -%}
-{%- assign topics = "" | split: "" -%}
-{%- for t in uniq_tags -%}
-  {%- assign n = 0 -%}
-  {%- for c in clean_tags -%}{%- if c == t -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-  {%- if n >= 2 -%}{%- assign topics = topics | push: t -%}{%- endif -%}
-{%- endfor -%}
+{%- assign topics = site.data.pub_topics -%}
+{%- assign kinds_present = "" | split: "" -%}
+{%- for pub in pubs -%}{%- include pub-data.html pub=pub -%}{%- assign kinds_present = kinds_present | push: pub_kind -%}{%- endfor -%}
+{%- assign kinds_present = kinds_present | uniq -%}
 {%- assign years = "" | split: "" -%}
 {%- for pub in pubs -%}{%- assign y = pub.date | date: "%Y" -%}{%- assign years = years | push: y -%}{%- endfor -%}
 {%- assign years = years | uniq -%}
@@ -23,6 +14,7 @@ layout: default
 <div class="w3-container box w3-mobile page-prose">
 <h1>{{ page.title }}</h1>
 {{ content }}
+<p class="pub-legend"><span class="eq-star">*</span> equal contribution</p>
 
 <form id="pub-filters" class="pub-filters" hidden aria-label="Filter publications">
   <label>Year
@@ -31,8 +23,8 @@ layout: default
   <label>Topic
     <select name="topic"><option value="">All topics</option>{% for t in topics %}<option>{{ t }}</option>{% endfor %}</select>
   </label>
-  <label>Venue type
-    <select name="kind"><option value="">All types</option><option>Conference</option><option>Journal</option><option>Workshop</option><option>Poster</option><option>Preprint</option></select>
+  <label>Type
+    <select name="kind"><option value="">All types</option>{% for k in site.data.pub_kinds %}{% if kinds_present contains k %}<option>{{ k }}</option>{% endif %}{% endfor %}</select>
   </label>
   <button type="reset" class="btn btn-sm">Reset</button>
   <span id="pub-count" class="pub-count" aria-live="polite"></span>
@@ -70,7 +62,7 @@ layout: default
     {% else %}{% assign pub_stat = nil %}
   {% endcase %}
 
-  {%- capture topic_attr -%}{%- assign ptags = pub.tags | join: " " | split: "," -%}{%- for t in ptags -%}{{ t | strip }}{%- unless forloop.last -%}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+  {%- assign topic_attr = pub.topic | default: "" -%}
   {%- assign tag_id = pub_type | upcase | append: count -%}
 
   <article class="w3-row element pub-item" style="border-left: .4em solid {{pub_color}};"
@@ -81,18 +73,16 @@ layout: default
 
     <div class="w3-col w3-left " style="width:95%; padding-left: 1em; margin-left: 1em; margin-top: -.1em;">
       <h3 style="font-size:1em; margin:0; font-family:inherit !important;"><a class="pub-title" href="{{ pub.url | relative_url }}">{{ pub.title }}</a></h3>
-      {%- assign me_marked = pub.authors | replace: "Navidreza Asadi", '<span class="pub-me">Navidreza Asadi</span>' -%}
-      <div>{{ me_marked }}</div>
+      <div>{{ pub_authors_html }}</div>
       <p>
         {% if pub.place %} <span class="pub pub-name">{{pub.place}} </span> {% endif %}
-        <span class="pub-kind">{{ pub_kind }}</span>
         {% if pub.IF %}<span class="pub pub-goodness">Impact Factor: {{pub.IF}}</span>
         {% elsif pub.acceptance_rate %}<span class="pub pub-goodness">Acceptance Rate: {{ pub.acceptance_rate }}%</span>{% endif %}
         {% if pub_stat %}<span class="pub pub-stat">({{pub_stat}})</span>{% endif %}
         {% if pub.award %}<span class="pub pub-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ pub.award }}</span>{% endif %}
       </p>
       <div class="pub-icons">
-        <a class="pub-page-link" href="{{ pub.url | relative_url }}">Paper page</a>
+        <a class="pub-page-link" href="{{ pub.url | relative_url }}" title="Paper page with summary and BibTeX"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper page</a>
         {% if pub.pdf %}<a href="{{ pub_pdf }}" target="_blank" rel="noopener" title="PDF" aria-label="PDF of {{ pub.title | escape }}"><i class="fas fa-file-pdf icon" aria-hidden="true"></i></a>{% endif %}
         {% if pub.presentation %}<a href="{{pub.presentation}}" target="_blank" rel="noopener" title="Presentation" aria-label="Slides"><i class="fas fa-file-powerpoint icon" aria-hidden="true"></i></a>{% endif %}
         {% if pub.video %}<a href="{{pub.video}}" target="_blank" rel="noopener" title="Video" aria-label="Video"><i class="fas fa-file-video icon" aria-hidden="true"></i></a>{% endif %}
@@ -102,7 +92,7 @@ layout: default
         {% if pub.link %}<a href="{{pub.link}}" target="_blank" rel="noopener" title="Publisher or project page" aria-label="Publisher or project page"><i class="fas fa-external-link-alt icon" aria-hidden="true"></i></a>{% endif %}
         {% if pub.bibtex %}<button type="button" class="icon-btn" data-copy="{{ pub.bibtex | strip | escape }}" title="Copy BibTeX" aria-label="Copy BibTeX"><i class="fas fa-quote-right icon" aria-hidden="true"></i><span class="btn-label visually-hidden">Copy BibTeX</span></button>{% endif %}
         {% if pub.scholar %}<a href="{{pub.scholar}}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar-square icon" aria-hidden="true"></i></a>{% endif %}
-        {% for misc in pub.misc %}
+        {% for misc in pub.misc %}{% if misc.title contains "Equal Contribution" %}{% continue %}{% endif %}
           {% if misc.link and misc.title %}<span class="pub pub-misc"><a href="{{misc.link}}">{{misc.title}}{{misc.desc}}</a></span>
           {% elsif misc.title %}<span class="pub pub-misc">{{misc.title}}{{misc.desc}}</span>{% endif %}
         {% endfor %}

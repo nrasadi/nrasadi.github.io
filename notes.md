@@ -6,9 +6,9 @@ description: "Short technical notes by Navid Asadi on machine learning systems, 
 ---
 {% assign notes = site.notes | sort: "date" | reverse %}
 <div class="page-prose">
-<p>Short notes (100 to 300 words) on machine learning and systems: a result worth remembering, a paper worth reading, or a trick that saved a day. Longer pieces go to <a href="/ml_systems">ML &amp; Sys</a>. A feed is at <a href="/notes/feed.xml">/notes/feed.xml</a>.</p>
+<p>Short notes on machine learning and systems. <a href="/notes/feed.xml">Feed</a>.</p>
 {% if notes.size == 0 %}
-<p>The first notes are on their way. Until then, the <a href="/ml_systems">ML &amp; Sys articles</a> and the <a href="/publication">publications</a> are the best place to start.</p>
+<p>No notes yet.</p>
 {% else %}
 <ol class="entry-list" reversed>
 {% for n in notes %}

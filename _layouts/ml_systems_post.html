@@ -47,19 +47,28 @@ layout: boxed_narrow
 </p>
 {% endif %}
 
-{%- comment -%} Related posts: shared tags or categories {%- endcomment -%}
-{% assign unique_posts = "" | split: "," %}
-{% for tag in page.tags %}
-  {% for post in site.ml_systems %}
-    {% if post.tags contains tag and post.url != page.url %}{% assign unique_posts = unique_posts | push: post %}{% endif %}
-  {% endfor %}
-{% endfor %}
-{% for category in page.categories %}
-  {% for post in site.ml_systems %}
-    {% if post.categories contains category and post.url != page.url %}{% assign unique_posts = unique_posts | push: post %}{% endif %}
-  {% endfor %}
-{% endfor %}
-{% assign unique_posts = unique_posts | uniq %}
+{%- comment -%}
+  Related posts: posts about papers on the same topic first (newest first), then posts that share a tag.
+  Related papers: other papers on the same topic as this post's paper.
+{%- endcomment -%}
+{%- assign own_pub = site.publications | where: "slug", page.paper_slug | first -%}
+{%- assign topic = own_pub.topic | default: "" -%}
+{%- assign visible_posts = site.ml_systems | where_exp: "p", "p.visible != false" | sort: "date" | reverse -%}
+{%- assign unique_posts = "" | split: "" -%}
+{%- if topic != "" -%}
+  {%- for post in visible_posts -%}
+    {%- if post.url != page.url and post.paper_slug -%}
+      {%- assign pp = site.publications | where: "slug", post.paper_slug | first -%}
+      {%- if pp.topic == topic -%}{%- assign unique_posts = unique_posts | push: post -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- for tag in page.tags -%}
+  {%- for post in visible_posts -%}
+    {%- if post.url != page.url and post.tags contains tag -%}{%- assign unique_posts = unique_posts | push: post -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign unique_posts = unique_posts | uniq -%}
 {% if unique_posts.size > 0 %}
 <section>
   <h2 class="mlsys-latest-articles" style="font-size:1.25em;">Related posts</h2>
@@ -73,13 +82,9 @@ layout: boxed_narrow
 {% endif %}
 
 {%- assign rel_pubs = "" | split: "" -%}
-{%- for tag in page.tags -%}
-  {%- for p in site.publications -%}
-    {%- assign p_tags = p.tags | join: " " -%}
-    {%- if p.visible != false and p_tags contains tag -%}{%- assign rel_pubs = rel_pubs | push: p -%}{%- endif -%}
-  {%- endfor -%}
-{%- endfor -%}
-{%- assign rel_pubs = rel_pubs | uniq -%}
+{%- if topic != "" -%}
+  {%- assign rel_pubs = site.publications | where: "topic", topic | where_exp: "p", "p.visible != false and p.slug != page.paper_slug" | sort: "date" | reverse -%}
+{%- endif -%}
 {% if rel_pubs.size > 0 %}
 <section>
   <h2 class="mlsys-latest-articles" style="font-size:1.25em;">Related papers</h2>

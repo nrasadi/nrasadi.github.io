@@ -1,13 +1,11 @@
 {%- assign featured = site.publications | where: "featured", true | sort: "date" | reverse -%}
 <section class="w3-container box w3-mobile home-intro" aria-labelledby="home-title">
   <h1 id="home-title">Navid Asadi</h1>
-  <p class="lead">I am a researcher in machine learning and systems at the Technical University of Munich (TUM), in the Chair of Communication Networks. I design and measure systems that train and serve machine learning models across many machines, from microcontrollers to Kubernetes clusters.</p>
-  <p>My work covers decentralized federated learning on tiny devices, distributed inference at the edge, container image distribution for ML, and the behavior of cloud autoscalers under attack. This site collects my papers, the ML &amp; Sys articles I write, and the open-source tools I build.</p>
+  <p class="lead">I research machine learning systems at the Technical University of Munich (TUM), from microcontrollers that learn together to Kubernetes clusters that scale under attack.</p>
   <nav class="home-links" aria-label="Sections">
-    <a class="btn btn-primary" href="/publication">Publications</a>
-    <a class="btn" href="/ml_systems">ML &amp; Sys articles</a>
-    <a class="btn" href="/resources">Open-source tools</a>
-    <a class="btn" href="/notes">Notes</a>
+    <a href="/publication"><i class="fas fa-file-alt" aria-hidden="true"></i> Publications</a>
+    <a href="/ml_systems"><i class="fas fa-pen" aria-hidden="true"></i> Articles</a>
+    <a href="/resources"><i class="fas fa-tools" aria-hidden="true"></i> Open-source tools</a>
   </nav>
   {% if featured.size > 0 %}
   <h2 style="font-size:1.2em; margin-top:1.2em;">Selected papers</h2>

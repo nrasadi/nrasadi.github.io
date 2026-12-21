@@ -1,7 +1,7 @@
 {%- comment -%}
   Normalizes one publication (include.pub) into shared variables:
   pub_authors (array), pub_year, pub_pdf (absolute or empty), pub_pdf_direct (true when it is a PDF file),
-  pub_kind (Conference, Journal, Workshop, Poster, Report), pub_url (canonical paper page).
+  pub_kind (Conference, Journal, Preprint), pub_letter (C, J, R), pub_authors_html, pub_url (canonical paper page).
 {%- endcomment -%}
 {%- assign p = include.pub -%}
 {%- assign pub_authors = p.authors | remove: "*" | split: ", " -%}
@@ -18,16 +18,10 @@
   {%- endunless -%}
   {%- if pub_pdf contains ".pdf" or pub_pdf contains "/doi/pdf/" -%}{%- assign pub_pdf_direct = true -%}{%- endif -%}
 {%- endif -%}
-{%- assign place_lc = p.place | downcase -%}
-{%- if p.kind -%}{%- assign pub_kind = p.kind -%}{%- else -%}
+{%- comment -%} Venue type follows the C/J/R tag: workshops and posters count as conference papers. {%- endcomment -%}
 {%- case p.type -%}
-  {%- when "j" -%}{%- assign pub_kind = "Journal" -%}
-  {%- when "b" -%}{%- assign pub_kind = "Book chapter" -%}
-  {%- when "p" -%}{%- assign pub_kind = "Patent" -%}
-  {%- when "c" -%}
-    {%- if place_lc contains "poster" or place_lc contains "demo" -%}{%- assign pub_kind = "Poster" -%}
-    {%- elsif place_lc contains "workshop" or place_lc contains "fledge" or place_lc contains "eccai" or place_lc contains "aisec" or place_lc contains "pacmi" or place_lc contains "ngno" -%}{%- assign pub_kind = "Workshop" -%}
-    {%- else -%}{%- assign pub_kind = "Conference" -%}{%- endif -%}
-  {%- else -%}{%- assign pub_kind = "Preprint" -%}
+  {%- when "j" -%}{%- assign pub_kind = "Journal" -%}{%- assign pub_letter = "J" -%}
+  {%- when "c" -%}{%- assign pub_kind = "Conference" -%}{%- assign pub_letter = "C" -%}
+  {%- else -%}{%- assign pub_kind = "Preprint" -%}{%- assign pub_letter = "R" -%}
 {%- endcase -%}
-{%- endif -%}
+{%- assign pub_authors_html = p.authors | replace: "*", '<span class="eq-star" title="Equal contribution">*</span>' | replace: "Navidreza Asadi", '<span class="pub-me">Navidreza Asadi</span>' -%}
