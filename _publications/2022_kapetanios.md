@@ -1,6 +1,7 @@
 ---
 title: "KAPETÁNIOS: Automated Kubernetes Adaptation through a Digital Twin"
 slug: "kapetanios"
+topic: "Cloud autoscaling and digital twins"
 doi: "10.1109/NoF55974.2022.9942649"
 tags: "Kubernetes, Digital Twin, Machine Learning, Horizontal Pod Autoscaler"
 authors: "Johannes Zerwas, Patrick Krämer, Răzvan-Mihai Ursu, Navidreza Asadi, Phil Rodgers, Leon Wong, Wolfgang Kellerer"

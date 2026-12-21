@@ -1,6 +1,7 @@
 ---
 title: "On Abstraction Trade-Offs in Data-Driven Performance Modeling of Multi-Tier Microservices"
 slug: "microservice-abstraction-tradeoffs"
+topic: "Cloud autoscaling and digital twins"
 tags: "Cloud Computing, Digital Twins, Learning (Artificial Intelligence), Resource Allocation, Kubernetes, Simulation, Prective Models, Chained Services, Performance Modeling, Data-Driven Approaches"
 authors: "Răzvan-Mihai Ursu, Navidreza Asadi, Wolfgang Kellerer"
 type: "c"

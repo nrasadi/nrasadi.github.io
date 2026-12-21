@@ -1,6 +1,7 @@
 ---
 title: "Adaptive Segmented Decentralized Federated Learning on Tiny Devices"
 slug: "tinygist"
+topic: "Edge and tiny ML"
 featured: true
 doi: "10.1145/3795866.3844490"
 tags: "Decentralized Federated Learning, Gossip Learning, Communication Efficient, Embedded Systems, Microcontroller, Adaptive Learning Rate, Digital Twins, Scalable Systems"

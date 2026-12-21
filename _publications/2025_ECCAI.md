@@ -1,8 +1,8 @@
 ---
 title: "Comparative Performance and Cost Analysis of Computer Vision in Edge-Cloud Continuum"
 slug: "edge-cloud-computer-vision-cost"
+topic: "Edge and tiny ML"
 doi: "10.1145/3769696.3771218"
-kind: "Workshop"
 tags: "Edge Computing, Deep Learning, Distributed Systems, Distributed Deep Learning, Efficient Deep Learning, Scalable Deep Learning, Early Exit, Split Computing"
 authors: "Hongyu Guo, Navidreza Asadi, Giovanni Bartolomeo, Patrick Laufer, Jörg Ott, Wolfgang Kellerer"
 type: "c"

@@ -1,7 +1,7 @@
 ---
 title: "Build Less, Pull Less, Restart Never: Fast Container Image Distribution and In-Place Updates"
 slug: "mitrafsnap"
-kind: "Poster"
+topic: "Container images"
 tags: "Edge Computing, Deep Learning, Distributed Systems, Distributed Deep Learning, Containers, Orchestration, Scalable Deep Learning, File Storage, File Distribution, In-Place Updates"
 authors: "Navidreza Asadi, Bohdan Garchu, Giovanni Bartolomeo, Jörg Ott, Wolfgang Kellerer"
 type: "c"

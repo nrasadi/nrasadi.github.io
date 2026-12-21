@@ -1,7 +1,7 @@
 ---
 title: "Beyond Layers: Container Registries for Files Distribution and On-Demand Image Partitioning"
 slug: "beyond-layers"
-kind: "Poster"
+topic: "Container images"
 tags: "Edge Computing, Deep Learning, Distributed Systems, Distributed Deep Learning, Containers, Orchestration, Scalable Deep Learning"
 authors: "Giovanni Bartolomeo*, Navidreza Asadi*, Wolfgang Kellerer, Jörg Ott, Nitinder Mohan"
 type: "c"

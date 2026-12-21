@@ -1,6 +1,7 @@
 ---
 title: "Comparative Analysis Between Decentralized and Centralized Network Digital Twins of Kubernetes Clusters"
 slug: "centralized-vs-decentralized-digital-twins"
+topic: "Cloud autoscaling and digital twins"
 tags: "Cloud Computing, Digital Twins, Learning (Artificial Intelligence), Resource Allocation, Kubernetes"
 authors: "Răzvan-Mihai Ursu, Navidreza Asadi, Johannes Zerwas, Leon Wong, Wolfgang Kellerer"
 type: "c"

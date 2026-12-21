@@ -1,8 +1,8 @@
 ---
 title: "WaveSurfer - Scheduling Irregular Pulsing Attacks on Microservice Autoscaling"
 slug: "wavesurfer"
+topic: "Cloud autoscaling and digital twins"
 doi: "10.1145/3744969.3748419"
-kind: "Poster"
 tags: "Cloud Computing, Deep Learning, Distributed Systems, Adversarial Benchmarking, Containers, Orchestration, Scalability, Attacks, Anti-Patterns, Microservices, Autoscaling, ML Applications, Performance Evaluation, Resource Allocation"
 authors: "Navidreza Asadi, Răzvan-Mihai Ursu, Johannes Zerwas, Leon Wong, Wolfgang Kellerer"
 type: "c"

@@ -1,6 +1,7 @@
 ---
 title: "Which Autoscaler Is Running? Classifying Controllers from Outside and Inside"
 slug: "autoscaler-fingerprinting"
+topic: "Cloud autoscaling and digital twins"
 featured: true
 tags: "Cloud Computing, Kubernetes, Microservices, Autoscaling, Controller Fingerprinting, Machine Learning, Traffic Analysis, Black-Box Classification, Resource Allocation, Conformance Testing"
 authors: "Navidreza Asadi, Wolfgang Kellerer"

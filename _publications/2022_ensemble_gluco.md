@@ -1,6 +1,7 @@
 ---
 title: "An Ensemble Mobile-Cloud Computing Method for Affordable and Accurate Glucometer Readout"
 slug: "glucometer-ensemble"
+topic: "Edge and tiny ML"
 doi: "10.48550/arXiv.2301.01758"
 tags: "Edge Computing, Deep Learning, Distributed Systems, Distributed Deep Learning, Efficient Deep Learning, Scalable Deep Learning, Smart Health"
 authors: "Navidreza Asadi, Maziar Goudarzi"
