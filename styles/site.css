@@ -202,3 +202,22 @@ i.fa-google-scholar:hover { color: #4285f4 !important; }
 .post-card-body .mlsys-dates { margin: .35em 0 0 !important; position: static !important; }
 .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 700px) { .topic-grid { grid-template-columns: 1fr; } }
+
+/* Small screens */
+@media screen and (max-width: 700px) {
+  /* Header: brand, theme toggle, and burger share one 64px bar */
+  nav.topnav:not(.responsive) { height: 64px; align-items: center; }
+  nav.topnav .site-brand { margin: 0; height: 64px; display: flex; align-items: center; }
+  nav.topnav #index { margin-top: 0; padding-top: 0; padding-bottom: 0; display: flex; align-items: center; line-height: 1; }
+  #dark-mode-button { top: 0 !important; height: 64px !important; padding: 0 1em !important; display: flex !important; align-items: center; }
+  #burger { top: 21px !important; }
+  /* Justified prose */
+  .box p, .box li, .page-prose p, .feature-item p, .topic-desc { text-align: justify; hyphens: auto; }
+  /* Publication list: badge above the title instead of overlapping it */
+  .pub-item { display: flex; flex-direction: column; padding-left: .6em; }
+  .pub-item > .w3-col { width: auto !important; float: none; margin: 0 !important; padding: 0 !important; }
+  .pub-item .pub-typecount { display: inline-block; margin: 0 0 .4em !important; }
+}
+/* Labels keep their box when they wrap */
+.pub-name, .pub-award, .pub-goodness, .pub-misc, .pub-stat, .chip { display: inline-block; max-width: 100%; vertical-align: middle; margin-bottom: .3em; }
+.pub-abstract, .pub-page-link { white-space: nowrap; }
