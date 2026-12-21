@@ -18,17 +18,16 @@ IF: 10.6
 # status: "a"
 pdf: "https://arxiv.org/pdf/2210.08376.pdf"
 link: "https://ieeexplore.ieee.org/abstract/document/10153399"
-bibtex: "
-@article{asadi2023variant,   
-  title={Variant Parallelism: Lightweight Deep Convolutional Models for Distributed Inference on IoT Devices},   
-  author={Asadi, Navidreza and Goudarzi, Maziar},    
-  journal={IEEE Internet of Things Journal},    
-  year={2023},    
-  publisher={IEEE},    
-  doi={10.1109/JIOT.2023.3285877},    
-  url={https://ieeexplore.ieee.org/abstract/document/10153399}    
-}
-"
+bibtex: |
+  @article{asadi2023variant,
+    title={Variant Parallelism: Lightweight Deep Convolutional Models for Distributed Inference on IoT Devices},
+    author={Asadi, Navidreza and Goudarzi, Maziar},
+    journal={IEEE Internet of Things Journal},
+    year={2023},
+    publisher={IEEE},
+    doi={10.1109/JIOT.2023.3285877},
+    url={https://ieeexplore.ieee.org/abstract/document/10153399}
+  }
 summary: "We spread small variants of a CNN over IoT devices. Every variant predicts all classes, so the ensemble is fast and tolerates failed devices."
 problem: "Model parallelism sends large intermediate tensors between devices, and class parallelism limits the number of devices to the number of classes. Both lose the answer when a single device fails."
 contributions: ["Variant parallelism, a bottom-up method that places a lighter variant of one base model on each device.", "Variants that differ in input size, width, and last layers, trained together.", "Top-k compression of worker outputs and an aggregation step without trainable parameters that accepts any subset of answers."]

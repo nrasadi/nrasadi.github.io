@@ -17,14 +17,14 @@ code: "https://github.com/nrasadi/glucometer-reading"
 pdf: "https://arxiv.org/pdf/2301.01758.pdf"
 link: "https://arxiv.org/abs/2301.01758"
 visible: true
-bibtex: "@article{asadi2023ensemble,
-  title={An Ensemble Mobile-Cloud Computing Method for Affordable and Accurate Glucometer Readout},
-  author={Asadi, Navidreza and Goudarzi, Maziar},
-  journal={CoRR:2301.01758},
-  year={2023},
-  doi={10.48550/arXiv.2301.01758}
-}
-"
+bibtex: |
+  @article{asadi2023ensemble,
+    title={An Ensemble Mobile-Cloud Computing Method for Affordable and Accurate Glucometer Readout},
+    author={Asadi, Navidreza and Goudarzi, Maziar},
+    journal={CoRR:2301.01758},
+    year={2023},
+    doi={10.48550/arXiv.2301.01758}
+  }
 summary: "We read glucometer screens from phone photos by merging a phone model and a cloud model, reaching 97.7% accuracy with 45x less upload."
 problem: "Patients without connected glucometers type readings into health apps by hand. This is tiring and causes errors. Reading the screen from a photo needs high accuracy with little training data, and an answer even without a network."
 contributions: ["An ensemble that merges digit boxes from a phone detector and a cloud detector, with the phone as a fallback.", "A simple compression step that uploads the brightness channel of the image alone.", "A data synthesizer that produced one million labeled training images from real photos.", "Open-source code."]

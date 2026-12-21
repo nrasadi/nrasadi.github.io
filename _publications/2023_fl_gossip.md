@@ -11,22 +11,21 @@ date: "2023/12/02"
 # status: "a"
 pdf: https://dl.acm.org/doi/pdf/10.1145/3630048.3630181
 link: "https://dl.acm.org/doi/10.1145/3630048.3630181"
-bibtex: "
-@inproceedings{10.1145/3630048.3630181,
-author = {Wulfert, Lars and Asadi, Navidreza and Chung, Wen-Yu and Wiede, Christian and Grabmaier, Anton},
-title = {Adaptive Decentralized Federated Gossip Learning for Resource-Constrained IoT Devices},
-year = {2023},
-isbn = {9798400704475},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3630048.3630181},
-doi = {10.1145/3630048.3630181},
-pages = {27–33},
-numpages = {7},
-keywords = {decentralized federated learning, communication efficient, microcontroller, adaptive learning rate, embedded systems, gossip learning},
-series = {DistributedML 2023}
-}
-"
+bibtex: |
+  @inproceedings{10.1145/3630048.3630181,
+    author = {Wulfert, Lars and Asadi, Navidreza and Chung, Wen-Yu and Wiede, Christian and Grabmaier, Anton},
+    title = {Adaptive Decentralized Federated Gossip Learning for Resource-Constrained IoT Devices},
+    year = {2023},
+    isbn = {9798400704475},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3630048.3630181},
+    doi = {10.1145/3630048.3630181},
+    pages = {27–33},
+    numpages = {7},
+    keywords = {decentralized federated learning, communication efficient, microcontroller, adaptive learning rate, embedded systems, gossip learning},
+    series = {DistributedML 2023}
+  }
 misc:
     - title: "Acceptance Rate: 35%"
 summary: "We adapt the learning rate on each device so that microcontrollers can train one model by gossip, with no server, higher accuracy, and less traffic."

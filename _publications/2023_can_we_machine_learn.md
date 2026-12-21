@@ -16,15 +16,16 @@ date: "2023/04"
 # status: "a"
 # pdf: "https://ieeexplore.ieee.org/abstract/document/10175422"
 link: "https://ieeexplore.ieee.org/abstract/document/10175422"
-bibtex: "@inproceedings{ursu2023towards,
-  title={Towards Digital Network Twins: Can we Machine Learn Network Function Behaviors?},
-  author={Ursu, Razvan-Mihai and Zerwas, Johannes and Kraemer, Patrick and Asadi, Navidreza and Rodgers, Phil and Wong, Leon and Kellerer, Wolfgang},
-  booktitle={2023 IEEE 9th International Conference on Network Softwarization (NetSoft)},
-  pages={438--443},
-  year={2023},
-  organization={IEEE},
-  doi={10.1109/NetSoft57336.2023.10175422}
-}"
+bibtex: |
+  @inproceedings{ursu2023towards,
+    title={Towards Digital Network Twins: Can we Machine Learn Network Function Behaviors?},
+    author={Ursu, Razvan-Mihai and Zerwas, Johannes and Kraemer, Patrick and Asadi, Navidreza and Rodgers, Phil and Wong, Leon and Kellerer, Wolfgang},
+    booktitle={2023 IEEE 9th International Conference on Network Softwarization (NetSoft)},
+    pages={438--443},
+    year={2023},
+    organization={IEEE},
+    doi={10.1109/NetSoft57336.2023.10175422}
+  }
 summary: "We learn the behavior of the NGINX ingress load balancer in Kubernetes from data, a step toward fast data-driven network digital twins."
 problem: "Digital twins need models of network functions that are both fast and accurate. Writing these models by hand requires detailed knowledge of each component and its internal feedback loops."
 contributions: ["A black-box and a gray-box approach to learn the behavior of a load balancer deployed in Kubernetes.", "Two metrics that judge a learned load balancer by its pod ranking and by its wrong pod choices."]

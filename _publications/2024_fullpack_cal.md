@@ -15,15 +15,14 @@ place: "IEEE Computer Architecture Letters (CAL)"
 date: "2024/02"
 # pdf: "https://arxiv.org/pdf/2211.06982.pdf"
 link: "https://ieeexplore.ieee.org/abstract/document/10449368"
-bibtex: "
-@article{katebi2024fullpack,
+bibtex: |
+  @article{katebi2024fullpack,
     title={FullPack: Full Vector Utilization for Sub-Byte Quantized Vector-Matrix Multiplication on General Purpose CPUs},
     author={Katebi, Hossein and Asadi, Navidreza and Goudarzi, Maziar},
     journal={IEEE Computer Architecture Letters},
     year={2024},
     publisher={IEEE}
   }
-"
 
 summary: "FullPack stores 4-, 2-, and 1-bit weights with no padding bits and unpacks them with few vector shifts, speeding up quantized inference on CPUs."
 problem: "CPU vector units work on whole bytes. Methods that pack sub-byte values leave empty spacer bits between them, so part of every memory load and vector register is wasted."

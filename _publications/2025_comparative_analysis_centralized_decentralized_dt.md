@@ -15,12 +15,13 @@ date: "2025/05"
 # status: "a"
 # pdf: ""
 # link: ""
-bibtex: "@inproceedings{centralized_decentralized_dt2025,
-  title={Comparative Analysis Between Decentralized and Centralized Network Digital Twins of Kubernetes Clusters},
-  author={Ursu, Răzvan-Mihai and Asadi, Navidreza and Zerwas, Johannes and Wong, Leon and Kellerer, Wolfgang},
-  booktitle={11th IEEE International Conference on Network Softwarization (NetSoft 2025)},
-  year={2025},
-}"
+bibtex: |
+  @inproceedings{centralized_decentralized_dt2025,
+    title={Comparative Analysis Between Decentralized and Centralized Network Digital Twins of Kubernetes Clusters},
+    author={Ursu, Răzvan-Mihai and Asadi, Navidreza and Zerwas, Johannes and Wong, Leon and Kellerer, Wolfgang},
+    booktitle={11th IEEE International Conference on Network Softwarization (NetSoft 2025)},
+    year={2025},
+  }
 summary: "We compare a handcrafted Kubernetes simulator with two data-driven digital twins. The centralized twin is the most accurate and the fastest."
 problem: "Network digital twins must predict cluster behavior faster than real time, and detailed simulators become too slow. How much abstraction a data-driven twin can use and stay accurate is not well understood."
 contributions: ["A decentralized twin that replaces the load balancer, autoscaler, and delay models of a simulator with learned ones.", "A centralized twin based on a multivariate Lag-Llama model that learns the cluster as a whole.", "An evaluation of the three twins against 72 hours of measurements from a real cluster."]

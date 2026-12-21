@@ -12,19 +12,18 @@ date: "2025/09/10"
 # award: "Best Poster Award"
 pdf: "https://dl.acm.org/doi/pdf/10.1145/3744969.3748419"
 link: "https://dl.acm.org/doi/10.1145/3744969.3748419"
-bibtex: "
-@inproceedings{asadi2025wavesurfer,
-  title={WaveSurfer - Scheduling Irregular Pulsing Attacks on Microservice Autoscaling},
-  author = {Asadi, Navidreza and Ursu, Răzvan-Mihai and Zerwas, Johannes and Wong, Leon and Kellerer, Wolfgang},
-  conference={ACM SIGCOMM 2025},
-  year={2025},
-  publisher={Association for Computing Machinery},
-  isbn = {9798400720260},
-  address = {New York, NY, USA},
-  url = {https://doi.org/10.1145/3744969.3748419},
-  doi = {10.1145/3744969.3748419},
-}
-"
+bibtex: |
+  @inproceedings{asadi2025wavesurfer,
+    title={WaveSurfer - Scheduling Irregular Pulsing Attacks on Microservice Autoscaling},
+    author = {Asadi, Navidreza and Ursu, Răzvan-Mihai and Zerwas, Johannes and Wong, Leon and Kellerer, Wolfgang},
+    conference={ACM SIGCOMM 2025},
+    year={2025},
+    publisher={Association for Computing Machinery},
+    isbn = {9798400720260},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3744969.3748419},
+    doi = {10.1145/3744969.3748419},
+  }
 seo_title: "WaveSurfer: Pulsing Attacks on Kubernetes Autoscaling (SIGCOMM 2025)"
 summary: "Short traffic pulses placed on top of natural peaks make the Kubernetes autoscaler waste far more resources per attack request."
 problem: "Autoscalers add replicas fast and remove them slowly to stay stable. This caution lets shaped traffic keep capacity allocated, and earlier pulsing attacks assume floods much larger than normal traffic."

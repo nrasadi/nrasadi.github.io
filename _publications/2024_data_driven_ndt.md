@@ -14,12 +14,13 @@ place: "WueWoWas '24"
 date: "2024/10"
 award: "Best Paper Award"
 # status: "a"
-bibtex: "@inproceedings{ursu2024towards,
-  title={Towards Data-Driven Approaches for Network Digital Twins of Microservice-Based Architectures},
-  author={Ursu, Răzvan-Mihai and Asadi, Navidreza and Wong, Leon and Kellerer, Wolfgang},
-  booktitle={2024 KuVS Fachgespräch - Würzburg Workshop on 6G Networks (WueWoWas '24)},
-  year={2024},
-}"
+bibtex: |
+  @inproceedings{ursu2024towards,
+    title={Towards Data-Driven Approaches for Network Digital Twins of Microservice-Based Architectures},
+    author={Ursu, Răzvan-Mihai and Asadi, Navidreza and Wong, Leon and Kellerer, Wolfgang},
+    booktitle={2024 KuVS Fachgespräch - Würzburg Workshop on 6G Networks (WueWoWas '24)},
+    year={2024},
+  }
 summary: "We outline how data-driven models of applications, load balancers, and autoscalers form a network digital twin for Kubernetes clusters."
 problem: "Network digital twins help operators tune Kubernetes clusters, but twins built on detailed simulators become too slow for decisions on short timescales as clusters grow."
 contributions: ["An architecture that uses network digital twins to optimize Kubernetes clusters.", "A summary of our data-driven models of application and load balancer behavior.", "Results on learning-based improvements of the Horizontal Pod Autoscaler."]

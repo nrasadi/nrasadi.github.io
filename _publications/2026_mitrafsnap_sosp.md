@@ -12,15 +12,14 @@ date: "2026/09/29"
 # award: "Best Poster Award"
 # pdf: https://2026.sosp.org/assets/papers/2026-sosp-paper13.pdf
 # link: "https://2026.sosp.org/assets/papers/2026-sosp-paper13.pdf"
-bibtex: "
-@inproceedings{asadi2026sosp,   
-  title={Build Less, Pull Less, Restart Never: Fast Container Image Distribution and In-Place Updates},
-  author={Asadi, Navidreza and Garchu, Bohdan and Bartolomeo, Giovanni and Ott, Jörg and Kellerer, Wolfgang},
-  booktitle={The 32nd ACM Symposium on Operating Systems Principles (SOSP)},
-  year={2026},
-  publisher={Association for Computing Machinery}
-}
-"
+bibtex: |
+  @inproceedings{asadi2026sosp,
+    title={Build Less, Pull Less, Restart Never: Fast Container Image Distribution and In-Place Updates},
+    author={Asadi, Navidreza and Garchu, Bohdan and Bartolomeo, Giovanni and Ott, Jörg and Kellerer, Wolfgang},
+    booktitle={The 32nd ACM Symposium on Operating Systems Principles (SOSP)},
+    year={2026},
+    publisher={Association for Computing Machinery}
+  }
 summary: "MitraFSnap builds container images of large models quickly, pulls them lazily, and updates a running container in place without a restart."
 problem: "Large files such as model weights make container images slow to build and pull. An update to these files normally replaces the container, so the service stops and loads everything again."
 contributions: ["An OCI-compatible builder, registry, and containerd snapshotter for images with large artifacts.", "2DFS allotments with stargz chunk indexes, so a worker prefetches some files and streams the rest.", "In-place refresh of the mounted layers of a running container at chunk granularity."]

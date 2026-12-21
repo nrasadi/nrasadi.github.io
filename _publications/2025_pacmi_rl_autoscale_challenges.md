@@ -12,15 +12,14 @@ status: "a"
 # award: "Best Poster Award"
 pdf: https://dl.acm.org/doi/pdf/10.1145/3766882.3767176
 link: "https://dl.acm.org/doi/abs/10.1145/3766882.3767176"
-bibtex: "
-@inproceedings{asadi2025challenges,
-  title={Challenges in Designing Robust RL-Based Autoscalers},
-  author={Asadi, Navidreza and Ali, Dalal and Ursu, Razvan-Mihai and Kellerer, Wolfgang},
-  booktitle={ACM SOSP 2025 Proceedings of the 4th Workshop on Practical Adoption Challenges of ML for Systems},
-  pages={44--49},
-  year={2025}
-}
-"
+bibtex: |
+  @inproceedings{asadi2025challenges,
+    title={Challenges in Designing Robust RL-Based Autoscalers},
+    author={Asadi, Navidreza and Ali, Dalal and Ursu, Razvan-Mihai and Kellerer, Wolfgang},
+    booktitle={ACM SOSP 2025 Proceedings of the 4th Workshop on Practical Adoption Challenges of ML for Systems},
+    pages={44--49},
+    year={2025}
+  }
 misc:
     - title: "* Equal Contribution"
 seo_title: "Challenges of RL-Based Autoscalers in Kubernetes (SOSP PACMI 2025)"
