@@ -2,8 +2,8 @@
 title: Behind the Scenes Scaling ChatGPT
 date: 2023-12-26
 photo:
-  # link: /statics/photos/posts/1.jpg
-  # caption: Image from [unsplash](https://images.unsplash.com/photo-1610598887446-a54d73b517f9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=400&ixlib=rb-1.2.1&q=80&w=120)
+  link: /statics/photos/posts/scaling-chatgpt.svg
+  alt: "A sweating chat assistant with a load gauge in the red, a crowd of users arriving at night, a rack of GPUs, and a shield stopping a sneaky bot"
 categories: 
   - Talk 
 tags: [Tech Giants, Large Language Models (LLM), ML as a Service (MLaaS), AI System Scalability, AI Adversarial Behaviors]

@@ -2,8 +2,8 @@
 title: "ICLR 2024: Numbers and My To Be Read List"
 date: 2024-05-27
 photo:
-  # link: 
-  # caption: 
+  link: /statics/photos/posts/iclr-2024.svg
+  alt: "A reviewer with coffee and a stamp between a tall pile of 7262 submissions, a smaller pile of 2260 accepted papers, and a reading list clipboard"
 categories: 
   - Paper 
 tags: [Machine Learning, Conference Summary, Efficient ML, Attacks and Mitigation, LLM, Federated Learning, Data Manipulation, Spiking Neural Network, Scalable ML, Knowledge Distillation, Continuous Learning, Ensemble]

@@ -2,8 +2,8 @@
 title: Are Machine Learning Methods Better than Simple Heuristics for Time Series Prediction in Networking Problems?
 date: 2023-12-01
 photo:
-  # link: 
-  # caption: 
+  link: /statics/photos/posts/lstm-vs-heuristics.svg
+  alt: "A busy LSTM robot and a small last-value character share one podium next to a chart where the forecast is a shifted copy of the usage curve"
 categories: 
   - Paper 
 tags: [Machine Learning for Network, LSTM, Cloud Computing, Time Series Forecasting]

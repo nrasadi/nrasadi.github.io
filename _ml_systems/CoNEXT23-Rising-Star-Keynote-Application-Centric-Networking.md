@@ -2,8 +2,8 @@
 title: "CoNEXT '23 SIGCOMM Rising Star Keynote: Application-Centric Networking"
 date: 2023-12-28
 photo:
-  # link: /statics/photos/posts/1.jpg
-  # caption: Image from [unsplash](https://images.unsplash.com/photo-1610598887446-a54d73b517f9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=400&ixlib=rb-1.2.1&q=80&w=120)
+  link: /statics/photos/posts/application-centric-networking.svg
+  alt: "A camera sends video frames through a router character that shakes hands with a video analytics app"
 categories: 
   - Talk 
 tags: [Application, ML as a Service (MLaaS), System Scalability, Video Analytics, Application-Aware System Design]

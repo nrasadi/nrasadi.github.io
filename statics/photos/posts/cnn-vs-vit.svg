@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="face">
+      <circle cx="-16" cy="-6" r="7" fill="#3A4B47"/>
+      <circle cx="16" cy="-6" r="7" fill="#3A4B47"/>
+      <circle cx="-13" cy="-9" r="2.5" fill="#FFFFFF"/>
+      <circle cx="19" cy="-9" r="2.5" fill="#FFFFFF"/>
+      <path d="M -13 12 Q 0 24 13 12" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="coin">
+      <ellipse rx="34" ry="12" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="600" cy="250" r="240" fill="#BCD4E6" opacity="0.45"/>
+  <circle cx="1130" cy="520" r="150" fill="#BCD4E6" opacity="0.5"/>
+  <rect x="0" y="560" width="1200" height="70" fill="#91A3B0" opacity="0.35"/>
+  <path d="M 0 560 H 1200" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- balance scale, level -->
+  <path d="M 560 560 L 600 470 L 640 560 Z" fill="#4C516D" stroke="#3A4B47" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="588" y="200" width="24" height="280" rx="8" fill="#8C8C8C" stroke="#3A4B47" stroke-width="5"/>
+  <rect x="250" y="190" width="700" height="22" rx="11" fill="#5E716A" stroke="#3A4B47" stroke-width="5"/>
+  <circle cx="600" cy="200" r="22" fill="#F38400" stroke="#3A4B47" stroke-width="5"/>
+  <!-- pointer straight up -->
+  <path d="M 600 178 V 120" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 570 130 A 40 40 0 0 1 630 130" fill="none" stroke="#3A4B47" stroke-width="4"/>
+  <!-- chains -->
+  <g stroke="#3A4B47" stroke-width="4">
+    <path d="M 270 210 L 190 400 M 270 210 L 350 400"/>
+    <path d="M 930 210 L 850 400 M 930 210 L 1010 400"/>
+  </g>
+  <!-- pans -->
+  <path d="M 160 400 H 380 Q 370 440 270 440 Q 170 440 160 400 Z" fill="#B4745E" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 820 400 H 1040 Q 1030 440 930 440 Q 830 440 820 400 Z" fill="#B4745E" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+  <!-- same compute coins under the stage -->
+  <use xlink:href="#coin" x="420" y="540"/><use xlink:href="#coin" x="420" y="520"/><use xlink:href="#coin" x="420" y="500"/>
+  <use xlink:href="#coin" x="780" y="540"/><use xlink:href="#coin" x="780" y="520"/><use xlink:href="#coin" x="780" y="500"/>
+
+  <!-- ConvNet character: grid body with a sliding kernel -->
+  <g>
+    <rect x="195" y="270" width="150" height="130" rx="24" fill="#0067A5" stroke="#3A4B47" stroke-width="6"/>
+    <g stroke="#BCD4E6" stroke-width="3" opacity="0.8">
+      <path d="M 233 272 V 398 M 270 272 V 398 M 308 272 V 398"/>
+      <path d="M 197 302 H 343 M 197 335 H 343 M 197 368 H 343"/>
+    </g>
+    <rect x="228" y="297" width="85" height="76" rx="8" fill="#FFFFFF" fill-opacity="0.85" stroke="#F38400" stroke-width="6"/>
+    <use xlink:href="#face" x="270" y="335"/>
+    <path d="M 200 320 Q 165 290 170 250" fill="none" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="170" cy="245" r="12" fill="#0067A5" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 340 320 Q 380 300 385 265" fill="none" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="385" cy="260" r="12" fill="#0067A5" stroke="#3A4B47" stroke-width="4"/>
+    <text x="270" y="500" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#3A4B47" text-anchor="middle">ConvNet</text>
+  </g>
+
+  <!-- ViT character: body made of patch tiles -->
+  <g>
+    <g stroke="#3A4B47" stroke-width="4">
+      <rect x="860" y="270" width="45" height="40" rx="8" fill="#870074"/>
+      <rect x="908" y="270" width="45" height="40" rx="8" fill="#CE4676"/>
+      <rect x="956" y="270" width="45" height="40" rx="8" fill="#870074"/>
+      <rect x="860" y="313" width="45" height="40" rx="8" fill="#CE4676"/>
+      <rect x="908" y="313" width="45" height="40" rx="8" fill="#870074"/>
+      <rect x="956" y="313" width="45" height="40" rx="8" fill="#CE4676"/>
+      <rect x="860" y="356" width="45" height="40" rx="8" fill="#870074"/>
+      <rect x="908" y="356" width="45" height="40" rx="8" fill="#CE4676"/>
+      <rect x="956" y="356" width="45" height="40" rx="8" fill="#870074"/>
+    </g>
+    <rect x="890" y="305" width="80" height="62" rx="14" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <use xlink:href="#face" x="930" y="336"/>
+    <!-- attention arcs between patches -->
+    <path d="M 882 268 Q 930 215 978 268" fill="none" stroke="#00A693" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"/>
+    <path d="M 865 320 Q 815 300 820 262" fill="none" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="820" cy="257" r="12" fill="#870074" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 1000 320 Q 1040 300 1040 265" fill="none" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="1040" cy="260" r="12" fill="#870074" stroke="#3A4B47" stroke-width="4"/>
+    <text x="930" y="500" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#3A4B47" text-anchor="middle">ViT</text>
+  </g>
+</svg>

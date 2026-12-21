@@ -2,8 +2,8 @@
 title: Which One Is the Winner CNN or Vision Transformer?
 date: 2023-11-27
 photo:
-  # link: 
-  # caption: 
+  link: /statics/photos/posts/cnn-vs-vit.svg
+  alt: "A ConvNet and a Vision Transformer sit on a level balance scale with equal stacks of compute coins below"
 categories: 
   - Paper 
 tags: [Scalable Machine Learning, Vision Transformers (ViT), Convolutional Neural Networks (CNN)]

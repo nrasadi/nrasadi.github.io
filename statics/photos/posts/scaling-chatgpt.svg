@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="face">
+      <circle cx="-12" cy="-4" r="5" fill="#3A4B47"/>
+      <circle cx="12" cy="-4" r="5" fill="#3A4B47"/>
+      <path d="M -9 8 Q 0 15 9 8" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="user">
+      <path d="M -34 -26 H 34 Q 44 -26 44 -16 V 16 Q 44 26 34 26 H -10 L -26 42 V 26 H -34 Q -44 26 -44 16 V -16 Q -44 -26 -34 -26 Z" stroke="#3A4B47" stroke-width="4" stroke-linejoin="round"/>
+      <use xlink:href="#face"/>
+    </g>
+    <g id="gpu">
+      <rect x="-70" y="-38" width="140" height="76" rx="10" fill="#4C516D" stroke="#3A4B47" stroke-width="5"/>
+      <circle cx="-32" cy="0" r="22" fill="#5E716A" stroke="#3A4B47" stroke-width="4"/>
+      <path d="M -32 -18 Q -22 -6 -32 0 Q -42 6 -32 18 M -50 0 Q -38 -10 -32 0 Q -26 10 -14 0" fill="none" stroke="#BCD4E6" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="0" r="22" fill="#5E716A" stroke="#3A4B47" stroke-width="4"/>
+      <path d="M 32 -18 Q 42 -6 32 0 Q 22 6 32 18 M 14 0 Q 26 -10 32 0 Q 38 10 50 0" fill="none" stroke="#BCD4E6" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="620" cy="300" r="250" fill="#BCD4E6" opacity="0.45"/>
+  <rect x="0" y="560" width="1200" height="70" fill="#91A3B0" opacity="0.35"/>
+  <path d="M 0 560 H 1200" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- night sky with moon over the left: users from another time zone -->
+  <rect x="30" y="30" width="330" height="250" rx="28" fill="#32127A" stroke="#3A4B47" stroke-width="6"/>
+  <path d="M 110 70 A 45 45 0 1 0 155 140 A 35 35 0 1 1 110 70 Z" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+  <g fill="#BCD4E6"><circle cx="230" cy="80" r="5"/><circle cx="300" cy="120" r="4"/><circle cx="260" cy="190" r="5"/><circle cx="70" cy="230" r="4"/><circle cx="320" cy="240" r="5"/></g>
+  <!-- small houses with lit windows -->
+  <g stroke="#3A4B47" stroke-width="4">
+    <rect x="180" y="200" width="60" height="60" fill="#5E716A"/>
+    <rect x="250" y="180" width="70" height="80" fill="#4C516D"/>
+    <rect x="195" y="215" width="15" height="15" fill="#F38400"/><rect x="265" y="195" width="15" height="15" fill="#F38400"/><rect x="290" y="225" width="15" height="15" fill="#F38400"/>
+  </g>
+
+  <!-- crowd of chatty users rushing in -->
+  <use xlink:href="#user" transform="translate(110 360)" fill="#00A693"/>
+  <use xlink:href="#user" transform="translate(220 330)" fill="#D99058"/>
+  <use xlink:href="#user" transform="translate(180 450)" fill="#CE4676"/>
+  <use xlink:href="#user" transform="translate(300 420)" fill="#0067A5"/>
+  <use xlink:href="#user" transform="translate(80 500) scale(0.85)" fill="#F38400"/>
+  <use xlink:href="#user" transform="translate(320 520) scale(0.85)" fill="#317873"/>
+  <g stroke="#3A4B47" stroke-width="5" stroke-linecap="round"><path d="M 370 380 H 420"/><path d="M 380 420 H 430"/><path d="M 370 460 H 415"/></g>
+
+  <!-- the busy chat assistant: a generic speech bubble with a face -->
+  <g>
+    <path d="M 480 170 H 720 Q 760 170 760 210 V 360 Q 760 400 720 400 H 620 L 570 450 V 400 H 480 Q 440 400 440 360 V 210 Q 440 170 480 170 Z" fill="#00A693" stroke="#3A4B47" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="555" cy="270" r="18" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="645" cy="270" r="18" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="555" cy="273" r="8" fill="#3A4B47"/>
+    <circle cx="645" cy="273" r="8" fill="#3A4B47"/>
+    <ellipse cx="600" cy="335" rx="22" ry="16" fill="#3A4B47"/>
+    <!-- sweat drops -->
+    <path d="M 760 190 Q 780 220 770 230 Q 752 234 752 214 Z" fill="#BCD4E6" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 445 200 Q 428 225 436 234 Q 452 238 454 220 Z" fill="#BCD4E6" stroke="#3A4B47" stroke-width="4"/>
+    <!-- load gauge above -->
+    <path d="M 530 140 A 70 70 0 0 1 670 140" fill="none" stroke="#91A3B0" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 620 80 A 70 70 0 0 1 670 140" fill="none" stroke="#CC3333" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 600 140 L 660 100" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="600" cy="140" r="9" fill="#3A4B47"/>
+  </g>
+
+  <!-- GPU rack on the right -->
+  <g>
+    <rect x="850" y="90" width="230" height="470" rx="20" fill="#8C8C8C" stroke="#3A4B47" stroke-width="6"/>
+    <use xlink:href="#gpu" x="965" y="160"/>
+    <use xlink:href="#gpu" x="965" y="255"/>
+    <use xlink:href="#gpu" x="965" y="350"/>
+    <use xlink:href="#gpu" x="965" y="445"/>
+    <path d="M 1080 160 q 25 -10 30 -35 M 1080 255 q 25 -10 30 -35 M 1080 350 q 25 -10 30 -35" fill="none" stroke="#CC3333" stroke-width="5" stroke-linecap="round"/>
+    <text x="965" y="535" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">GPUs</text>
+  </g>
+  <!-- cable from assistant to rack -->
+  <path d="M 760 300 C 800 300 810 260 850 260" fill="none" stroke="#3A4B47" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- sneaky bot stopped by a shield -->
+  <g>
+    <rect x="600" y="470" width="80" height="70" rx="16" fill="#4C516D" stroke="#3A4B47" stroke-width="5"/>
+    <rect x="606" y="488" width="68" height="18" rx="8" fill="#3A4B47"/>
+    <circle cx="625" cy="497" r="5" fill="#FFFFFF"/><circle cx="655" cy="497" r="5" fill="#FFFFFF"/>
+    <path d="M 625 525 H 655" stroke="#BCD4E6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 615 540 v 20 M 665 540 v 20" stroke="#3A4B47" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 740 455 L 800 475 V 515 Q 800 545 770 560 Q 740 545 740 515 Z" transform="translate(-20 -5)" fill="#0067A5" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 735 505 l 12 12 l 22 -26" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

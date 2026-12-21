@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="face">
+      <circle cx="-15" cy="-5" r="7" fill="#3A4B47"/>
+      <circle cx="15" cy="-5" r="7" fill="#3A4B47"/>
+      <circle cx="-12" cy="-8" r="2.5" fill="#FFFFFF"/>
+      <circle cx="18" cy="-8" r="2.5" fill="#FFFFFF"/>
+      <path d="M -12 12 Q 0 23 12 12" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="sheet">
+      <rect x="-60" y="-11" width="120" height="22" rx="4" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="300" cy="260" r="240" fill="#BCD4E6" opacity="0.45"/>
+  <circle cx="1100" cy="80" r="160" fill="#BCD4E6" opacity="0.5"/>
+  <rect x="0" y="560" width="1200" height="70" fill="#91A3B0" opacity="0.35"/>
+  <path d="M 0 560 H 1200" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- tall pile of submissions -->
+  <g>
+    <use xlink:href="#sheet" x="230" y="549"/><use xlink:href="#sheet" x="238" y="527"/><use xlink:href="#sheet" x="226" y="505"/>
+    <use xlink:href="#sheet" x="234" y="483"/><use xlink:href="#sheet" x="222" y="461"/><use xlink:href="#sheet" x="236" y="439"/>
+    <use xlink:href="#sheet" x="228" y="417"/><use xlink:href="#sheet" x="240" y="395"/><use xlink:href="#sheet" x="226" y="373"/>
+    <use xlink:href="#sheet" x="234" y="351"/><use xlink:href="#sheet" x="222" y="329"/><use xlink:href="#sheet" x="238" y="307"/>
+    <use xlink:href="#sheet" x="230" y="285"/><use xlink:href="#sheet" x="224" y="263"/><use xlink:href="#sheet" x="236" y="241"/>
+    <use xlink:href="#sheet" x="228" y="219"/><use xlink:href="#sheet" x="240" y="197"/><use xlink:href="#sheet" x="230" y="175"/>
+    <g transform="translate(250 140) rotate(14)"><rect x="-60" y="-11" width="120" height="22" rx="4" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/></g>
+    <g transform="translate(150 110) rotate(-24)"><rect x="-40" y="-50" width="80" height="100" rx="6" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/><path d="M -25 -30 h 50 M -25 -12 h 50 M -25 6 h 35" stroke="#8C8C8C" stroke-width="5" stroke-linecap="round"/></g>
+    <text x="230" y="605" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">7262</text>
+  </g>
+
+  <!-- reviewer character with a stamp -->
+  <g>
+    <rect x="380" y="300" width="160" height="150" rx="44" fill="#870074" stroke="#3A4B47" stroke-width="6"/>
+    <path d="M 398 330 Q 400 290 440 292 Q 460 270 482 292 Q 522 290 522 330 Q 500 312 460 318 Q 420 312 398 330 Z" fill="#4C516D" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+    <use xlink:href="#face" transform="translate(460 370) scale(1.4)"/>
+    <circle cx="439" cy="363" r="20" fill="none" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="481" cy="363" r="20" fill="none" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 459 363 H 461" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="418" cy="400" r="9" fill="#CE4676" opacity="0.45"/>
+    <circle cx="502" cy="400" r="9" fill="#CE4676" opacity="0.45"/>
+    <!-- coffee cup -->
+    <path d="M 385 390 Q 350 380 345 350" fill="none" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
+    <rect x="322" y="310" width="44" height="46" rx="8" fill="#B4745E" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 335 300 q 6 -12 0 -24 M 352 300 q 6 -12 0 -24" fill="none" stroke="#8C8C8C" stroke-width="4" stroke-linecap="round"/>
+    <!-- stamp arm -->
+    <path d="M 535 390 Q 580 380 600 340" fill="none" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
+    <rect x="590" y="290" width="22" height="45" rx="8" fill="#B4745E" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="570" y="330" width="62" height="20" rx="5" fill="#00A693" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 420 450 V 560 M 500 450 V 560" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- accepted pile with a check badge -->
+  <g>
+    <use xlink:href="#sheet" x="700" y="549"/><use xlink:href="#sheet" x="706" y="527"/><use xlink:href="#sheet" x="696" y="505"/>
+    <use xlink:href="#sheet" x="704" y="483"/><use xlink:href="#sheet" x="698" y="461"/><use xlink:href="#sheet" x="706" y="439"/>
+    <circle cx="700" cy="380" r="34" fill="#00A693" stroke="#3A4B47" stroke-width="5"/>
+    <path d="M 684 381 l 11 11 l 22 -24" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="700" y="605" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">2260</text>
+  </g>
+
+  <!-- reading list clipboard -->
+  <g>
+    <rect x="860" y="150" width="280" height="370" rx="22" fill="#D99058" stroke="#3A4B47" stroke-width="6"/>
+    <rect x="885" y="180" width="230" height="315" rx="10" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="950" y="135" width="100" height="40" rx="12" fill="#8C8C8C" stroke="#3A4B47" stroke-width="5"/>
+    <g stroke="#3A4B47" stroke-width="4">
+      <rect x="905" y="210" width="34" height="34" rx="6" fill="#00A693"/>
+      <rect x="905" y="270" width="34" height="34" rx="6" fill="#00A693"/>
+      <rect x="905" y="330" width="34" height="34" rx="6" fill="#FFFFFF"/>
+      <rect x="905" y="390" width="34" height="34" rx="6" fill="#FFFFFF"/>
+      <rect x="905" y="450" width="34" height="34" rx="6" fill="#FFFFFF"/>
+    </g>
+    <path d="M 912 226 l 7 7 l 14 -16 M 912 286 l 7 7 l 14 -16" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#91A3B0" stroke-width="7" stroke-linecap="round">
+      <path d="M 955 227 H 1090"/><path d="M 955 287 H 1060"/><path d="M 955 347 H 1095"/><path d="M 955 407 H 1070"/><path d="M 955 467 H 1040"/>
+    </g>
+    <!-- pencil -->
+    <g transform="translate(1150 430) rotate(30)">
+      <rect x="-12" y="-80" width="24" height="110" rx="4" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+      <path d="M -12 30 L 0 55 L 12 30 Z" fill="#B4745E" stroke="#3A4B47" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

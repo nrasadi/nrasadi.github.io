@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="face">
+      <circle cx="-16" cy="-6" r="7" fill="#3A4B47"/>
+      <circle cx="16" cy="-6" r="7" fill="#3A4B47"/>
+      <circle cx="-13" cy="-9" r="2.5" fill="#FFFFFF"/>
+      <circle cx="19" cy="-9" r="2.5" fill="#FFFFFF"/>
+      <path d="M -12 12 Q 0 22 12 12" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="pkt">
+      <rect x="-34" y="-22" width="68" height="44" rx="8" stroke="#3A4B47" stroke-width="4"/>
+      <path d="M -34 -16 L 0 6 L 34 -16" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="600" cy="290" r="250" fill="#BCD4E6" opacity="0.45"/>
+  <circle cx="90" cy="80" r="140" fill="#BCD4E6" opacity="0.5"/>
+  <rect x="0" y="545" width="1200" height="85" fill="#91A3B0" opacity="0.35"/>
+  <path d="M 0 545 H 1200" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- generator robot, left -->
+  <g>
+    <path d="M 175 175 V 140" stroke="#3A4B47" stroke-width="5"/>
+    <circle cx="175" cy="130" r="13" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="100" y="175" width="150" height="125" rx="30" fill="#00A693" stroke="#3A4B47" stroke-width="6"/>
+    <use xlink:href="#face" x="175" y="235"/>
+    <rect x="110" y="300" width="130" height="150" rx="22" fill="#317873" stroke="#3A4B47" stroke-width="6"/>
+    <circle cx="150" cy="345" r="10" fill="#F38400" stroke="#3A4B47" stroke-width="3"/>
+    <circle cx="200" cy="345" r="10" fill="#D99058" stroke="#3A4B47" stroke-width="3"/>
+    <path d="M 140 390 h 70 M 140 415 h 50" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 240 340 Q 290 320 310 280" fill="none" stroke="#3A4B47" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 135 450 v 90 M 215 450 v 90" stroke="#3A4B47" stroke-width="10" stroke-linecap="round"/>
+    <text x="175" y="590" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">Generator</text>
+  </g>
+
+  <!-- packets flying into the box -->
+  <g stroke="#5E716A" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" fill="none">
+    <path d="M 320 260 Q 380 170 450 210"/>
+    <path d="M 320 300 Q 390 300 450 320"/>
+  </g>
+  <use xlink:href="#pkt" transform="translate(360 190) rotate(-12)" fill="#D99058"/>
+  <use xlink:href="#pkt" transform="translate(395 300) rotate(8)" fill="#0067A5"/>
+  <use xlink:href="#pkt" transform="translate(335 395) rotate(-6)" fill="#CE4676"/>
+
+  <!-- black-box device -->
+  <g>
+    <path d="M 560 150 L 540 90 M 640 150 L 665 95" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="540" cy="85" r="10" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="665" cy="90" r="10" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="460" y="150" width="280" height="300" rx="34" fill="#4C516D" stroke="#3A4B47" stroke-width="6"/>
+    <rect x="490" y="180" width="220" height="130" rx="20" fill="#3A4B47"/>
+    <!-- worried face on the box -->
+    <circle cx="560" cy="235" r="15" fill="#FFFFFF"/>
+    <circle cx="640" cy="235" r="15" fill="#FFFFFF"/>
+    <circle cx="564" cy="240" r="7" fill="#3A4B47"/>
+    <circle cx="644" cy="240" r="7" fill="#3A4B47"/>
+    <path d="M 540 208 L 575 214 M 660 208 L 625 214" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 575 285 Q 600 270 625 285" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <!-- big question mark sticker -->
+    <circle cx="600" cy="375" r="42" fill="#F2F2F2" stroke="#3A4B47" stroke-width="5"/>
+    <path d="M 585 362 Q 585 343 600 343 Q 616 343 616 359 Q 616 370 602 376 V 386" fill="none" stroke="#3A4B47" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="602" cy="400" r="5" fill="#3A4B47"/>
+    <!-- sweat drop and sparks: odd behaviour -->
+    <path d="M 735 175 Q 755 205 745 215 Q 728 220 728 200 Z" fill="#BCD4E6" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 760 280 l 30 -15 l -8 22 l 30 -12" fill="none" stroke="#CC3333" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="500" y="450" width="40" height="90" fill="#8C8C8C" stroke="#3A4B47" stroke-width="5"/>
+    <rect x="660" y="450" width="40" height="90" fill="#8C8C8C" stroke="#3A4B47" stroke-width="5"/>
+  </g>
+
+  <!-- responses going out -->
+  <g stroke="#5E716A" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" fill="none">
+    <path d="M 750 360 Q 810 420 870 380"/>
+  </g>
+  <use xlink:href="#pkt" transform="translate(830 440) rotate(10)" fill="#91A3B0"/>
+
+  <!-- discriminator robot with magnifier, right -->
+  <g>
+    <path d="M 1025 175 V 140" stroke="#3A4B47" stroke-width="5"/>
+    <circle cx="1025" cy="130" r="13" fill="#CE4676" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="950" y="175" width="150" height="125" rx="30" fill="#870074" stroke="#3A4B47" stroke-width="6"/>
+    <g transform="translate(1025 235)">
+      <circle cx="-16" cy="-6" r="7" fill="#FFFFFF"/>
+      <circle cx="16" cy="-6" r="7" fill="#FFFFFF"/>
+      <path d="M -30 -24 L -6 -18 M 30 -24 L 6 -18" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <path d="M -12 16 H 12" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <rect x="960" y="300" width="130" height="150" rx="22" fill="#32127A" stroke="#3A4B47" stroke-width="6"/>
+    <path d="M 990 345 h 70 M 990 370 h 50" stroke="#BCD4E6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 965 340 Q 930 380 925 410" fill="none" stroke="#3A4B47" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="905" cy="430" r="40" fill="#FFFFFF" fill-opacity="0.6" stroke="#3A4B47" stroke-width="7"/>
+    <path d="M 885 415 q 8 -15 24 -16" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 985 450 v 90 M 1065 450 v 90" stroke="#3A4B47" stroke-width="10" stroke-linecap="round"/>
+    <text x="1025" y="590" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">Discriminator</text>
+  </g>
+</svg>

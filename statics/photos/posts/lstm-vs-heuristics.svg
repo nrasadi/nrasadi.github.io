@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="face">
+      <circle cx="-14" cy="-5" r="6" fill="#3A4B47"/>
+      <circle cx="14" cy="-5" r="6" fill="#3A4B47"/>
+      <path d="M -11 10 Q 0 19 11 10" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="1080" cy="90" r="170" fill="#BCD4E6" opacity="0.5"/>
+  <rect x="0" y="545" width="1200" height="85" fill="#BCD4E6"/>
+  <path d="M 0 545 H 1200" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- chart board: real usage and its shifted copy -->
+  <rect x="50" y="40" width="660" height="330" rx="24" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6"/>
+  <path d="M 95 75 V 330 H 670" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 250 C 140 190 170 180 200 220 S 250 300 290 260 S 350 150 390 170 S 450 280 490 250 S 550 140 590 160 S 640 230 660 210" fill="none" stroke="#0067A5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 135 250 C 175 190 205 180 235 220 S 285 300 325 260 S 385 150 425 170 S 485 280 525 250 S 585 140 625 160 S 660 200 665 195" fill="none" stroke="#D99058" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <!-- the small shift arrow -->
+  <path d="M 395 120 H 425 M 415 110 L 427 120 L 415 130" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- podium, both on the same step -->
+  <rect x="740" y="420" width="420" height="125" rx="10" fill="#91A3B0" stroke="#3A4B47" stroke-width="6"/>
+  <path d="M 950 425 V 540" stroke="#3A4B47" stroke-width="4" stroke-dasharray="10 10"/>
+
+  <!-- big LSTM robot with gears -->
+  <g>
+    <rect x="770" y="300" width="150" height="120" rx="22" fill="#32127A" stroke="#3A4B47" stroke-width="6"/>
+    <rect x="785" y="315" width="120" height="25" rx="8" fill="#4C516D"/>
+    <rect x="785" y="350" width="120" height="25" rx="8" fill="#4C516D"/>
+    <rect x="785" y="385" width="120" height="25" rx="8" fill="#4C516D"/>
+    <circle cx="815" cy="327" r="6" fill="#00A693"/><circle cx="845" cy="362" r="6" fill="#F38400"/><circle cx="875" cy="397" r="6" fill="#CE4676"/>
+    <rect x="775" y="150" width="140" height="150" rx="34" fill="#4C516D" stroke="#3A4B47" stroke-width="6"/>
+    <circle cx="815" cy="215" r="16" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="875" cy="215" r="16" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="818" cy="210" r="6" fill="#3A4B47"/><circle cx="878" cy="210" r="6" fill="#3A4B47"/>
+    <path d="M 820 260 Q 845 250 870 260" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+    <!-- gears on the head -->
+    <g transform="translate(800 140)">
+      <circle r="24" fill="#D99058" stroke="#3A4B47" stroke-width="5" stroke-dasharray="10 6"/>
+      <circle r="9" fill="#F2F2F2" stroke="#3A4B47" stroke-width="4"/>
+    </g>
+    <g transform="translate(860 125)">
+      <circle r="30" fill="#00A693" stroke="#3A4B47" stroke-width="5" stroke-dasharray="12 7"/>
+      <circle r="11" fill="#F2F2F2" stroke="#3A4B47" stroke-width="4"/>
+    </g>
+    <path d="M 895 100 q 15 -15 30 -5 M 905 80 q 12 -10 24 -2" fill="none" stroke="#8C8C8C" stroke-width="5" stroke-linecap="round"/>
+    <text x="845" y="600" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">LSTM</text>
+  </g>
+
+  <!-- small heuristic character with a copy card -->
+  <g>
+    <rect x="1000" y="285" width="110" height="135" rx="40" fill="#00A693" stroke="#3A4B47" stroke-width="6"/>
+    <use xlink:href="#face" x="1055" y="335"/>
+    <circle cx="1028" cy="352" r="8" fill="#CE4676" opacity="0.45"/>
+    <circle cx="1082" cy="352" r="8" fill="#CE4676" opacity="0.45"/>
+    <path d="M 1010 380 Q 975 360 965 320" fill="none" stroke="#3A4B47" stroke-width="8" stroke-linecap="round"/>
+    <rect x="928" y="250" width="86" height="70" rx="10" fill="#FFFFFF" stroke="#3A4B47" stroke-width="5"/>
+    <path d="M 940 295 C 955 270 965 270 975 290 S 995 300 1003 280" fill="none" stroke="#D99058" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 1100 380 Q 1135 360 1140 330" fill="none" stroke="#3A4B47" stroke-width="8" stroke-linecap="round"/>
+    <text x="1055" y="600" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">Last value</text>
+  </g>
+
+  <!-- cloud servers below the chart -->
+  <g>
+    <path d="M 140 520 a 45 45 0 0 1 60 -60 a 60 60 0 0 1 110 10 a 40 40 0 0 1 40 50 Z" fill="#FFFFFF" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="410" y="430" width="90" height="110" rx="12" fill="#5E716A" stroke="#3A4B47" stroke-width="5"/>
+    <rect x="520" y="430" width="90" height="110" rx="12" fill="#317873" stroke="#3A4B47" stroke-width="5"/>
+    <path d="M 425 460 h 60 M 425 490 h 60 M 535 460 h 60 M 535 490 h 60" stroke="#BCD4E6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="485" cy="520" r="6" fill="#00A693"/><circle cx="595" cy="520" r="6" fill="#F38400"/>
+  </g>
+</svg>

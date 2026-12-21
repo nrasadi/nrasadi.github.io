@@ -2,8 +2,8 @@
 title: Black Box Network Analysis using Generative Adversarial Networks
 date: 2023-11-26
 photo:
-  # link: 
-  # caption: 
+  link: /statics/photos/posts/gan-blackbox.svg
+  alt: "A generator robot throws packets at a worried black-box device while a discriminator robot inspects the replies with a magnifying glass"
 categories: 
   - Paper 
 tags: [Machine Learning for Network, Generative Adversarial Networks (GANs), Adversarial Benchmarking]
