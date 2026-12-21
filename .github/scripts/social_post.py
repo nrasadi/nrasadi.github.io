@@ -215,7 +215,7 @@ def wait_live(url, minutes=15):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["push", "daily"], required=True)
+    ap.add_argument("--mode", choices=["push", "daily", "set-photo"], required=True)
     ap.add_argument("--state", required=True)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--all", action="store_true", help="dry run: print every queued item")
@@ -223,6 +223,16 @@ def main():
 
     if not args.dry_run and not active_channels():
         print("No channel is configured (e.g. TELEGRAM_BOT_TOKEN); nothing to do.")
+        return
+
+    if args.mode == "set-photo":  # channel profile photo (the bot needs the "change info" right)
+        import requests
+        token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ.get("TELEGRAM_CHAT_ID") or "@mlsysblog"
+        with open(os.path.join(ROOT, "statics/brand/mlsys-avatar.png"), "rb") as fh:
+            r = requests.post(f"https://api.telegram.org/bot{token}/setChatPhoto", data={"chat_id": chat}, files={"photo": fh}, timeout=60)
+        print("setChatPhoto:", r.json())
+        if not r.json().get("ok"):
+            sys.exit(1)
         return
 
     items, papers = collect()

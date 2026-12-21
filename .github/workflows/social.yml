@@ -1,7 +1,7 @@
 # Posts new site content to social channels. Today: Telegram (@mlsysblog). X and LinkedIn: see .github/scripts/social_post.py.
 #  - On push to main: new articles, notes, and papers are posted once the page is live.
 #  - Every day: the next post from the backlog of older articles (one per day).
-# Setup: repository secret TELEGRAM_BOT_TOKEN (bot is an admin of the channel),
+# Setup: repository secret MLSYSBOTTOKEN (bot is an admin of the channel),
 # optional repository variable TELEGRAM_CHAT_ID. State lives on the `telegram-state` branch.
 name: Social posts
 
@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "push = post new items, daily = post the next backlog item"
+        description: "daily = post the next backlog item, push = post new items, set-photo = set the channel photo"
         type: choice
-        options: [daily, push]
+        options: [daily, push, set-photo]
         default: daily
       dry_run:
         description: "Print the message without sending or saving state"
@@ -57,7 +57,7 @@ jobs:
 
       - name: Post
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.MLSYSBOTTOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@mlsysblog' }}
           SITE_URL: https://asadi.io
         run: |
@@ -66,7 +66,7 @@ jobs:
           python .github/scripts/social_post.py --mode "$MODE" --state "$RUNNER_TEMP/state.json" $DRY
 
       - name: Save state
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && inputs.mode != 'set-photo' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
