@@ -1,6 +1,7 @@
 ---
 title: "FullPack: Full Vector Utilization for Sub-Byte Quantized Matrix-Vector Multiplication on General Purpose CPUs"
 slug: "fullpack"
+featured: true
 seo_title: "FullPack: Sub-Byte Quantized Inference on ARM CPUs (IEEE CAL 2024)"
 teaser:
   src: /statics/photos/papers/fullpack.png

@@ -1,13 +1,13 @@
 ---
 title: "Variant Parallelism: Lightweight Deep Convolutional Models for Distributed Inference on IoT Devices"
 slug: "variant-parallelism"
+featured: true
 seo_title: "Variant Parallelism: Distributed CNN Inference on IoT (IEEE IoTJ 2024)"
 teaser:
   src: /statics/photos/papers/variant-parallelism.png
   alt: "Three diagrams. In model parallelism, the layers of one network are split over three compute nodes with many links between them. In class parallelism, two nodes predict different classes. In variant parallelism, n nodes run full small networks and their cat and dog scores are combined."
   caption: "Model, class, and variant parallelism on one input (Figure 1 of the paper)."
 topic: "Edge and tiny ML"
-featured: true
 doi: "10.1109/JIOT.2023.3285877"
 tags: "Edge Computing, Deep Learning, Distributed Systems, Distributed Deep Learning, Efficient Deep Learning, Scalable Deep Learning"
 authors: "Navidreza Asadi, Maziar Goudarzi"

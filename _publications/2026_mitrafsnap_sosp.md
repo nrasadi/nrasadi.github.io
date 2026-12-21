@@ -2,6 +2,7 @@
 title: "Build Less, Pull Less, Restart Never: Fast Container Image Distribution and In-Place Updates"
 seo_title: "MitraFSnap: Lazy Pulls and In-Place Container Updates (SOSP 2026)"
 slug: "mitrafsnap"
+featured: true
 topic: "Container images"
 tags: "Edge Computing, Deep Learning, Distributed Systems, Distributed Deep Learning, Containers, Orchestration, Scalable Deep Learning, File Storage, File Distribution, In-Place Updates"
 authors: "Navidreza Asadi, Bohdan Garchu, Giovanni Bartolomeo, Jörg Ott, Wolfgang Kellerer"

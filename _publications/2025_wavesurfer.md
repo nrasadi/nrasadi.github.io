@@ -1,6 +1,7 @@
 ---
 title: "WaveSurfer - Scheduling Irregular Pulsing Attacks on Microservice Autoscaling"
 slug: "wavesurfer"
+featured: true
 topic: "Cloud autoscaling and digital twins"
 doi: "10.1145/3744969.3748419"
 tags: "Cloud Computing, Deep Learning, Distributed Systems, Adversarial Benchmarking, Containers, Orchestration, Scalability, Attacks, Anti-Patterns, Microservices, Autoscaling, ML Applications, Performance Evaluation, Resource Allocation"

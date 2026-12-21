@@ -1,6 +1,7 @@
 ---
 title: "HideOut - User Protection Against Localization with Throughput Guarantees in Mobile Networks"
 slug: "hideout"
+featured: true
 topic: "Security and privacy"
 tags: "Location Privacy, Cellular Networks, Channel State Information, Adversarial Machine Learning, Neural Localization, Physical Layer Security, Spectral Efficiency"
 authors: "Navidreza Asadi*, Michele Guardiani*, Wolfgang Kellerer, Jafar Mohammadi"
