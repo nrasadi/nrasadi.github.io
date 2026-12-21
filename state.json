@@ -4,6 +4,11 @@
   "telegram": 4
  },
  "posted": {
+  "article:Can-We-Machine-Learn-Network-Function-Behavior": {
+   "at": "2026-12-21",
+   "fresh": false,
+   "telegram": 10
+  },
   "article:Kapetanios-Kubernetes-Digital-Twin": {
    "at": "2026-12-21",
    "telegram": 6
@@ -15,7 +20,6 @@
   }
  },
  "queue": [
-  "article:Can-We-Machine-Learn-Network-Function-Behavior",
   "article:Variant-Parallelism-Distributed-Inference-on-IoT-Devices",
   "article:BlackBox-Network-Analysis-using-Generative-Adversarial-Networks",
   "article:Which-One-Is-the-Winner-CNN-or-Vision-Transformer",
