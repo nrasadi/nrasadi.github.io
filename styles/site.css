@@ -230,3 +230,23 @@ i.fa-google-scholar:hover { color: #4285f4 !important; }
 .pub-icons > .abstract { flex-basis: 100%; }
 .pub-icons .pub-misc { min-width: 0; max-width: 100%; white-space: normal; }
 .pub-icons .pub-misc { min-width: 0; max-width: 100%; white-space: normal; }
+
+/* Reading width: about 65-75 characters per line on every screen.
+   Posts and notes (boxed_narrow) and paper pages share one measure. */
+:root { --measure: 58ch; --toc-w: 14rem; }
+.box-narrow, .article-title { width: auto !important; max-width: calc(var(--measure) + 7em); margin-left: 16px !important; margin-right: 16px !important; }
+.article-title { padding: .5em 0 !important; }
+.article-body { padding: 2em 3em !important; }
+.mlsys-article { max-width: var(--measure); }
+.paper-page { max-width: calc(var(--measure) + 6em); }
+@media (min-width: 1400px) {
+  .post-layout.has-toc { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--toc-w); gap: 2.5em; align-items: start; }
+  .post-layout.has-toc .toc { position: sticky; top: 5.5em; order: 2; max-height: calc(100vh - 7em); overflow: auto; }
+  .w3-container:has(.post-layout.has-toc) .box-narrow, .w3-container:has(.post-layout.has-toc) .article-title { max-width: calc(var(--measure) + var(--toc-w) + 9.5em); }
+}
+@media (max-width: 600px) {
+  .box-narrow, .article-title { margin-left: 0 !important; margin-right: 0 !important; }
+  .article-body, .paper-page.box { padding: 1.2em 1em !important; }
+  main .w3-container.w3-mobile { padding-left: 0; padding-right: 0; }
+  .paper-page .paper-authors { text-align: left; }
+}

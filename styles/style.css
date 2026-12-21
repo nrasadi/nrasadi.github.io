@@ -183,11 +183,8 @@ i.fab, i.fa, i.fas {
   margin: auto;
 }
 
-@media screen and (min-height:1000px){
-  .wrapper{
-    width: 67%;
-  }
-}
+/* Page width depends on the screen width only (it used to shrink to 67% on tall screens) */
+.wrapper { max-width: 1500px; }
 
 .footer {
   height: auto;
