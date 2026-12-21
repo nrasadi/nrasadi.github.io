@@ -83,7 +83,10 @@ layout: boxed_narrow
 
 {%- assign rel_pubs = "" | split: "" -%}
 {%- if topic != "" -%}
-  {%- assign rel_pubs = site.publications | where: "topic", topic | where_exp: "p", "p.visible != false and p.slug != page.paper_slug" | sort: "date" | reverse -%}
+  {%- assign topic_pubs = site.publications | where: "topic", topic | sort: "date" | reverse -%}
+  {%- for p in topic_pubs -%}
+    {%- if p.visible != false and p.slug != page.paper_slug -%}{%- assign rel_pubs = rel_pubs | push: p -%}{%- endif -%}
+  {%- endfor -%}
 {%- endif -%}
 {% if rel_pubs.size > 0 %}
 <section>
