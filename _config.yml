@@ -1,13 +1,13 @@
-title: Navid Asadi
+title: Navidreza Asadi
 name: Navid's personal website
 url: "https://asadi.io"
 baseurl: ""
 lang: en
-description: "Navid Asadi is a researcher at the Technical University of Munich (TUM) working on machine learning and systems, including distributed and decentralized learning, edge AI, and cloud autoscaling."
+description: "Navidreza Asadi is a researcher at the Technical University of Munich (TUM) working on machine learning and systems, including distributed and decentralized learning, edge AI, and cloud autoscaling."
 
 # Search and social metadata (used by _includes/seo.html and _includes/jsonld.html)
 seo:
-  default_title: "Navid Asadi | ML and Systems Research, Publications, Tools"
+  default_title: "Navidreza Asadi | ML and Systems Research, Publications, Tools"
   og_image: /statics/photos/og-default.png
   twitter: NavidrezaAsadi
 

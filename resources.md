@@ -1,74 +1,41 @@
 ---
 title: Resources
 layout: full_width
-seo_title: "Open-Source Tools for Research and Teaching | Navid Asadi"
-description: "Open-source software and free browser tools by Navid Asadi: container image updates, Kubernetes autoscaling, TinyML, plus a paper deadline tracker and grading sheets."
+seo_title: "Open-Source Tools for Research and Teaching | Navidreza Asadi"
+description: "Open-source software and free browser tools by Navidreza Asadi: container image updates, Kubernetes autoscaling, TinyML, plus a paper deadline tracker and grading sheets."
 ---
 
-<div class="page-prose resource-list" markdown="1">
+{%- assign icons = "project:fas fa-globe,code:fab fa-github,demo:fas fa-play-circle,paper:fas fa-file-alt,app:fas fa-external-link-alt,example:fas fa-table,pdf:fas fa-file-pdf,data:fas fa-database" | split: "," -%}
+{%- assign labels = "project:Project page,code:Code,demo:Demo,paper:Paper,app:Open,example:Example,pdf:PDF,data:Data" | split: "," -%}
+<div class="page-prose resource-page">
 
-## Research software
+<nav class="resource-jump" aria-label="On this page">
+{% for g in site.data.resources %}<a href="#{{ g.id }}">{{ g.title }} <span>{{ g.items.size }}</span></a>{% endfor %}
+</nav>
 
-### MitraFSnap
-
-Container images for large ML artifacts that a running container can update in place, without a restart.
-{: .resource-desc}
-
-[Project page](https://mitrafsnap.github.io), [code](https://github.com/mitrafsnap), [live demo](https://github.com/mitrafsnap/demo), [paper]({{ '/publication/mitrafsnap' | relative_url }})
-
-### Nakhoda
-
-A Kubernetes autoscaler that adds replicas on the fastest signal available and removes them based on the work on its pods.
-{: .resource-desc}
-
-[Project page](https://nakhodahpa.github.io), [local demo](https://nakhodahpa.github.io/demo/)
-
-### 2DFS
-
-On-demand container partitioning that ships only the part of an image a node needs, such as one slice of a split model.
-{: .resource-desc}
-
-[Project page](https://2dfs.github.io), [builder](https://github.com/2DFS/2dfs-builder), [registry](https://github.com/2DFS/2dfs-registry), [paper]({{ '/publication/2dfs' | relative_url }})
-
-### tinyGist
-
-Decentralized federated learning on microcontrollers that exchange only the most useful parts of their models.
-{: .resource-desc}
-
-[Project page](https://tinygist.github.io), [code](https://github.com/TinyGist/tinyGist), [paper]({{ '/publication/tinygist' | relative_url }})
-
-### Smaller projects
-
-- [split-keras-tensorflow-model](https://github.com/nrasadi/split-keras-tensorflow-model) splits a Keras model into submodels for split computing.
-- [Variant Parallelism](https://github.com/scalable-ml/variant-parallelism) and [FullPack](https://github.com/EfficientDNN/FullPack), code for the [variant parallelism]({{ '/publication/variant-parallelism' | relative_url }}) and [FullPack]({{ '/publication/fullpack' | relative_url }}) papers.
-- [glucometer-reading](https://github.com/nrasadi/glucometer-reading) and its [dataset](https://github.com/nrasadi/glucometer-dataset), from the [glucometer readout paper]({{ '/publication/glucometer-ensemble' | relative_url }}).
-- [global-state-snapshot](https://github.com/nrasadi/global-state-snapshot), the Chandy-Lamport snapshot algorithm on a small distributed bank.
-- [API-Load-Testing-Tool](https://github.com/nrasadi/API-Load-Testing-Tool), a small HTTP load generator in Python.
-
-## Browser tools
-
-These run in the browser, need no account, and keep data on your device.
-
-### Paper Deadline Tracker
-
-Track conference deadlines, notifications, and dates in a table and a timeline, with CSV and calendar export.
-{: .resource-desc}
-
-[Open the tracker]({{ '/resources/paper_deadline_tracker' | relative_url }}), [open it with example data]({{ '/resources/paper_deadline_tracker?example' | relative_url }}) (real conference dates, made-up notes), [example CSV]({{ '/resources/paper_deadline_tracker/example.csv' | relative_url }})
-
-### Thesis Evaluation Sheet
-
-Grade a BSc or MSc thesis on weighted criteria and export the result to PDF. Use "Save Data" before closing the tab and "Import Data" to continue later.
-{: .resource-desc}
-
-[Open the sheet]({{ '/resources/thesis_evaluation_sheet' | relative_url }}), [example PDF]({{ '/resources/thesis_evaluation_sheet/evaluation_example.pdf' | relative_url }}), [example data]({{ '/resources/thesis_evaluation_sheet/evaluation_example.json' | relative_url }})
-
-### Poster Session Evaluation Sheet
-
-Grade student posters on four weighted criteria while you walk around, then export all evaluations to one PDF. A printable version with a grading guide is linked in the form.
-{: .resource-desc}
-
-[Open the sheet]({{ '/resources/poster_evaluation_sheet' | relative_url }}), [example PDF]({{ '/resources/poster_evaluation_sheet/evaluation_example.pdf' | relative_url }}), [example data]({{ '/resources/poster_evaluation_sheet/evaluation_example.json' | relative_url }})
+{% for g in site.data.resources %}
+<section class="resource-group" id="{{ g.id }}" aria-labelledby="{{ g.id }}-title">
+  <h2 id="{{ g.id }}-title">{{ g.title }}</h2>
+  {% if g.intro %}<p class="resource-intro">{{ g.intro }}</p>{% endif %}
+  <div class="{% if g.compact %}resource-rows{% else %}resource-grid{% endif %}">
+  {% for it in g.items %}
+    <article class="resource-card" id="{{ it.name | slugify }}">
+      <header><h3>{{ it.name }}</h3>{% if it.tag %}<span class="resource-tag">{{ it.tag }}</span>{% endif %}</header>
+      <p class="resource-desc">{{ it.desc }}</p>
+      {% if it.points %}<ul>{% for pt in it.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+      <div class="resource-links">
+      {% for l in it.links %}
+        {%- assign ic = "fas fa-link" -%}{%- assign lb = l.type -%}
+        {%- for pair in icons -%}{%- assign kv = pair | split: ":" -%}{%- if kv[0] == l.type -%}{%- assign ic = kv[1] -%}{%- endif -%}{%- endfor -%}
+        {%- for pair in labels -%}{%- assign kv = pair | split: ":" -%}{%- if kv[0] == l.type -%}{%- assign lb = kv[1] -%}{%- endif -%}{%- endfor -%}
+        <a href="{{ l.url | relative_url }}"><i class="{{ ic }}" aria-hidden="true"></i> {{ l.label | default: lb }}</a>
+      {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
 
 </div>
 

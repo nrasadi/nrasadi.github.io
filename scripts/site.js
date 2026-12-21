@@ -114,6 +114,11 @@
       });
       if (count) count.textContent = shown + ' of ' + items.length + ' papers';
     };
+    var qs = new URLSearchParams(window.location.search);
+    ['year', 'topic', 'kind'].forEach(function (k) {
+      var v = qs.get(k);
+      if (v && form[k] && Array.prototype.some.call(form[k].options, function (o) { return o.value === v || o.text === v; })) form[k].value = v;
+    });
     form.addEventListener('change', apply);
     form.addEventListener('reset', function () { setTimeout(apply, 0); });
     apply();

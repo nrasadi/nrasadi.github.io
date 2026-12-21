@@ -1,0 +1,129 @@
+# Content of /resources. Each group becomes a section; each item a card.
+# link icons: project, code, demo, paper, app, example, pdf, data
+- id: research-software
+  title: Research software
+  intro: "Systems from my papers. Each has a project page with the design, results, and how to reproduce them."
+  items:
+    - name: MitraFSnap
+      tag: Containers
+      desc: "Container images for large ML artifacts that a running container can update in place."
+      points:
+        - "A new worker starts with the parts of the image it selects and fetches the rest when it reads them."
+        - "A running container switches a mounted component to its next version without a restart."
+        - "Builder, registry, and containerd snapshotter, extended from 2DFS and the stargz snapshotter."
+      links:
+        - { type: project, url: "https://mitrafsnap.github.io" }
+        - { type: code, url: "https://github.com/mitrafsnap" }
+        - { type: demo, url: "https://github.com/mitrafsnap/demo" }
+        - { type: paper, url: "/publication/mitrafsnap" }
+    - name: Nakhoda
+      tag: Kubernetes
+      desc: "An autoscaler that adds replicas on the fastest signal available and removes them based on the work on its pods."
+      points:
+        - "A capacity model turns the growth in requests into replicas."
+        - "An optional forecast adds replicas ahead of bursts that recur."
+        - "Compared with HPA, KEDA, and a predictive autoscaler on production traces."
+      links:
+        - { type: project, url: "https://nakhodahpa.github.io" }
+        - { type: demo, url: "https://nakhodahpa.github.io/demo/" }
+    - name: 2DFS
+      tag: Containers
+      desc: "On-demand container partitioning for distributed ML."
+      points:
+        - "Splits an image into partitions that are built, cached, and shipped on their own, such as one per model split."
+        - "Compatible with OCI registries and container runtimes."
+        - "Builder, registry, and the artifact evaluation are open source."
+      links:
+        - { type: project, url: "https://2dfs.github.io" }
+        - { type: code, url: "https://github.com/2DFS/2dfs-builder", label: "Builder" }
+        - { type: code, url: "https://github.com/2DFS/2dfs-registry", label: "Registry" }
+        - { type: paper, url: "/publication/2dfs" }
+    - name: tinyGist
+      tag: TinyML
+      desc: "Decentralized federated learning on microcontrollers."
+      points:
+        - "Devices share only the most important segments of their models with their peers."
+        - "Runs on ESP32-class boards and in a simulator with hundreds of virtual devices."
+        - "Artifact with scripts to reproduce the paper's figures."
+      links:
+        - { type: project, url: "https://tinygist.github.io" }
+        - { type: code, url: "https://github.com/TinyGist/tinyGist" }
+        - { type: paper, url: "/publication/tinygist" }
+
+- id: browser-tools
+  title: Browser tools
+  intro: "Free apps for research and teaching. They run in the browser, need no account, and keep data on your device."
+  items:
+    - name: Paper Deadline Tracker
+      tag: Planning
+      desc: "Plan conference submissions in a table and a timeline."
+      points:
+        - "Abstract, paper, notification, and conference dates for each venue, with status and notes."
+        - "Open and save CSV files, export to Google, Outlook, or iCal calendars, and download the timeline as PNG."
+        - "The example uses real 2026/27 conference dates with made-up notes."
+      links:
+        - { type: app, url: "/resources/paper_deadline_tracker", label: "Open the tracker" }
+        - { type: example, url: "/resources/paper_deadline_tracker?example", label: "Open with example data" }
+        - { type: data, url: "/resources/paper_deadline_tracker/example.csv", label: "Example CSV" }
+    - name: Thesis Evaluation Sheet
+      tag: Teaching
+      desc: "Grade a BSc or MSc thesis on weighted criteria."
+      points:
+        - "Criteria with weights and a scoring scheme, summed into a final grade."
+        - "Exports the evaluation to PDF."
+        - "Nothing is stored on a server, so use Save Data before closing the tab and Import Data to continue."
+      links:
+        - { type: app, url: "/resources/thesis_evaluation_sheet", label: "Open the sheet" }
+        - { type: pdf, url: "/resources/thesis_evaluation_sheet/evaluation_example.pdf", label: "Example PDF" }
+        - { type: data, url: "/resources/thesis_evaluation_sheet/evaluation_example.json", label: "Example data" }
+    - name: Poster Session Evaluation Sheet
+      tag: Teaching
+      desc: "Grade student posters, for example in a seminar poster session."
+      points:
+        - "Four weighted criteria, filled in while you walk around the session."
+        - "Exports all evaluations to one PDF."
+        - "A printable paper version with a grading guide is linked in the form."
+      links:
+        - { type: app, url: "/resources/poster_evaluation_sheet", label: "Open the sheet" }
+        - { type: pdf, url: "/resources/poster_evaluation_sheet/evaluation_example.pdf", label: "Example PDF" }
+        - { type: data, url: "/resources/poster_evaluation_sheet/evaluation_example.json", label: "Example data" }
+
+- id: smaller-projects
+  title: Smaller projects
+  intro: "Code from earlier papers and course projects."
+  compact: true
+  items:
+    - name: split-keras-tensorflow-model
+      tag: Split computing
+      desc: "Splits a Keras model into submodels that run on different devices."
+      links:
+        - { type: code, url: "https://github.com/nrasadi/split-keras-tensorflow-model" }
+    - name: Variant Parallelism
+      tag: Edge AI
+      desc: "Code for distributed CNN inference with model variants on IoT devices."
+      links:
+        - { type: code, url: "https://github.com/scalable-ml/variant-parallelism" }
+        - { type: paper, url: "/publication/variant-parallelism" }
+    - name: FullPack
+      tag: Quantization
+      desc: "Sub-byte quantized matrix-vector multiplication for ARM CPUs."
+      links:
+        - { type: code, url: "https://github.com/EfficientDNN/FullPack" }
+        - { type: paper, url: "/publication/fullpack" }
+    - name: Glucometer reading
+      tag: Mobile and cloud
+      desc: "Reads glucometer screens with an ensemble of mobile and cloud models, with its image dataset."
+      links:
+        - { type: code, url: "https://github.com/nrasadi/glucometer-reading" }
+        - { type: data, url: "https://github.com/nrasadi/glucometer-dataset", label: "Dataset" }
+        - { type: paper, url: "/publication/glucometer-ensemble" }
+    - name: global-state-snapshot
+      tag: Distributed systems
+      desc: "The Chandy-Lamport snapshot algorithm on a small distributed bank."
+      links:
+        - { type: code, url: "https://github.com/nrasadi/global-state-snapshot" }
+    - name: API-Load-Testing-Tool
+      tag: Benchmarking
+      desc: "A small HTTP load generator in Python."
+      links:
+        - { type: code, url: "https://github.com/nrasadi/API-Load-Testing-Tool" }

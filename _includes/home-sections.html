@@ -1,0 +1,53 @@
+{%- assign pubs = site.publications | where_exp: "p", "p.visible != false" -%}
+
+<section class="w3-container box w3-mobile" aria-labelledby="research-title">
+  <h2 id="research-title">Research</h2>
+  <div class="topic-grid">
+    {% for t in site.data.pub_topics %}
+      {%- assign info = site.data.topic_info[t] -%}
+      {%- assign n = pubs | where: "topic", t | size -%}
+      <a class="topic-card" href="/publication?topic={{ t | url_encode }}">
+        <i class="{{ info.icon }}" aria-hidden="true"></i>
+        <span class="topic-name">{{ t }}</span>
+        <span class="topic-desc">{{ info.desc }}</span>
+        <span class="topic-count">{{ n }} papers</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{%- assign featured = pubs | where: "featured", true | sort: "date" | reverse -%}
+{% if featured.size > 0 %}
+<section class="w3-container box w3-mobile" aria-labelledby="selected-title">
+  <h2 id="selected-title">Selected papers</h2>
+  <ul class="feature-list">
+    {% for p in featured %}
+    {%- assign img = p.teaser.src -%}
+    <li class="feature-item">
+      {% if img %}<a class="feature-thumb" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ img | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+      <div>
+        <a class="feature-title" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        <div class="feature-meta">{{ p.place | default: "Preprint" }}{% if p.award %} <span class="feature-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ p.award }}</span>{% endif %}</div>
+        {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="more-link"><a href="/publication">All publications <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+</section>
+{% endif %}
+
+{%- assign latest = site.ml_systems | where_exp: "p", "p.visible != false" | sort: "date" | reverse -%}
+<section class="w3-container box w3-mobile" aria-labelledby="latest-title">
+  <h2 id="latest-title">Latest articles</h2>
+  <div class="latest-grid">
+    {% for post in latest limit: 3 %}
+    <a class="latest-card" href="{{ post.url | relative_url }}">
+      {% if post.photo.link %}<img src="{{ post.photo.link | relative_url }}" alt="" loading="lazy" width="1200" height="630">{% endif %}
+      <span class="latest-title">{{ post.title }}</span>
+      <span class="latest-date">{{ post.date | date: "%B %-d, %Y" }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="more-link"><a href="/ml_systems">All articles <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+</section>

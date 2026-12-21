@@ -1,0 +1,13 @@
+# Short descriptions for the homepage research cards (keys match _data/pub_topics.yml).
+"Edge and tiny ML":
+  icon: fas fa-microchip
+  desc: "Training and inference on phones, IoT boards, and microcontrollers, alone or together."
+"Cloud autoscaling and digital twins":
+  icon: fas fa-cloud
+  desc: "Data-driven models of Kubernetes clusters, and autoscalers under bursty and adversarial traffic."
+"Container images":
+  icon: fas fa-box-open
+  desc: "Building, shipping, and updating container images that carry large ML models."
+"Security and privacy":
+  icon: fas fa-user-shield
+  desc: "Location privacy in mobile networks, and blockchain for the Internet of Everything."

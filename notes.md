@@ -1,8 +1,8 @@
 ---
 title: Notes
 layout: full_width
-seo_title: "Short Notes on ML Systems and Edge AI | Navid Asadi"
-description: "Short technical notes by Navid Asadi on machine learning systems, decentralized learning, containers, and autoscaling, each with a permanent link."
+seo_title: "Short Notes on ML Systems and Edge AI | Navidreza Asadi"
+description: "Short technical notes by Navidreza Asadi on machine learning systems, decentralized learning, containers, and autoscaling, each with a permanent link."
 ---
 {% assign notes = site.notes | sort: "date" | reverse %}
 <div class="page-prose">

@@ -4,7 +4,6 @@ layout: default
 hobbies_title: "Besides being a computer engineer/scientist, I also follow other hobbies:"
 ---
 
-{% include home-intro.html %}
 
 {% capture aboutme %}
 

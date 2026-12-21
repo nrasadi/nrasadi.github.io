@@ -1,6 +1,12 @@
-<div class="w3-container box w3-mobile ">
-  <h2>{{ page.title }}</h2>
-  <p style="text-align:justify;text-justify: inter-word;" align="justify">
-  {{aboutme | markdownify }}
-  </p>
-</div>
+<section class="w3-container box w3-mobile home-about" aria-labelledby="about-title">
+  <h1 id="about-title">{{ page.title }}</h1>
+  <div class="home-about-text">
+  {{ aboutme | markdownify }}
+  </div>
+  <nav class="home-buttons" aria-label="Sections">
+    <a class="btn" href="/publication"><i class="fas fa-file-alt" aria-hidden="true"></i> Publications</a>
+    <a class="btn" href="/ml_systems"><i class="fas fa-pen" aria-hidden="true"></i> Articles</a>
+    <a class="btn" href="/resources"><i class="fas fa-tools" aria-hidden="true"></i> Open-source tools</a>
+    {% if site.data.profile.identity.same_as.google_scholar != "" %}<a class="btn" href="{{ site.data.profile.identity.same_as.google_scholar }}" rel="me"><i class="fab fa-google-scholar" aria-hidden="true"></i> Google Scholar</a>{% endif %}
+  </nav>
+</section>

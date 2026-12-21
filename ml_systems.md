@@ -1,7 +1,7 @@
 ---
 title: ML ∪ Systems
-seo_title: "ML and Systems Blog: Papers, Talks, Notes | Navid Asadi"
-description: "Articles by Navid Asadi on machine learning systems, networking, and edge AI, with paper summaries, talk notes, and conference reading lists."
+seo_title: "ML and Systems Blog: Papers, Talks, Notes | Navidreza Asadi"
+description: "Articles by Navidreza Asadi on machine learning systems, networking, and edge AI, with paper summaries, talk notes, and conference reading lists."
 layout: ml_systems
 photo: 
     link: /images/ml_systems/ml_systems_profile.png

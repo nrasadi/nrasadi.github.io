@@ -21,7 +21,7 @@ contact:
 social:
   - name: Google Scholar
     link: https://scholar.google.com/citations?user=XWs1jbEAAAAJ
-    class: ai ai-google-scholar-square ai-2x
+    class: fab fa-google-scholar fa-2x
   # - name: Telegram
   #   link: https://t.me/nrasadi
   #   class: fab fa-telegram fa-2x
@@ -79,8 +79,8 @@ hobbies:
       link:
 # Structured-data identity (JSON-LD Person on every page). Empty values are skipped.
 identity:
-  name: "Navid Asadi"
-  alternate_name: "Navidreza Asadi"
+  name: "Navidreza Asadi"
+  alternate_name: "Navid Asadi"
   job_title: "Researcher in Machine Learning and Systems"
   affiliation: "Technical University of Munich"
   affiliation_url: "https://www.tum.de"
