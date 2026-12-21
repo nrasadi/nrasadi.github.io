@@ -2247,6 +2247,7 @@ function syncRowsFromCsv(text) {
 }
 
 function loadFromCsvText(text, sourceName = DEFAULT_CSV_NAME, fileHandle = null) {
+  state.exampleMode = false;
   syncRowsFromCsv(text);
   state.activeFileName = sourceName;
   state.fileHandle = fileHandle;
@@ -2284,7 +2285,26 @@ async function tryLoadDefaultCsv() {
 }
 
 
+const EXAMPLE_CSV_URL = "/resources/paper_deadline_tracker/example.csv";
+
+async function loadExample() {
+  if (state.rows.length && !state.exampleMode &&
+      !window.confirm("Show the example instead of your tracker? Your saved tracker stays in this browser and comes back when you reload the page.")) {
+    return;
+  }
+  try {
+    const response = await fetch(EXAMPLE_CSV_URL, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    loadFromCsvText(await response.text(), "example.csv", null);
+    state.exampleMode = true;
+    setStatus("Example: real conference dates with made-up notes and statuses. Nothing is saved in this browser until you open or create your own CSV.");
+  } catch (err) {
+    setStatus(`Could not load the example: ${err?.message || String(err)}`);
+  }
+}
+
 async function createNewCsv() {
+  state.exampleMode = false;
   state.rows = [];
   state.activeFileName = DEFAULT_CSV_NAME;
   state.fileHandle = null;
@@ -2352,6 +2372,8 @@ function downloadCsv() {
 }
 
 function persistState() {
+  // Example data never overwrites the tracker saved in this browser.
+  if (state.exampleMode) return;
   window.localStorage.setItem(
     STORAGE_KEY,
     JSON.stringify({ rows: state.rows, activeFileName: state.activeFileName })
@@ -3069,6 +3091,8 @@ function wireEvents() {
     await createNewCsv();
   });
 
+  document.getElementById("loadExampleBtn")?.addEventListener("click", loadExample);
+
   // Wire export calendar menu
   if (elements.exportCalendarBtn && elements.exportCalendarMenu) {
     elements.exportCalendarBtn.addEventListener('click', (e) => {
@@ -3304,7 +3328,12 @@ function wireEvents() {
   wireEvents();
   updatePrefControls(null);
   clearForm();
-  tryLoadDefaultCsv();
+  if (new URLSearchParams(window.location.search).has("example")) {
+    state.exampleMode = true;
+    loadExample();
+  } else {
+    tryLoadDefaultCsv();
+  }
 })();
 
 // Ensure state is persisted before the page unloads (cover accidental refreshes)
