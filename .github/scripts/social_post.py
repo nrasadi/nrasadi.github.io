@@ -2,8 +2,9 @@
 """Post ML ∪ Systems articles, notes, and new papers to social channels.
 
 Channels are plain functions in CHANNELS. A channel is active when its secret is set
-(Telegram: TELEGRAM_BOT_TOKEN). To add X or LinkedIn later, write send_x / send_linkedin
-with the same signature and register them; each item is sent to every active channel.
+(Telegram: TELEGRAM_BOT_TOKEN, Matrix: MATRIX_ACCESS_TOKEN, X: X_ACCESS_TOKEN and keys,
+LinkedIn: LINKEDIN_TOKEN and LINKEDIN_AUTHOR). Each item is sent to every active channel;
+X and LinkedIn get new items only unless X_BACKLOG / LINKEDIN_BACKLOG is "true".
 
 Modes
   push   Post items that appeared since the last run (new articles, notes, papers).
@@ -234,24 +235,98 @@ def send_matrix(item, text, button):
     return body["event_id"]
 
 
-# name: (function, environment variable that enables it)
+def short_post(item, limit):
+    """Plain text for X and LinkedIn: a header, the title, the summary if it fits, the link, and hashtags."""
+    if item["kind"] == "paper":
+        head = f"📄 New paper at {item['venue']}" if item["venue"] else "📄 New paper"
+        tags = "#paper"
+    else:
+        head = "📝 New note" if item["kind"] == "note" else "✍️ ML ∪ Systems"
+        tags = hashtags(item["tags"])
+    url_cost = 23 if limit <= 280 else len(item["url"])  # X counts every link as 23 characters
+    fixed = len(head) + len(item["title"]) + url_cost + len(tags) + 8
+    text = item["text"] if item["text"] and fixed + len(item["text"]) <= limit else ""
+    parts = [head, "", item["title"]] + (["", text] if text else []) + ["", item["url"]] + (["", tags] if tags else [])
+    return "\n".join(parts)
+
+
+def send_x(item, text, button):
+    """Post to X with the API v2 (OAuth 1.0a user keys of the account that posts)."""
+    from requests_oauthlib import OAuth1Session
+    x = OAuth1Session(os.environ["X_API_KEY"], os.environ["X_API_SECRET"],
+                      os.environ["X_ACCESS_TOKEN"], os.environ["X_ACCESS_SECRET"])
+    body = {"text": short_post(item, 280)}
+    if item.get("photo"):
+        with open(item["photo"], "rb") as fh:
+            up = x.post("https://api.x.com/2/media/upload", files={"media": fh},
+                        data={"media_category": "tweet_image"}, timeout=60).json()
+        mid = (up.get("data") or {}).get("id") or up.get("media_id_string")
+        if mid:
+            body["media"] = {"media_ids": [mid]}
+    r = x.post("https://api.x.com/2/tweets", json=body, timeout=30).json()
+    if "data" not in r:
+        raise RuntimeError(f"X error for {item.get('id')}: {r}")
+    return r["data"]["id"]
+
+
+def little(text):
+    """LinkedIn's "little text" format: escape reserved characters, keep hashtags clickable."""
+    parts = re.split(r"(https?://\S+)", text)  # links stay as they are
+    out = "".join(p if p.startswith("http") else re.sub(r"([\\|{}@\[\]()<>#*_~])", r"\\\1", p) for p in parts)
+    return re.sub(r"\\#([A-Za-z0-9]+)", r"{hashtag|\\#|\1}", out)
+
+
+def send_linkedin(item, text, button):
+    """Post to LinkedIn as the member who owns LINKEDIN_TOKEN (scope w_member_social; tokens last 60 days)."""
+    import requests
+    head = {"Authorization": "Bearer " + os.environ["LINKEDIN_TOKEN"], "LinkedIn-Version": os.environ.get("LINKEDIN_VERSION") or "202511",
+            "X-Restli-Protocol-Version": "2.0.0"}
+    author = os.environ["LINKEDIN_AUTHOR"]  # urn:li:person:<id>
+    article = {"source": item["url"], "title": item["title"][:400], "description": (item["text"] or "")[:4000]}
+    if item.get("photo"):
+        init = requests.post("https://api.linkedin.com/rest/images?action=initializeUpload", headers=head, timeout=30,
+                             json={"initializeUploadRequest": {"owner": author}}).json().get("value") or {}
+        if init.get("uploadUrl"):
+            with open(item["photo"], "rb") as fh:
+                requests.put(init["uploadUrl"], headers={"Authorization": head["Authorization"]}, data=fh.read(), timeout=60)
+            article["thumbnail"] = init["image"]
+    post = {"author": author, "commentary": little(short_post(item, 3000)), "visibility": "PUBLIC",
+            "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
+            "content": {"article": article}, "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
+    r = requests.post("https://api.linkedin.com/rest/posts", headers=head, json=post, timeout=30)
+    if r.status_code != 201:
+        raise RuntimeError(f"LinkedIn error for {item.get('id')}: {r.status_code} {r.text[:300]}")
+    return r.headers.get("x-restli-id", "")
+
+
+# name: (function, environment variable that enables it, posts backlog items too)
 CHANNELS = {
-    "telegram": (send_telegram, "TELEGRAM_BOT_TOKEN"),
-    "matrix": (send_matrix, "MATRIX_ACCESS_TOKEN"),
-    # "x": (send_x, "X_API_KEY"),
-    # "linkedin": (send_linkedin, "LINKEDIN_TOKEN"),
+    "telegram": (send_telegram, "TELEGRAM_BOT_TOKEN", True),
+    "matrix": (send_matrix, "MATRIX_ACCESS_TOKEN", True),
+    # X and LinkedIn get new items only, unless X_BACKLOG / LINKEDIN_BACKLOG is "true"
+    "x": (send_x, "X_ACCESS_TOKEN", os.environ.get("X_BACKLOG") == "true"),
+    "linkedin": (send_linkedin, "LINKEDIN_TOKEN", os.environ.get("LINKEDIN_BACKLOG") == "true"),
 }
 
 
-def active_channels():
-    return {name: fn for name, (fn, env) in CHANNELS.items() if os.environ.get(env)}
+def active_channels(fresh=True):
+    return {name: fn for name, (fn, env, backlog) in CHANNELS.items() if os.environ.get(env) and (fresh or backlog)}
 
 
-def send(item, text, button, dry):
+def send(item, text, button, dry, fresh=True):
     if dry:
         print("=" * 60, "\n[photo]", item["photo"], "\n" + text, f"\n[{button}] {item['url']}")
+        print("-- X --\n" + short_post(item, 280))
         return {}
-    return {name: fn(item, text, button) for name, fn in active_channels().items()}
+    out = {}
+    for name, fn in active_channels(fresh).items():
+        try:
+            out[name] = fn(item, text, button)
+        except Exception as e:  # one failing channel does not block the others
+            print(f"{name} failed: {e}")
+    if not out:
+        raise RuntimeError(f"No channel accepted {item['id']}")
+    return out
 
 
 def wait_live(url, minutes=15):
@@ -402,7 +477,7 @@ def main():
             print(f"{item['url']} is not live yet; will retry on the next push.")
             continue
         text, button = caption(item, papers, fresh)
-        ids = send(item, text, button, args.dry_run)
+        ids = send(item, text, button, args.dry_run, fresh)
         if not args.dry_run:
             posted[item["id"]] = {"at": dt.date.today().isoformat(), "fresh": fresh, **ids}
             print(f"Posted {item['id']} to {', '.join(ids)}.")

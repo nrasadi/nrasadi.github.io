@@ -3,7 +3,8 @@
 #  - Every day: the next post from the backlog of older articles (one per day).
 # Setup: repository secret MLSYSBOTTOKEN (bot is an admin of the channel),
 # optional repository variable TELEGRAM_CHAT_ID. Matrix (Element): secret MATRIX_ACCESS_TOKEN,
-# variables MATRIX_HOMESERVER and MATRIX_ROOM; the account must be able to post in the room. State lives on the `telegram-state` branch.
+# variables MATRIX_HOMESERVER and MATRIX_ROOM; the account must be able to post in the room.
+# X: secrets X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET. LinkedIn: secret LINKEDIN_TOKEN, variable LINKEDIN_AUTHOR (urn:li:person:<id>). State lives on the `telegram-state` branch.
 name: Social posts
 
 on:
@@ -53,7 +54,7 @@ jobs:
 
       - name: Install tools
         run: |
-          pip install -q pyyaml requests
+          pip install -q pyyaml requests requests-oauthlib
           sudo apt-get install -y -qq librsvg2-bin > /dev/null
 
       - name: Post
@@ -63,6 +64,14 @@ jobs:
           MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}
           MATRIX_HOMESERVER: ${{ vars.MATRIX_HOMESERVER }}
           MATRIX_ROOM: ${{ vars.MATRIX_ROOM || '#mlsys:tum.de' }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          X_BACKLOG: ${{ vars.X_BACKLOG }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_AUTHOR: ${{ vars.LINKEDIN_AUTHOR }}
+          LINKEDIN_BACKLOG: ${{ vars.LINKEDIN_BACKLOG }}
           SITE_URL: https://asadi.io
         run: |
           MODE="${{ github.event_name == 'push' && 'push' || inputs.mode || 'daily' }}"
