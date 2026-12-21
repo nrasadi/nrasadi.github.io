@@ -7,10 +7,14 @@
   "article:Kapetanios-Kubernetes-Digital-Twin": {
    "at": "2026-12-21",
    "telegram": 6
+  },
+  "article:Reading-Glucometers-with-a-Phone-and-the-Cloud": {
+   "at": "2026-12-21",
+   "fresh": false,
+   "telegram": 9
   }
  },
  "queue": [
-  "article:Reading-Glucometers-with-a-Phone-and-the-Cloud",
   "article:Can-We-Machine-Learn-Network-Function-Behavior",
   "article:Variant-Parallelism-Distributed-Inference-on-IoT-Devices",
   "article:BlackBox-Network-Analysis-using-Generative-Adversarial-Networks",
