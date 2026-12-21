@@ -12,8 +12,7 @@ sitemap: false
 - [Home]({{ '/' | absolute_url }}): Who Navid Asadi is, research areas, and selected papers.
 - [Publications]({{ '/publication' | absolute_url }}): All peer-reviewed papers, each with its own page, BibTeX, PDF, and code links.
 - [ML & Sys]({{ '/ml_systems' | absolute_url }}): Articles on machine learning systems, paper summaries, and talk notes.
-- [Resources]({{ '/resources' | absolute_url }}): Free browser tools for researchers and teachers.
-- [Notes]({{ '/notes' | absolute_url }}): Short technical notes.
+- [Resources]({{ '/resources' | absolute_url }}): Open-source research software and free browser tools.
 
 ## Featured Publications
 {% assign pubs = site.publications | where_exp: "p", "p.visible != false" | sort: "date" | reverse %}
@@ -36,6 +35,10 @@ sitemap: false
 {%- endif %}
 
 ## Open-Source Tools & Resources
+
+- [MitraFSnap](https://mitrafsnap.github.io): In-place updates of container images that hold large ML artifacts.
+- [2DFS](https://2dfs.github.io): On-demand container partitioning for distributed ML.
+- [tinyGist](https://tinygist.github.io): Decentralized federated learning on microcontrollers.
 {% for r in site.resources %}
 - [{{ r.title }}]({{ r.url | absolute_url }}): {{ r.description }}
 {%- endfor %}
