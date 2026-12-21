@@ -102,6 +102,6 @@ identity:
     linkedin: "https://www.linkedin.com/in/navidreza-asadi/"
     x: "https://x.com/NavidrezaAsadi"
     google_scholar: "https://scholar.google.com/citations?user=XWs1jbEAAAAJ"
-    orcid: ""              # [REPLACE: ORCID URL]
-    semantic_scholar: ""   # [REPLACE: Semantic Scholar author URL]
-    dblp: ""               # [REPLACE: DBLP author URL]
+    orcid: ""
+    semantic_scholar: ""
+    dblp: ""

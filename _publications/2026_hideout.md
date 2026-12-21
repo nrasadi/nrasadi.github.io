@@ -9,8 +9,8 @@ type: "c"
 place: "ACM CCS AISec 2026"
 date: "2026/11/15"
 # award: "Best Poster Award"
-# pdf: files\papers\NavidrezaAsadi_MobiCom2026_TinyGist.pdf
-# link: "https://doi.org/10.1145/3737899.3768527"
+pdf: "https://arxiv.org/pdf/2611.00088"
+link: "https://doi.org/10.1145/3847352.3848088"
 bibtex: |
   @inproceedings{asadi2026hideout,
     title={{{HideOut} - User Protection Against Localization with Throughput Guarantees in Mobile Networks}},
