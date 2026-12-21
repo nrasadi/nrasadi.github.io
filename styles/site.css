@@ -228,3 +228,5 @@ i.fa-google-scholar:hover { color: #4285f4 !important; }
 .pub-icons > .pub-page-link { margin-right: .3em !important; }
 .pub-icons .pub-misc, .pub-icons .pub-abstract { display: inline-flex; align-items: center; line-height: 1.4; padding: .1em .45em; }
 .pub-icons > .abstract { flex-basis: 100%; }
+.pub-icons .pub-misc { min-width: 0; max-width: 100%; white-space: normal; }
+.pub-icons .pub-misc { min-width: 0; max-width: 100%; white-space: normal; }

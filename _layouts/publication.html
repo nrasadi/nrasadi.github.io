@@ -25,8 +25,8 @@ layout: default
     {% if page.link %}<a href="{{ page.link }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> {% if page.link contains "github.io" %}Project page{% else %}Publisher{% endif %}</a>{% endif %}
     {% if page.video %}<a href="{{ page.video }}" target="_blank" rel="noopener"><i class="fas fa-video" aria-hidden="true"></i> Video</a>{% endif %}
     {% if page.presentation %}<a href="{{ page.presentation }}" target="_blank" rel="noopener"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a>{% endif %}
-    {% if page.bibtex %}<button type="button" data-copy-target="bibtex-code"><i class="fas fa-quote-right" aria-hidden="true"></i> <span class="btn-label">BibTeX</span></button>{% endif %}
-    <button type="button" data-copy="{{ plain_citation | escape }}"><i class="far fa-copy" aria-hidden="true"></i> <span class="btn-label">Citation</span></button>
+    {% if page.bibtex %}<button type="button" data-copy-target="bibtex-code" data-copy-msg="BibTeX copied to the clipboard."><i class="fas fa-quote-right" aria-hidden="true"></i> <span class="btn-label">BibTeX</span></button>{% endif %}
+    <button type="button" data-copy="{{ plain_citation | escape }}" data-copy-msg="Citation copied to the clipboard."><i class="far fa-copy" aria-hidden="true"></i> <span class="btn-label">Citation</span></button>
   </div>
 
   {% if page.teaser.src %}
@@ -71,7 +71,7 @@ layout: default
   <section class="paper-section bibtex-block">
     <h2 id="bibtex">BibTeX</h2>
     <pre><code id="bibtex-code">{{ page.bibtex | strip | escape }}</code></pre>
-    <button type="button" class="btn btn-sm" data-copy-target="bibtex-code"><span class="btn-label">Copy BibTeX</span></button>
+    <button type="button" class="btn btn-sm" data-copy-target="bibtex-code" data-copy-msg="BibTeX copied to the clipboard."><span class="btn-label">Copy BibTeX</span></button>
   </section>
   {% endif %}
 

@@ -89,7 +89,7 @@ layout: default
         {% if pub.code %}<a href="{{pub.code}}" target="_blank" rel="noopener" title="Source code" aria-label="Source code"><i class="fas fa-file-code icon" aria-hidden="true"></i></a>{% endif %}
         {% if pub.supplementary %}<a href="{{pub.supplementary}}" target="_blank" rel="noopener" title="Supplementary" aria-label="Supplementary material"><i class="fas fa-file-archive icon" aria-hidden="true"></i></a>{% endif %}
         {% if pub.link %}<a href="{{pub.link}}" target="_blank" rel="noopener" title="Publisher or project page" aria-label="Publisher or project page"><i class="fas fa-external-link-alt icon" aria-hidden="true"></i></a>{% endif %}
-        {% if pub.bibtex %}<button type="button" class="icon-btn" data-copy="{{ pub.bibtex | strip | escape }}" title="Copy BibTeX" aria-label="Copy BibTeX"><i class="fas fa-quote-right icon" aria-hidden="true"></i><span class="btn-label visually-hidden">Copy BibTeX</span></button>{% endif %}
+        {% if pub.bibtex %}<button type="button" class="icon-btn" data-copy="{{ pub.bibtex | strip | escape }}" data-copy-msg="BibTeX copied to the clipboard." title="Copy BibTeX" aria-label="Copy BibTeX"><i class="fas fa-quote-right icon" aria-hidden="true"></i><span class="btn-label visually-hidden">Copy BibTeX</span></button>{% endif %}
         {% if pub.scholar %}<a href="{{pub.scholar}}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar-square icon" aria-hidden="true"></i></a>{% endif %}
         {% for misc in pub.misc %}
           {% if misc.link and misc.title %}<span class="pub pub-misc"><a href="{{misc.link}}">{{misc.title}}{{misc.desc}}</a></span>

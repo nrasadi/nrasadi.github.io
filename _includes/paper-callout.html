@@ -11,7 +11,7 @@
   <div class="btn-row" style="margin-bottom:0;">
     <a class="btn btn-sm" href="{{ cp.url | relative_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper page</a>
     {% if cp.code %}<a class="btn btn-sm" href="{{ cp.code }}" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>{% endif %}
-    {% if cp.bibtex %}<button type="button" class="btn btn-sm" data-copy="{{ cp.bibtex | strip | escape }}"><span class="btn-label">Copy BibTeX</span></button>{% endif %}
+    {% if cp.bibtex %}<button type="button" class="btn btn-sm" data-copy="{{ cp.bibtex | strip | escape }}" data-copy-msg="BibTeX copied to the clipboard."><span class="btn-label">Copy BibTeX</span></button>{% endif %}
   </div>
 </aside>
 {%- endif -%}

@@ -11,6 +11,8 @@
       label.textContent = 'Copied!';
       btn.setAttribute('aria-live', 'polite');
       setTimeout(function () { label.textContent = old; }, 1600);
+      var msg = btn.getAttribute('data-copy-msg') || 'Copied to the clipboard.';
+      if (typeof window.notification === 'function') window.notification(msg);
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
