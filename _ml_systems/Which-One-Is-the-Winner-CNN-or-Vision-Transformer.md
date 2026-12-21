@@ -1,5 +1,6 @@
 ---
 title: Which One Is the Winner CNN or Vision Transformer?
+description: "Given the same compute budget, ConvNets match Vision Transformers on image classification. Notes on the DeepMind paper and what it may mean for systems research."
 date: 2023-11-27
 photo:
   link: /statics/photos/posts/cnn-vs-vit.svg

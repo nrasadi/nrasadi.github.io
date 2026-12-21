@@ -1,0 +1,86 @@
+# Posts new site content to social channels. Today: Telegram (@mlsysblog). X and LinkedIn: see .github/scripts/social_post.py.
+#  - On push to main: new articles, notes, and papers are posted once the page is live.
+#  - Every day: the next post from the backlog of older articles (one per day).
+# Setup: repository secret TELEGRAM_BOT_TOKEN (bot is an admin of the channel),
+# optional repository variable TELEGRAM_CHAT_ID. State lives on the `telegram-state` branch.
+name: Social posts
+
+on:
+  push:
+    branches: [main]
+    paths: ["_ml_systems/**", "_notes/**", "_publications/**"]
+  schedule:
+    - cron: "30 7 * * *"   # 08:30 in Munich (winter), 09:30 (summer)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "push = post new items, daily = post the next backlog item"
+        type: choice
+        options: [daily, push]
+        default: daily
+      dry_run:
+        description: "Print the message without sending or saving state"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Load state
+        run: |
+          if git fetch -q origin telegram-state 2>/dev/null; then
+            git show origin/telegram-state:state.json > "$RUNNER_TEMP/state.json"
+          else
+            echo '{}' > "$RUNNER_TEMP/state.json"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          pip install -q pyyaml requests
+          sudo apt-get install -y -qq librsvg2-bin > /dev/null
+
+      - name: Post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@mlsysblog' }}
+          SITE_URL: https://asadi.io
+        run: |
+          MODE="${{ github.event_name == 'push' && 'push' || inputs.mode || 'daily' }}"
+          DRY="${{ inputs.dry_run && '--dry-run' || '' }}"
+          python .github/scripts/social_post.py --mode "$MODE" --state "$RUNNER_TEMP/state.json" $DRY
+
+      - name: Save state
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          dir="$RUNNER_TEMP/state"
+          if git rev-parse -q --verify origin/telegram-state > /dev/null; then
+            git worktree add -q "$dir" origin/telegram-state
+            git -C "$dir" checkout -q -B telegram-state
+          else
+            git worktree add -q --detach "$dir"
+            git -C "$dir" checkout -q --orphan telegram-state
+            git -C "$dir" rm -rq --cached . && find "$dir" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          cp "$RUNNER_TEMP/state.json" "$dir/state.json"
+          git -C "$dir" add state.json
+          git -C "$dir" diff --cached --quiet && exit 0
+          git -C "$dir" commit -qm "Update Telegram state"
+          git -C "$dir" push -q origin telegram-state

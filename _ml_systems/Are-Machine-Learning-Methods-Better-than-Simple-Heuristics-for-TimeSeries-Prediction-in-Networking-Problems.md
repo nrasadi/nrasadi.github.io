@@ -1,5 +1,6 @@
 ---
 title: Are Machine Learning Methods Better than Simple Heuristics for Time Series Prediction in Networking Problems?
+description: "Do LSTMs really forecast cloud resource usage, or do they mostly repeat the recent past? Notes on a SoCC '23 paper that compares them with simple heuristics."
 date: 2023-12-01
 photo:
   link: /statics/photos/posts/lstm-vs-heuristics.svg

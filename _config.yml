@@ -14,6 +14,7 @@ seo:
 # Monetization bridges. Leave empty to hide; nothing links out while empty.
 community_app_url: ""          # e.g. https://club.asadi.io
 subscribe:
+  telegram: "https://t.me/mlsysblog"
   endpoint: ""                 # Cloudflare Worker or newsletter form action (POST, field "email")
   matrix: "https://matrix.to/#/#mlsys:tum.de"
 

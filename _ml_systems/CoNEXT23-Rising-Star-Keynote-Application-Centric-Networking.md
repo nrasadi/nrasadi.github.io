@@ -1,5 +1,6 @@
 ---
 title: "CoNEXT '23 SIGCOMM Rising Star Keynote: Application-Centric Networking"
+description: "My notes from Ravi Netravali's SIGCOMM Rising Star keynote at CoNEXT '23 on application-centric networking, with video analytics as the running example."
 date: 2023-12-28
 photo:
   link: /statics/photos/posts/application-centric-networking.svg

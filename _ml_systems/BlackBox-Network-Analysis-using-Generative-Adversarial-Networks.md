@@ -1,5 +1,6 @@
 ---
 title: Black Box Network Analysis using Generative Adversarial Networks
+description: "Can a GAN learn a protocol from input and output pairs alone? Notes on a HotNets '19 paper that uses GANs to probe black-box devices and find DNS amplification packets."
 date: 2023-11-26
 photo:
   link: /statics/photos/posts/gan-blackbox.svg

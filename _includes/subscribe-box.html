@@ -5,6 +5,7 @@
 <aside class="subscribe-box" aria-labelledby="subscribe-title">
   <h2 id="subscribe-title">Follow new work</h2>
   <div class="paper-actions">
+    {% if site.subscribe.telegram and site.subscribe.telegram != "" %}<a href="{{ site.subscribe.telegram }}" rel="noopener"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram @mlsysblog</a>{% endif %}
     <a href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-rss" aria-hidden="true"></i> RSS feed</a>
     {% if site.subscribe.matrix and site.subscribe.matrix != "" %}<a href="{{ site.subscribe.matrix }}" rel="noopener"><i class="fas fa-comments" aria-hidden="true"></i> Matrix room #mlsys:tum.de</a>{% endif %}
     {% if site.community_app_url and site.community_app_url != "" %}<a href="{{ site.community_app_url }}" rel="noopener"><i class="fas fa-user-friends" aria-hidden="true"></i> Members area</a>{% endif %}

@@ -27,7 +27,21 @@
 {%- assign seo_desc = seo_desc | strip_html | strip_newlines | strip -%}
 
 {%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
-{%- assign og_image = page.image | default: site.seo.og_image | absolute_url -%}
+{%- comment -%} Social image: explicit page.image, else the post cartoon as PNG
+  (statics/photos/posts/png/<name>.png; SVG is not accepted by social sites), else a paper teaser, else the default card. {%- endcomment -%}
+{%- assign og_image = "" -%}{%- assign og_sized = false -%}
+{%- if page.image -%}{%- assign og_image = page.image -%}
+{%- elsif page.photo.link contains ".svg" -%}
+  {%- assign svg_name = page.photo.link | split: "/" | last | remove: ".svg" -%}
+  {%- assign og_image = "/statics/photos/posts/png/" | append: svg_name | append: ".png" -%}{%- assign og_sized = true -%}
+{%- elsif page.photo.link -%}{%- assign og_image = page.photo.link -%}
+{%- elsif page.teaser.src and page.teaser.src contains ".png" -%}{%- assign og_image = page.teaser.src -%}
+{%- elsif page.teaser.src contains ".svg" -%}
+  {%- assign svg_name = page.teaser.src | split: "/" | last | remove: ".svg" -%}
+  {%- assign og_image = "/statics/photos/posts/png/" | append: svg_name | append: ".png" -%}{%- assign og_sized = true -%}
+{%- endif -%}
+{%- if og_image == "" -%}{%- assign og_image = site.seo.og_image -%}{%- assign og_sized = true -%}{%- endif -%}
+{%- assign og_image = og_image | absolute_url -%}
 {%- assign og_type = page.og_type | default: "website" -%}
 
 <title>{{ seo_title | strip_html | escape }}</title>
@@ -44,10 +58,10 @@
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:image" content="{{ og_image }}">
-{%- unless page.image %}
+{%- if og_sized %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-{%- endunless %}
+{%- endif %}
 <meta property="og:locale" content="en_US">
 {%- if og_type == "article" and page.date and page.collection != "publications" %}
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">

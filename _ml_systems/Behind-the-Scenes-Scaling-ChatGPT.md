@@ -1,5 +1,6 @@
 ---
 title: Behind the Scenes Scaling ChatGPT
+description: "A traffic spike from Japan at midnight, GPU shortages, and DGX servers. Notes from a talk by OpenAI's Evan Morikawa on scaling ChatGPT after launch."
 date: 2023-12-26
 photo:
   link: /statics/photos/posts/scaling-chatgpt.svg

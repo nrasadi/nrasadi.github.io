@@ -1,5 +1,6 @@
 ---
 title: "ICLR 2024: Numbers and My To Be Read List"
+description: "ICLR 2024 in numbers (7262 submissions, 2260 accepted, 8950 reviewers), the outstanding paper awards, and the papers on my reading list."
 date: 2024-05-27
 photo:
   link: /statics/photos/posts/iclr-2024.svg
