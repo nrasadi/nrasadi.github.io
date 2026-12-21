@@ -10,10 +10,10 @@ description: "Open-source software and free browser tools by Navidreza Asadi: co
 <div class="page-prose resource-page">
 
 <nav class="resource-jump" aria-label="On this page">
-{% for g in site.data.resources %}<a href="#{{ g.id }}">{{ g.title }} <span>{{ g.items.size }}</span></a>{% endfor %}
+{% for g in site.data.resources %}{% if g.hidden %}{% continue %}{% endif %}<a href="#{{ g.id }}">{{ g.title }} <span>{{ g.items.size }}</span></a>{% endfor %}
 </nav>
 
-{% for g in site.data.resources %}
+{% for g in site.data.resources %}{% if g.hidden %}{% continue %}{% endif %}
 <section class="resource-group" id="{{ g.id }}" aria-labelledby="{{ g.id }}-title">
   <h2 id="{{ g.id }}-title">{{ g.title }}</h2>
   {% if g.intro %}<p class="resource-intro">{{ g.intro }}</p>{% endif %}

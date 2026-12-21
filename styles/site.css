@@ -221,3 +221,10 @@ i.fa-google-scholar:hover { color: #4285f4 !important; }
 /* Labels keep their box when they wrap */
 .pub-name, .pub-award, .pub-goodness, .pub-misc, .pub-stat, .chip { display: inline-block; max-width: 100%; vertical-align: middle; margin-bottom: .3em; }
 .pub-abstract, .pub-page-link { white-space: nowrap; }
+
+/* Publication list: icons and labels share one vertical center */
+.pub-icons { display: flex; flex-wrap: wrap; align-items: center; gap: .45em .6em; }
+.pub-icons > * { margin: 0 !important; vertical-align: middle; }
+.pub-icons > .pub-page-link { margin-right: .3em !important; }
+.pub-icons .pub-misc, .pub-icons .pub-abstract { display: inline-flex; align-items: center; line-height: 1.4; padding: .1em .45em; }
+.pub-icons > .abstract { flex-basis: 100%; }

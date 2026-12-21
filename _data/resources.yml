@@ -50,6 +50,17 @@
         - { type: code, url: "https://github.com/TinyGist/tinyGist" }
         - { type: paper, url: "/publication/tinygist" }
 
+    - name: FullPack
+      tag: Quantization
+      desc: "Sub-byte quantized inference on ordinary ARM CPUs."
+      points:
+        - "Packs 4-, 2-, and 1-bit weights so that every lane of the vector registers does useful work."
+        - "Up to 6.7x faster matrix-vector multiplication, and 1.56 to 2.11x faster DeepSpeech end to end."
+        - "NEON kernels for ARMv8, added to TensorFlow Lite."
+      links:
+        - { type: code, url: "https://github.com/EfficientDNN/FullPack" }
+        - { type: paper, url: "/publication/fullpack" }
+
 - id: browser-tools
   title: Browser tools
   intro: "Free apps for research and teaching. They run in the browser, need no account, and keep data on your device."
@@ -89,6 +100,7 @@
         - { type: data, url: "/resources/poster_evaluation_sheet/evaluation_example.json", label: "Example data" }
 
 - id: smaller-projects
+  hidden: true   # set to false to show this group on /resources
   title: Smaller projects
   intro: "Code from earlier papers and course projects."
   compact: true
@@ -104,12 +116,6 @@
       links:
         - { type: code, url: "https://github.com/scalable-ml/variant-parallelism" }
         - { type: paper, url: "/publication/variant-parallelism" }
-    - name: FullPack
-      tag: Quantization
-      desc: "Sub-byte quantized matrix-vector multiplication for ARM CPUs."
-      links:
-        - { type: code, url: "https://github.com/EfficientDNN/FullPack" }
-        - { type: paper, url: "/publication/fullpack" }
     - name: Glucometer reading
       tag: Mobile and cloud
       desc: "Reads glucometer screens with an ensemble of mobile and cloud models, with its image dataset."
