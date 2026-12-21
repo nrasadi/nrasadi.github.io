@@ -1,4 +1,4 @@
-# Template for a new ML & Sys post
+# Template for a new ML ∪ Systems post
 
 Copy the block below to `_ml_systems/<Search-Intent-Title>.md`. The file name becomes the URL
 (`/ml_systems/<file-name>`), so use the words people search for, joined by hyphens.

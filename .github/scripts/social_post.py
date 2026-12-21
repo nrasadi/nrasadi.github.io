@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post ML & Sys articles, notes, and new papers to social channels.
+"""Post ML ∪ Systems articles, notes, and new papers to social channels.
 
 Channels are plain functions in CHANNELS. A channel is active when its secret is set
 (Telegram: TELEGRAM_BOT_TOKEN). To add X or LinkedIn later, write send_x / send_linkedin
@@ -133,12 +133,17 @@ def hashtags(tags, limit=3):
 def profile_links():
     prof = yaml.safe_load(open(os.path.join(ROOT, "_data", "profile.yml"), encoding="utf-8")) or {}
     same = (prof.get("identity") or {}).get("same_as") or {}
-    return [("🌐", "asadi.io", SITE), ("📄", "Publications", SITE + "/publication"), ("✍️", "ML & Sys", SITE + "/ml_systems"),
+    return [("🌐", "asadi.io", SITE), ("📄", "Publications", SITE + "/publication"), ("✍️", "ML ∪ Systems", SITE + "/ml_systems"),
             ("🎓", "Scholar", same.get("google_scholar")), ("💼", "LinkedIn", same.get("linkedin"))]
 
 
+CHANNEL = os.environ.get("TELEGRAM_CHANNEL_URL") or "https://t.me/mlsysblog"
+
+
 def footer():
-    return " | ".join(f'{icon} <a href="{url}">{html.escape(label)}</a>' for icon, label, url in profile_links() if url)
+    links = " | ".join(f'{icon} <a href="{url}">{html.escape(label)}</a>' for icon, label, url in profile_links() if url)
+    handle = "@" + CHANNEL.rstrip("/").rsplit("/", 1)[-1]
+    return links + f'\n📣 <a href="{CHANNEL}">Join on Telegram: {handle}</a>'
 
 
 def caption(item, papers, fresh):
@@ -161,9 +166,9 @@ def caption_body(item, papers, fresh):
     if item["kind"] == "note":
         head = "📝 <b>New note</b>"
     elif fresh:
-        head = "🆕 <b>New on ML &amp; Sys</b>"
+        head = "🆕 <b>New on ML ∪ Systems</b>"
     else:
-        head = "📚 <b>From the ML &amp; Sys blog</b>"
+        head = "📚 <b>From the ML ∪ Systems blog</b>"
     lines = [head, "", f"<b>{e(item['title'])}</b>"]
     if item["text"]:
         lines += ["", e(item["text"])]
@@ -263,18 +268,18 @@ def wait_live(url, minutes=15):
     return False
 
 
-INTRO = """📌 <b>Welcome to ML ∪ Sys</b>
+INTRO = """📌 <b>Welcome to ML ∪ Systems</b>
 
-I am Navidreza Asadi, a researcher at the Technical University of Munich (TUM). Here I share short write-ups of our papers and of work I find worth reading, at the meeting point of machine learning and systems:
+I am Navidreza Asadi, a researcher at the Technical University of Munich (TUM). Here I share short write-ups of our papers and of work I find worth reading on:
 
-🔹 Edge and tiny ML, from microcontrollers that learn together to inference on IoT devices
-🔹 Kubernetes autoscaling and digital twins, including attacks on autoscalers
-🔹 Container images that carry large ML models
-🔹 Security and privacy in mobile networks
+🔹 Distributed Machine Learning and Edge AI
+🔹 Decentralized Federated Learning
+🔹 Application-Aware System Design and Optimization
+🔹 Security and Privacy
 
-What you will find here:
-#article  one post a day from the ML &amp; Sys blog, oldest first
-#paper  an alert when a new paper comes out
+Posts are tagged:
+#article  articles from the ML ∪ Systems blog
+#paper  new paper alerts
 #note  short notes
 
 Each post links to the full article with figures, the paper, and BibTeX."""
@@ -308,9 +313,38 @@ def intro(state, dry):
     state["intro"] = {"telegram": mid, "at": dt.date.today().isoformat()}
 
 
+def refresh(state, items, papers, dry):
+    """Re-render the pinned intro (photo and text) and the captions of posts already sent (Telegram)."""
+    if not dry:
+        import requests
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID") or "@mlsysblog"
+    api = f"https://api.telegram.org/bot{token}"
+    mid = (state.get("intro") or {}).get("telegram")
+    if mid:
+        text = INTRO + "\n\n" + footer()
+        if dry:
+            print("[intro]", mid, "\n" + text)
+        else:
+            media = json.dumps({"type": "photo", "media": "attach://photo", "caption": text, "parse_mode": "HTML"})
+            with open(os.path.join(ROOT, "statics/brand/mlsys-intro.png"), "rb") as fh:
+                print("intro", requests.post(api + "/editMessageMedia", data={"chat_id": chat, "message_id": mid, "media": media},
+                                             files={"photo": fh}, timeout=60).json().get("ok"))
+    for item_id, rec in (state.get("posted") or {}).items():
+        if item_id not in items or not rec.get("telegram"):
+            continue
+        text, button = caption(items[item_id], papers, rec.get("fresh", False))
+        markup = json.dumps({"inline_keyboard": [[{"text": button + " →", "url": items[item_id]["url"]}]]})
+        if dry:
+            print("[edit]", item_id, "\n" + text)
+            continue
+        r = requests.post(api + "/editMessageCaption", data={"chat_id": chat, "message_id": rec["telegram"], "caption": text,
+                                                           "parse_mode": "HTML", "reply_markup": markup}, timeout=30).json()
+        print("edit", item_id, r.get("ok"), r.get("description", ""))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["push", "daily", "set-photo", "intro"], required=True)
+    ap.add_argument("--mode", choices=["push", "daily", "set-photo", "intro", "refresh"], required=True)
     ap.add_argument("--state", required=True)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--all", action="store_true", help="dry run: print every queued item")
@@ -332,6 +366,10 @@ def main():
 
     items, papers = collect()
     state = json.load(open(args.state)) if os.path.exists(args.state) and os.path.getsize(args.state) else {}
+
+    if args.mode == "refresh":
+        refresh(state, items, papers, args.dry_run)
+        return
 
     if args.mode == "intro":
         intro(state, args.dry_run)
@@ -366,7 +404,7 @@ def main():
         text, button = caption(item, papers, fresh)
         ids = send(item, text, button, args.dry_run)
         if not args.dry_run:
-            posted[item["id"]] = {"at": dt.date.today().isoformat(), **ids}
+            posted[item["id"]] = {"at": dt.date.today().isoformat(), "fresh": fresh, **ids}
             print(f"Posted {item['id']} to {', '.join(ids)}.")
         seen.add(item["id"])
         if item["id"] in queue:

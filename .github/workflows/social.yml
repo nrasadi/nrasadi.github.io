@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily = next backlog item, push = new items, intro = replace posted items with a pinned intro, set-photo = channel photo"
+        description: "daily = next backlog item, push = new items, intro = replace posted items with a pinned intro, refresh = re-render sent posts, set-photo = channel photo"
         type: choice
-        options: [daily, push, intro, set-photo]
+        options: [daily, push, intro, refresh, set-photo]
         default: daily
       dry_run:
         description: "Print the message without sending or saving state"
@@ -70,7 +70,7 @@ jobs:
           python .github/scripts/social_post.py --mode "$MODE" --state "$RUNNER_TEMP/state.json" $DRY
 
       - name: Save state
-        if: ${{ !inputs.dry_run && inputs.mode != 'set-photo' }}
+        if: ${{ !inputs.dry_run && inputs.mode != 'set-photo' && inputs.mode != 'refresh' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

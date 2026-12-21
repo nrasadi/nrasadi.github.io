@@ -5,13 +5,13 @@ sitemap: false
 ---
 # Navidreza Asadi (asadi.io)
 
-> Navidreza Asadi (Navid Asadi) is a researcher in machine learning and systems at the Technical University of Munich (TUM), Chair of Communication Networks. His work covers decentralized federated learning on microcontrollers, distributed inference at the edge, container image distribution for ML, and Kubernetes autoscaling, and this site hosts his papers, ML & Sys articles, notes, and open-source tools.
+> Navidreza Asadi (Navid Asadi) is a researcher in machine learning and systems at the Technical University of Munich (TUM), Chair of Communication Networks. His work covers decentralized federated learning on microcontrollers, distributed inference at the edge, container image distribution for ML, and Kubernetes autoscaling, and this site hosts his papers, ML ∪ Systems articles, notes, and open-source tools.
 
 ## Core Pages
 
 - [Home]({{ '/' | absolute_url }}): Who Navidreza Asadi is, research areas, and selected papers.
 - [Publications]({{ '/publication' | absolute_url }}): All peer-reviewed papers, each with its own page, BibTeX, PDF, and code links.
-- [ML & Sys]({{ '/ml_systems' | absolute_url }}): Articles on machine learning systems, paper summaries, and talk notes.
+- [ML ∪ Systems]({{ '/ml_systems' | absolute_url }}): Articles on machine learning systems, paper summaries, and talk notes.
 - [Resources]({{ '/resources' | absolute_url }}): Open-source research software and free browser tools.
 
 ## Featured Publications
@@ -20,7 +20,7 @@ sitemap: false
 - [{{ p.title }}]({{ p.url | absolute_url }}): {{ p.place | default: "Preprint" }}, {{ p.date | date: "%Y" }}.{% if p.summary %} {{ p.summary | strip_newlines }}{% endif %}
 {%- endfor %}
 
-## ML & Sys Articles
+## ML ∪ Systems Articles
 {% assign posts = site.ml_systems | where_exp: "p", "p.visible != false" | sort: "date" | reverse %}
 {%- for p in posts %}
 - [{{ p.title }}]({{ p.url | absolute_url }}): {{ p.description | default: p.excerpt | strip_html | strip_newlines | truncatewords: 30 }}

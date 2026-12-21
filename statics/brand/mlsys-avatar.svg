@@ -35,9 +35,9 @@
   <circle cx="226" cy="330" r="16" fill="#CE4676" opacity=".45"/><circle cx="414" cy="330" r="16" fill="#CE4676" opacity=".45"/>
   <path d="M286 334 Q320 368 354 334" fill="none" stroke="#3A4B47" stroke-width="9" stroke-linecap="round"/>
   <!-- label -->
-  <g font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="74" fill="#ffffff">
-    <text x="268" y="540" text-anchor="end">ML</text>
-    <text x="356" y="540" text-anchor="start">Sys</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="60" fill="#ffffff">
+    <text x="208" y="532" text-anchor="end">ML</text>
+    <text x="276" y="532" text-anchor="start">Systems</text>
   </g>
-  <path d="M291 490 V512 a21 21 0 0 0 42 0 V488" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+  <path d="M224 491 V510 a17 17 0 0 0 34 0 V491" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
 </svg>

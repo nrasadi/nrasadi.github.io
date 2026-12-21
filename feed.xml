@@ -6,7 +6,7 @@ sitemap: false
 {%- assign items = site.ml_systems | concat: site.notes | where_exp: "i", "i.visible != false" | sort: "date" | reverse -%}
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>ML &amp; Sys | {{ site.data.profile.identity.name | xml_escape }}</title>
+  <title>ML ∪ Systems | {{ site.data.profile.identity.name | xml_escape }}</title>
   <subtitle>Articles and notes on machine learning and systems.</subtitle>
   <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
   <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>

@@ -50,7 +50,7 @@
 {%- if page.noindex or page.url == "/notes" and site.notes.size == 0 %}
 <meta name="robots" content="noindex, follow">
 {%- endif %}
-<link rel="alternate" type="application/atom+xml" title="ML &amp; Sys | {{ person_name }}" href="{{ '/feed.xml' | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="ML ∪ Systems | {{ person_name }}" href="{{ '/feed.xml' | absolute_url }}">
 
 <meta property="og:site_name" content="{{ person_name }}">
 <meta property="og:title" content="{{ page.title | default: seo_title | strip_html | escape }}">

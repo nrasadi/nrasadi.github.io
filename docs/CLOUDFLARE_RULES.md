@@ -19,7 +19,7 @@ GitHub Pages serves the static build. Cloudflare sits in front for DNS, TLS, and
 
 Status on 2026-12-20: rule 1 and rule 2 already work (`www` and `/publications` return 301 to the apex and `/publication`). Rules 3 and 4 are new:
 
-- Rule 3 sends the old lorem-ipsum sample posts (`/blog`, `/random/second-post`, `/random/future_post`, `/first-post`, `/third-post`), which are no longer built, to the ML & Sys blog. Add `/first-post` and `/third-post` as equals conditions in the same rule.
+- Rule 3 sends the old lorem-ipsum sample posts (`/blog`, `/random/second-post`, `/random/future_post`, `/first-post`, `/third-post`), which are no longer built, to the ML ∪ Systems blog. Add `/first-post` and `/third-post` as equals conditions in the same rule.
 - Rule 4 folds `/page.html` duplicates into the extensionless canonical URL. GitHub Pages serves both forms with status 200, so without it every page has a duplicate. Test it on `/publication.html` and `/resources/paper_deadline_tracker.html` after enabling. Rule 4 needs Dynamic redirects with regex, which the Free plan may not include; skip it if it does not save. The canonical tags already point search engines to the extensionless URL.
 
 ## AI crawler and bot policy
