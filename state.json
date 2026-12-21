@@ -1,7 +1,11 @@
 {
- "posted": {},
+ "posted": {
+  "article:Kapetanios-Kubernetes-Digital-Twin": {
+   "at": "2026-12-21",
+   "telegram": 2
+  }
+ },
  "queue": [
-  "article:Kapetanios-Kubernetes-Digital-Twin",
   "article:Reading-Glucometers-with-a-Phone-and-the-Cloud",
   "article:Can-We-Machine-Learn-Network-Function-Behavior",
   "article:Variant-Parallelism-Distributed-Inference-on-IoT-Devices",
