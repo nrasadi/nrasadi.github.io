@@ -39,7 +39,8 @@ iframe[src*="youtube"] { aspect-ratio: 16 / 9; height: auto; width: 100%; }
 .btn-primary { border-color: currentColor; }
 .btn-sm { min-height: 36px; padding: .25em .7em; font-size: .85em; }
 .chip { display: inline-block; padding: .1em .55em; margin: 0 .3em .3em 0; border: 1px solid var(--hair); border-radius: 3px; font-size: .8em; }
-.mono, .venue, .pub-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.venue, .pub-date { opacity: .85; }
 
 /* Publication index */
 .pub-filters { display: flex; flex-wrap: wrap; gap: .75em; align-items: end; margin: .5em 0 1.5em; padding: .75em 0; border-bottom: 1px solid var(--hair); }
@@ -90,7 +91,7 @@ a.pub-title:hover { text-decoration: underline; }
 .toc li { margin-bottom: .25em; }
 .toc .toc-h3 { margin-left: 1em; }
 .toc a.active { font-weight: 700; }
-@media (min-width: 1300px) {
+@media (min-width: 1800px) {
   .post-layout.has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2.5em; align-items: start; }
   .post-layout.has-toc .toc { position: sticky; top: 5.5em; order: 2; max-height: calc(100vh - 7em); overflow: auto; }
 }
@@ -126,5 +127,5 @@ h1.article-title { font-size: 1.5em; }
 .home-links a { display: inline-flex; align-items: center; gap: .4em; }
 .ai.ai-2x { font-size: 2em; }
 /* Google Scholar icon in the sidebar matches the Font Awesome social icons */
-i.ai.ai-google-scholar { font-size: 2.15em; vertical-align: -0.12em; }
+i.ai.ai-google-scholar-square { font-size: 2.3em; vertical-align: -0.16em; }
 i.ai.ai-google-scholar:hover { color: #4285f4; }

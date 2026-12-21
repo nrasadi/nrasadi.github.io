@@ -21,7 +21,7 @@ contact:
 social:
   - name: Google Scholar
     link: https://scholar.google.com/citations?user=XWs1jbEAAAAJ
-    class: ai ai-google-scholar ai-2x
+    class: ai ai-google-scholar-square ai-2x
   # - name: Telegram
   #   link: https://t.me/nrasadi
   #   class: fab fa-telegram fa-2x

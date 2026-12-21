@@ -12,7 +12,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     <p class="paper-authors">{{ pub_authors_html }}{% if page.authors contains "*" %}<br><span class="pub-legend"><span class="eq-star">*</span> equal contribution</span>{% endif %}</p>
     <p>
-      {% if page.place %}<span class="venue">{{ page.place }}</span>, {% endif %}<span class="pub-date">{{ pub_year }}</span>
+      {% if page.place %}<span class="venue">{{ page.place }}</span>{% unless page.place contains pub_year %}, <span class="pub-date">{{ pub_year }}</span>{% endunless %}{% else %}<span class="pub-date">{{ pub_year }}</span>{% endif %}
       {% if page.award %}<br><span class="award-line"><i class="fas fa-trophy" aria-hidden="true"></i> {{ page.award }}</span>{% endif %}
       {% for misc in page.misc %}{% if misc.title contains "Equal Contribution" %}{% continue %}{% endif %}{% if misc.title %}<br><span class="chip">{{ misc.title }}{{ misc.desc }}</span>{% endif %}{% endfor %}
     </p>
