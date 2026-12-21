@@ -12,26 +12,38 @@ photo:
 visible: true
 ---
 
-Picture an agent that adds a replica because latency is high. The new pod starts, waits for its readiness probe, and joins the service half a minute later. Meanwhile the metrics pipeline reports CPU numbers from twenty seconds ago, and the agent has already taken two more actions. When latency finally drops, the agent cannot tell which of its actions earned the reward.
+Autoscaling adjusts the number of replicas of a service to follow demand, so that latency stays within the service-level objective (SLO) while the operator pays for as few resources as possible. In Kubernetes, the default is the Horizontal Pod Autoscaler (HPA), a threshold rule on CPU utilization. Reinforcement learning (RL) looks like a natural replacement, since an agent can learn the trade-off between latency and cost from experience instead of hand-tuned thresholds, and quite a few papers report good results in the lab. Production clusters, however, still run threshold rules.
 
-Reinforcement learning (RL) is a natural fit for autoscaling on paper. An agent can learn to balance latency and cost from experience, with no hand-tuned thresholds. Many papers show good results in the lab. Production clusters, however, still run threshold-based autoscalers. [Our paper at the SOSP 2025 workshop on Practical Adoption Challenges of ML for Systems (PACMI)](/publication/rl-autoscaler-challenges), with Dalal Ali as co-first author, argues that the gap comes from the system around the agent more than from the learning algorithm.
+[Challenges in Designing Robust RL-Based Autoscalers](/publication/rl-autoscaler-challenges), ACM SOSP 2025 PACMI Workshop
+{: .download}
 
-## Two agents, three problems
+In this workshop paper, written with Dalal Ali as co-first author, the question we ask is: _why do RL autoscalers that work in the lab rarely make it into real clusters?_
+{: .info}
 
-We built two autoscalers with Proximal Policy Optimization (PPO), a widely used RL algorithm. The first scales a CPU-bound matrix multiplication service under a 30-minute FIFA World Cup trace, with three actions (add one replica, remove one, or wait). The second scales a YOLOv5 object detection service, trained on two days of Huawei cloud traces, with a larger action space. Both use a reward that values CPU utilization, few replicas, and a 90th percentile latency under the SLO.
+Our short answer is that the trouble comes mostly from the system around the agent and much less from the learning algorithm.
 
-With these agents, we observed three problems.
+## Setup
 
-**Drift.** Small changes in the workload confuse the first agent. With 25% higher amplitude, its SLO violations rise to 17.5%, while the Kubernetes HPA stays between 6.5% and 8.5% at its three targets. Bursty load and heavier requests cause similar trouble. Moving the agent to a node pool with the same CPU and memory but a different architecture also makes it unstable, even after retraining.
+We built two autoscalers with Proximal Policy Optimization (PPO), a widely used RL algorithm. The first one scales a CPU-bound matrix multiplication service under a 30-minute FIFA World Cup trace and has three actions (add one replica, remove one, or wait). The second one scales a YOLOv5 object detection service with a larger action space, and we trained it on two days of Huawei cloud traces. Both agents get a reward for high CPU utilization, few replicas, and a 90th percentile latency under the SLO.
 
-**Orchestration interference.** Kubernetes runs its own control loops. Readiness probes, slow container starts, and restarts happen outside the agent's control. In our object detection runs, the agent counts pods that run but cannot yet serve. It sees high CPU and believes the service has capacity. SLO violations average 81.8% in this run, and latency sometimes reaches the 1-second timeout while the agent keeps scaling.
+## What goes wrong
 
-**Late and unreliable metrics.** We raised the scraping interval of the ingress controller from 5 to 30 seconds. The agent then receives stale or missing values and its scaling becomes erratic, with far more SLO violations than with fresh metrics. We also found that metrics from inside the application often fail under stress, and that metrics from the ingress are more stable.
+We observe three problems.
 
-## A different model of the problem
+**Drift.** Small changes in the workload confuse the first agent. When we increase the amplitude of the trace by 25%, its SLO violations rise to 17.5%, while the HPA stays between 6.5% and 8.5% at its three targets. Bursty load and heavier requests cause similar trouble. Moving the agent to a node pool with the same CPU and memory but a different architecture also makes it unstable, even after retraining. I find this last case the most telling, because on paper nothing relevant has changed.
 
-Together, these effects break three core RL assumptions, namely a stationary environment, a fully observable state, and fast feedback. The agent sees "running pods", but the true state is "ready pods". It acts now, and the effect appears later. For this reason, we argue that autoscaling is a Partially Observable Markov Decision Process (POMDP), not the plain Markov Decision Process that most autoscaling papers assume.
+**Orchestration interference.** Kubernetes runs its own control loops next to the agent, and readiness probes, slow container starts and restarts are outside the agent's control. In the object detection runs, the agent counts pods that are running but cannot serve yet. It sees high CPU and believes the service already has enough capacity. SLO violations average 81.8% in this run, and latency sometimes reaches the 1-second timeout while the agent keeps scaling.
 
-This view leads to concrete design advice. Agents need memory, for example an LSTM inside PPO, so that they can infer hidden state from the history of observations. Their inputs should be normalized and conditioned on ready replicas. Metrics should come from decoupled components such as gateways, ingress controllers, or service mesh sidecars.
+**Late and unreliable metrics.** We raised the scraping interval of the ingress controller from 5 to 30 seconds. The agent then receives stale or missing values and its scaling becomes erratic, with far more SLO violations than with fresh metrics. We also found that metrics exported from inside the application often fail under stress, and metrics from the ingress are more stable.
 
-The paper fits a thread in our work. [HYPA](/ml_systems/HYPA-Hybrid-Kubernetes-Pod-Autoscaling) already retrained its forecast when demand shifted, and our [network digital twins](/ml_systems/Data-Driven-Network-Digital-Twins-for-Kubernetes) gave learning methods a safe place to train. Our recent work on [shaped traffic](/ml_systems/WaveSurfer-Pulsing-Attacks-on-Autoscalers) adds one more reason to care, because an agent that misreads its state is also easier to push around.
+## Autoscaling is a POMDP
+
+A new pod may need half a minute to pass its readiness probe and join the service, and by the time the agent reads CPU, the number can be twenty seconds old. Meanwhile, the agent has already taken two more actions, so when latency finally drops, it cannot tell which action earned the reward. These effects break three assumptions that most RL methods rely on, namely a stationary environment, a fully observable state, and fast feedback. In other words, autoscaling is a Partially Observable Markov Decision Process (POMDP), and not the plain Markov Decision Process that most autoscaling papers assume.
+
+A few notes on what this means in practice:
+
+- Agents need memory, for example an LSTM inside PPO, so that they can infer the hidden state from the history of observations.
+- Inputs should be normalized and conditioned on ready replicas, not on running ones.
+- Metrics should come from decoupled components such as gateways, ingress controllers, or service mesh sidecars.
+- The paper continues a thread in our work. [HYPA](/ml_systems/HYPA-Hybrid-Kubernetes-Pod-Autoscaling) already retrained its forecast when demand shifted, and our [network digital twins](/ml_systems/Data-Driven-Network-Digital-Twins-for-Kubernetes) gave learning methods a safe place to train.
+- Our recent work on [shaped traffic](/ml_systems/WaveSurfer-Pulsing-Attacks-on-Autoscalers) adds one more reason to care, since an agent that misreads its state is also easier to push around.

@@ -12,30 +12,33 @@ photo:
 visible: true
 ---
 
-Your phone talks to the base station many times per second. Part of this talk is a report on the radio channel, called channel state information (CSI). The base station needs it to aim its signal at you. The same report, however, carries the fingerprint of every wall and corner the signal bounced off on its way. A neural network trained on these reports can place a phone within one or two meters, and the reports travel in plain text on a public schedule.
+In cellular networks, the phone regularly reports the state of its radio channel to the base station. This report, the channel state information (CSI), is what the base station uses to steer its beam towards the user, and it is sent in plain text on a public schedule. The same report also carries the multipath signature of the environment, that is, how the signal bounced off walls and corners on its way. Neural networks trained on CSI can therefore locate a phone within one or two meters, and the user has no say in it.
 
-[Our paper at ACM CCS AISec 2026](/publication/hideout), with Michele Guardiani as co-first author, gives the phone a way to protect itself. Our earlier posts looked at what a system's behavior leaks, for example [which autoscaler runs behind a service](/ml_systems/Which-Autoscaler-Is-Running-Fingerprinting-Kubernetes-Controllers). This time the leak concerns people, and we take the side of the user.
+[HideOut: User Protection Against Localization with Throughput Guarantees in Mobile Networks](/publication/hideout), ACM CCS AISec 2026
+{: .download}
 
-## Privacy that does not cost the connection
+This paper, with Michele Guardiani as co-first author, asks: _can the phone change its CSI reports so that neural localizers fail, without losing its own data rate?_
+{: .info}
 
-The easy answer is to add noise to the report or to withhold it. Both hurt the user. The base station computes its beamforming weights from the reported CSI, so a wrong report points the beam in a wrong direction and lowers the downlink rate. Location privacy methods from the database world, for instance differential privacy on coordinates, act only after the location is known. They do not help when the network infers location straight from the radio report.
+Our earlier posts looked at what a system's behavior leaks, for example [which autoscaler runs behind a service](/ml_systems/Which-Autoscaler-Is-Running-Fingerprinting-Kubernetes-Controllers). Here the leak concerns people, and we take the side of the user.
 
-We wanted a report that misleads the localization model and still serves the beamformer. We measure the second goal with spectral efficiency (SE), the data rate per unit of bandwidth.
+The obvious options, adding noise to the report or withholding it, both hurt the user. The base station computes its beamforming weights from the reported CSI, so a wrong report points the beam in a wrong direction and lowers the downlink rate. Location privacy methods from the database world, such as differential privacy on coordinates, do not help either, because they act after the location is known, and here the network infers the location directly from the radio report. We measure the cost to the user with spectral efficiency (SE), the data rate per unit of bandwidth.
 
-## A cone of safe directions
+## How it works
 
-We assume maximum ratio transmission, a common beamformer that points the beam along the reported channel vector. Under this assumption, we show that a user-chosen SE budget, say a 1% loss, turns into a simple geometric rule. The reported channel must stay within a fixed angle of the true one. All acceptable reports lie inside a cone around the real channel.
+We assume maximum ratio transmission, a common beamformer that points the beam along the reported channel vector. Under this assumption, we show that a user-chosen SE budget (say, a 1% loss) turns into a simple geometric rule. The reported channel must stay within a fixed angle of the true one, so all acceptable reports lie inside a cone around the real channel.
 
-HideOut uses this rule in an iterative attack on the localizer. Each step moves the report in the direction that increases the localization error, projects it back into the cone, and restores its original power so that the report stays statistically plausible. Rate safety thus holds by construction and does not depend on a tuned penalty term.
+HideOut builds an iterative attack on the localizer around this cone. Each step moves the report in the direction that increases the localization error, projects it back into the cone, and restores its original power, so that the report still looks statistically plausible. As a result, rate safety holds by construction and does not depend on a tuned penalty term.
 
-In practice the phone does not know the network's model. In this black-box case, it trains its own surrogate localizer through a Bayesian search over 50 CNN designs, from about 2.5K to 17M parameters, and computes the perturbation from that surrogate.
+In practice, the phone does not know the network's model. For this black-box case, it trains its own surrogate localizer through a Bayesian search over 50 CNN designs, from about 2.5K to 17M parameters, and computes the perturbation on that surrogate.
 
-## Results from a ray-traced campus
+## Results
 
-We used the open MOCSID dataset, generated with NVIDIA Sionna ray tracing over a campus in Lyon. A base station with 16 antennas serves pedestrians on 256 subcarriers, and we study the area within 100 m of one station. As targets we trained four localizers, three CNNs and an RNN.
+We used the open MOCSID dataset, generated with NVIDIA Sionna ray tracing over a campus in Lyon. A base station with 16 antennas serves pedestrians on 256 subcarriers, and we focus on the area within 100 m of one station. As targets, we trained four localizers, three CNNs and an RNN.
 
-Without protection, the models locate a phone within about 1 to 2 m. With HideOut, the error grows to 72 to 85 m across models, and the SE loss stays within 1%. Under black-box conditions, the KUL-CNN model errs by 74 m on average at a 1% budget. For 90% of positions, the error stays at about 40 m or more with budgets between 1% and 5%. A generic attack, the iterative fast gradient sign method (BI-FGSM), needs close to a 19% SE drop to reach the protection HideOut gives at 1%.
+Without protection, the models locate a phone within about 1 to 2 m. With HideOut, the error grows to 72 to 85 m across models, and the SE loss stays within 1%. In the black-box setting, the KUL-CNN model errs by 74 m on average at a 1% budget, and for 90% of positions the error stays at about 40 m or more with budgets between 1% and 5%. For comparison, the basic iterative fast gradient sign method (BI-FGSM), a generic attack, needs close to a 19% SE drop to give the protection that HideOut gives at 1%.
 
-The RNN target is the most telling case, because the surrogate search contains only CNNs. HideOut still pushes its error to 84.96 m at a 1% budget, while BI-FGSM reaches 2.91 m.
+Some points worth noting:
 
-Like [Simurgh](/ml_systems/Simurgh-Adversarial-Benchmarking-for-Microservices), HideOut searches for inputs that make a system misbehave. The difference is the goal. Here the search is a shield for the person carrying the phone, and the network keeps delivering the data the user asked for.
+- The RNN case is the one I like most. The surrogate search contains only CNNs, yet HideOut pushes the RNN's error to 84.96 m at a 1% budget, while BI-FGSM reaches 2.91 m.
+- Like [Simurgh](/ml_systems/Simurgh-Adversarial-Benchmarking-for-Microservices), HideOut searches for inputs that make a system misbehave. The goal is different, though. Here the search protects the person carrying the phone, and the network keeps delivering the data the user asked for.

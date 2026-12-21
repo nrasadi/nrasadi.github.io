@@ -12,28 +12,32 @@ photo:
 visible: true
 ---
 
-Testing a new learning algorithm on a cluster of microcontrollers is slow work. We flash the firmware onto ten boards, wait until they join the Wi-Fi network, start a run, and hope that no board resets halfway through. When we [ran gossip learning on ESP32 boards](/ml_systems/Gossip-Learning-on-Microcontrollers), we went through this loop many times. A pure simulation is much faster. It hides the things that make tiny devices hard, though, such as memory limits, radio delays, and the timing of real firmware.
+Research on decentralized federated learning (DFL) for microcontrollers is usually done in one of two ways. Either the algorithm is evaluated in a Python simulation, which is fast but ignores memory limits, radio delays, and the timing of real firmware, or it runs on a handful of real boards, which is realistic but slow. When we [ran gossip learning on ESP32 boards](/ml_systems/Gossip-Learning-on-Microcontrollers), we went through the hardware loop many times. Flash the firmware onto ten boards, wait until they all join the Wi-Fi network, start a run, and hope that no board resets halfway through. Every new idea paid this price.
 
-Our aim was a pipeline that runs at the speed of simulation and still behaves like hardware. We present it in [our poster paper](/publication/road-to-tiny-reality) at ACM MobiCom 2025 in Hong Kong. The method is called Zwe3, short for the German "Zwei Zwergzwillinge", or "two tiny twins". The name is a mouthful even for Germans, and that is part of its charm.
+[Road to Tiny Reality: Digital Twins for Decentralized AI on Microcontrollers](/publication/road-to-tiny-reality), ACM MobiCom 2025 (poster)
+{: .download}
 
-## Two twins and a real cluster
+This poster asks: _How can we test DFL methods at the speed of simulation, at a scale of hundreds of devices, and still get results that hold on real hardware?_
+{: .info}
 
-A digital twin is a software copy of a system that behaves like the original. We had built twins before for Kubernetes clusters, where a [data-driven twin](/ml_systems/Data-Driven-Network-Digital-Twins-for-Kubernetes) predicts how a cluster will react to a change. For decentralized federated learning (DFL) on microcontrollers, we split the job into two stages.
+Our answer is Zwe3, short for the German "Zwei Zwergzwillinge", or "two tiny twins" (a mouthful even for German speakers, I admit). A digital twin is a software copy of a system that behaves like the original. We had built twins before for Kubernetes, where a [data-driven twin](/ml_systems/Data-Driven-Network-Digital-Twins-for-Kubernetes) predicts how a cluster reacts to a change. For DFL on microcontrollers, we split the job into two twins plus the real cluster.
 
-The first twin is a simulation in Python with PyTorch and NumPy. It drops hardware limits on purpose. We use it to try new training, segmentation, and aggregation methods, to tune learning rates and batch sizes, and to repeat runs with many seeds. It also scales to hundreds or thousands of virtual devices, so we can see how a method behaves in a large network before writing any C code.
+## The pipeline
 
-The second twin emulates the boards themselves. Virtual microcontrollers run the C firmware of the real ESP32-S3 boards, with identical memory limits and a full TCP/IP stack. Each instance lives in its own container on one host. Linux traffic control sets delay, packet loss, and bandwidth for each instance separately, so we can recreate a noisy network on demand. On-device training and inference use the AIfES framework.
+The first twin is a simulation in Python with PyTorch and NumPy, and it drops the hardware limits on purpose. We use it to try new training, segmentation, and aggregation methods, to tune learning rates and batch sizes, and to repeat runs with many seeds. It scales to hundreds or thousands of virtual devices, so we see how a method behaves in a large network before writing any C code.
 
-A physical testbed of up to ten ESP32-S3 boards closes the loop. It runs identical firmware and checks that the emulation matches real behavior.
+The second twin emulates the boards themselves. Virtual microcontrollers run the C firmware of the real ESP32-S3 boards, with the same memory limits and a full TCP/IP stack, and each instance lives in its own container on one host. Linux traffic control sets the delay, packet loss, and bandwidth of every instance separately, which lets us recreate a noisy network whenever we need it. On-device training and inference use the AIfES framework.
 
-## How close the twins get
+Finally, a physical testbed of up to ten ESP32-S3 boards runs the identical firmware and tells us whether the emulation matches real behavior.
 
-We ran four DFL methods on the two twins and on ten real boards for 150 communication rounds. The methods were decentralized federated averaging (DecFedAvg), AdaStair, an importance-based segmentation method (Imp), and Imp combined with AdaStair. For all four, both twins follow the trend of the real devices. The simulation twin sometimes undershoots the accuracy of the hardware. The emulation twin tracks the measurements closely.
+## How close do the twins get?
 
-The emulation twin also lets us go where our desk cannot. We ran the importance-based method on 10, 100, and 200 emulated microcontrollers. As we expected, larger networks show smaller swings in accuracy from round to round. With 200 devices, we then compared all four methods side by side. Running the same test on 200 real boards would be impractical for a lab.
+We ran four DFL methods on both twins and on ten real boards for 150 communication rounds, namely decentralized federated averaging (DecFedAvg), AdaStair, an importance-based segmentation method (Imp), and Imp combined with AdaStair. For all four, both twins follow the trend of the real devices. The simulation twin sometimes undershoots the accuracy of the hardware, while the emulation twin tracks the measurements closely.
 
-## What the twins gave us
+The emulation also takes us beyond what fits on a desk. We ran the importance-based method on 10, 100, and 200 emulated microcontrollers, and as expected, larger networks show smaller swings in accuracy from round to round. With 200 devices, we then compared all four methods side by side. Doing the same with 200 real boards is not something a lab does casually.
 
-The faster loop changed how we work. We could try an idea in the simulation in hours, check it in emulation, and confirm it on hardware at the end. This is how the importance-based method came about. It sends sparse parts of the model chosen by importance and does better than earlier methods, both on the twins and on the real boards. We presented it at the FLEdge-AI workshop during the same conference.
+Some points worth noting:
 
-The two stages also reflect a choice we studied for Kubernetes, where we compared [centralized and decentralized twins](/ml_systems/Centralized-or-Decentralized-Digital-Twins-for-Kubernetes). Here, too, the right twin depends on the question. The simulation gives quick answers about an algorithm, and the emulation tells us whether those answers hold with real firmware on a real network.
+- The faster loop changed how we work. An idea goes into the simulation and is tested within hours, then checked in emulation, and only at the end confirmed on hardware.
+- This is how the importance-based method came about. It sends sparse parts of the model chosen by importance and does better than earlier methods, both on the twins and on the real boards. We presented it at the FLEdge-AI workshop during the same conference.
+- The two stages mirror a choice we studied for Kubernetes, where we compared [centralized and decentralized twins](/ml_systems/Centralized-or-Decentralized-Digital-Twins-for-Kubernetes). In my view, the right twin depends on the question. The simulation answers questions about an algorithm quickly, and the emulation tells us whether those answers survive real firmware on a real network.
