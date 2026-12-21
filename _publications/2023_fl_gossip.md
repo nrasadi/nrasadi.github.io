@@ -29,10 +29,15 @@ series = {DistributedML 2023}
 "
 misc:
     - title: "Acceptance Rate: 35%"
-summary: "AdaStair and AdaLoss adapt each client's learning rate in decentralized gossip federated learning on microcontrollers, raising accuracy and cutting traffic."
-problem: "Gossip protocols keep decentralized federated learning cheap, but random model exchange slows convergence and lowers accuracy. This matters most on resource-constrained IoT devices."
-contributions: ["AdaStair, a static learning-rate schedule, and AdaLoss, a dynamic per-client method that adapts the learning rate without a central server.", "A modified GossipFL protocol with quantization.", "Evaluation in simulation and on microcontrollers in a partial Wi-Fi ad-hoc mesh network."]
-results: ["Up to 19% higher accuracy and up to 57% lower communication cost with quantization, compared with a segmented gossip method."]
-cite_when: "Cite for adaptive learning rates in decentralized federated learning, gossip learning on microcontrollers, and communication reduction with quantization in IoT mesh networks."
+summary: "We adapt the learning rate on each device so that microcontrollers can train one model by gossip, with no server, higher accuracy, and less traffic."
+problem: "Gossip keeps decentralized federated learning cheap, since a device sends its model to a few random peers. The random exchange slows convergence and lowers accuracy, and microcontrollers with little memory and a shared radio feel this most."
+contributions: ["AdaStair, a schedule that halves the learning rate at fixed fractions of training.", "AdaLoss, a schedule that halves the learning rate on a device when its local loss stops improving.", "A push-based variant of GossipFL with asynchronous aggregation and 16-bit or 8-bit quantization.", "Tests in simulation and on ESP32 boards in a partial Wi-Fi ad-hoc mesh."]
+results: ["Up to 19% higher accuracy and up to 57% less communication than the segmented gossip method GossipFL.", "On MNIST with ten boards, AdaLoss with 8-bit segments sends about 24 MB, close to a quarter of the 86 MB GossipFL needs."]
+cite_when: "Cite this paper for adaptive learning rates in decentralized federated learning, or for gossip learning and quantized model exchange on microcontrollers."
+seo_title: "Adaptive Gossip Learning on Microcontrollers (DistributedML 2023)"
+teaser:
+  src: /statics/photos/papers/decentralized-federated-gossip-learning.png
+  alt: "Three line plots of F1-score over 1000 training rounds for AdaLoss, AdaStair, and GossipFL, one for each starting learning rate."
+  caption: "Figure 1 of the paper compares AdaStair and AdaLoss with GossipFL at three starting learning rates."
 ---
 With the increasing number of internet of things devices and the ability to enhance data privacy using federated learning (FL), there is a growing interest in exploring FL on resource-constrained devices. Centralized FL uses a central server (CS), which can lead to privacy issues, poor scalability, and high communication costs. To address these challenges, decentralized federated learning (DFL) has been proposed, which allows FL without a CS. To keep the communication cost low in DFL the gossip protocol can be used, where random clients exchange their models. However, this may result in slower convergence and lower accuracy. To overcome these limitations, we present AdaStair, a static method, and AdaLoss, a dynamic method that adaptively adjusts the learning rate of each client in a decentralized manner. Additionally, we modify the communication protocol of GossipFL and add quantization to further reduce the communication cost. We demonstrate the robustness of these methods in both simulations and real-world evaluations using microcontroller units in a partial WiFi ad-hoc mesh network. Our experimental results show that AdaStair and AdaLoss can improve accuracy up to 19 % and reduce communication costs by up to 57 % using a quantization scheme compared to a segmented gossip method.

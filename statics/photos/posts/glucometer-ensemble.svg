@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <ellipse cx="600" cy="585" rx="560" ry="40" fill="#BCD4E6"/>
+  <g fill="none" stroke="#91A3B0" stroke-width="4" stroke-linecap="round">
+    <path d="M90 90 q20 -20 40 0"/>
+    <path d="M150 60 q15 -15 30 0"/>
+    <path d="M1080 470 q20 -20 40 0"/>
+  </g>
+
+  <!-- glucometer character -->
+  <g transform="translate(90 250)">
+    <rect x="0" y="0" width="190" height="290" rx="40" fill="#D99058" stroke="#3A4B47" stroke-width="6"/>
+    <rect x="25" y="30" width="140" height="100" rx="16" fill="#BCD4E6" stroke="#3A4B47" stroke-width="5"/>
+    <text x="95" y="102" font-family="system-ui, sans-serif" font-size="56" font-weight="700" fill="#3A4B47" text-anchor="middle">11.9</text>
+    <circle cx="65" cy="185" r="11" fill="#3A4B47"/>
+    <circle cx="125" cy="185" r="11" fill="#3A4B47"/>
+    <circle cx="69" cy="181" r="4" fill="#FFFFFF"/>
+    <circle cx="129" cy="181" r="4" fill="#FFFFFF"/>
+    <path d="M70 220 q25 25 50 0" fill="none" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="45" cy="215" r="10" fill="#CE4676" opacity="0.5"/>
+    <circle cx="145" cy="215" r="10" fill="#CE4676" opacity="0.5"/>
+    <rect x="80" y="290" width="30" height="40" rx="6" fill="#8C8C8C" stroke="#3A4B47" stroke-width="5"/>
+  </g>
+
+  <!-- phone character -->
+  <g transform="translate(380 200)">
+    <rect x="0" y="0" width="200" height="350" rx="36" fill="#0067A5" stroke="#3A4B47" stroke-width="6"/>
+    <rect x="18" y="40" width="164" height="250" rx="14" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="75" y="14" width="50" height="10" rx="5" fill="#3A4B47"/>
+    <circle cx="100" cy="320" r="13" fill="#BCD4E6" stroke="#3A4B47" stroke-width="4"/>
+    <!-- face -->
+    <circle cx="68" cy="120" r="13" fill="#3A4B47"/>
+    <circle cx="132" cy="120" r="13" fill="#3A4B47"/>
+    <circle cx="73" cy="115" r="5" fill="#FFFFFF"/>
+    <circle cx="137" cy="115" r="5" fill="#FFFFFF"/>
+    <path d="M70 160 q30 30 60 0" fill="none" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+    <!-- small brain on phone screen -->
+    <rect x="50" y="205" width="100" height="62" rx="12" fill="#00A693" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="78" cy="236" r="8" fill="#FFFFFF"/>
+    <circle cx="100" cy="236" r="8" fill="#FFFFFF"/>
+    <circle cx="122" cy="236" r="8" fill="#FFFFFF"/>
+    <!-- arm pointing camera at glucometer -->
+    <path d="M0 170 q-50 10 -80 50" fill="none" stroke="#3A4B47" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="-82" cy="224" r="16" fill="#0067A5" stroke="#3A4B47" stroke-width="5"/>
+  </g>
+  <!-- camera flash rays -->
+  <g stroke="#F38400" stroke-width="6" stroke-linecap="round">
+    <line x1="300" y1="230" x2="330" y2="210"/>
+    <line x1="295" y1="270" x2="335" y2="268"/>
+    <line x1="300" y1="310" x2="330" y2="325"/>
+  </g>
+
+  <!-- path to cloud: small grey photo flying -->
+  <path d="M600 260 C 680 160, 740 140, 800 170" fill="none" stroke="#4A4A4A" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+  <g transform="translate(675 150) rotate(-12)">
+    <rect x="0" y="0" width="70" height="54" rx="8" fill="#8C8C8C" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="14" y="12" width="42" height="28" rx="4" fill="#F2F2F2" stroke="#3A4B47" stroke-width="3"/>
+  </g>
+  <!-- path back -->
+  <path d="M830 330 C 790 400, 700 420, 610 400" fill="none" stroke="#4A4A4A" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+  <path d="M628 386 l-20 14 l22 10" fill="none" stroke="#4A4A4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- cloud character -->
+  <g transform="translate(770 70)">
+    <path d="M60 230 C 0 230, 0 150, 60 145 C 55 75, 150 50, 185 105 C 215 40, 330 50, 330 130 C 390 130, 400 230, 330 230 Z" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="160" cy="160" r="13" fill="#3A4B47"/>
+    <circle cx="240" cy="160" r="13" fill="#3A4B47"/>
+    <circle cx="165" cy="155" r="5" fill="#FFFFFF"/>
+    <circle cx="245" cy="155" r="5" fill="#FFFFFF"/>
+    <path d="M175 195 q25 22 50 0" fill="none" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+    <!-- big brain in the cloud -->
+    <rect x="110" y="250" width="180" height="90" rx="18" fill="#32127A" stroke="#3A4B47" stroke-width="5"/>
+    <g fill="#FFFFFF">
+      <circle cx="145" cy="280" r="9"/><circle cx="175" cy="280" r="9"/><circle cx="205" cy="280" r="9"/><circle cx="235" cy="280" r="9"/><circle cx="262" cy="280" r="9"/>
+      <circle cx="160" cy="312" r="9"/><circle cx="190" cy="312" r="9"/><circle cx="220" cy="312" r="9"/><circle cx="250" cy="312" r="9"/>
+    </g>
+    <line x1="200" y1="230" x2="200" y2="250" stroke="#3A4B47" stroke-width="6"/>
+  </g>
+
+  <!-- merged answer bubble -->
+  <g transform="translate(640 455)">
+    <rect x="0" y="0" width="220" height="90" rx="45" fill="#00A693" stroke="#3A4B47" stroke-width="6"/>
+    <path d="M40 48 l22 22 l40 -44" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="160" y="63" font-family="system-ui, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" text-anchor="middle">11.9</text>
+  </g>
+  <path d="M640 500 q-40 0 -60 -20" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+</svg>

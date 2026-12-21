@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="board">
+      <g fill="#8C8C8C" stroke="#3A4B47" stroke-width="4">
+        <rect x="-50" y="-72" width="14" height="20" rx="4"/>
+        <rect x="-22" y="-72" width="14" height="20" rx="4"/>
+        <rect x="6" y="-72" width="14" height="20" rx="4"/>
+        <rect x="34" y="-72" width="14" height="20" rx="4"/>
+        <rect x="-50" y="52" width="14" height="20" rx="4"/>
+        <rect x="-22" y="52" width="14" height="20" rx="4"/>
+        <rect x="6" y="52" width="14" height="20" rx="4"/>
+        <rect x="34" y="52" width="14" height="20" rx="4"/>
+      </g>
+      <rect x="-75" y="-58" width="150" height="116" rx="22" stroke="#3A4B47" stroke-width="5"/>
+      <circle cx="-26" cy="-8" r="11" fill="#3A4B47"/>
+      <circle cx="26" cy="-8" r="11" fill="#3A4B47"/>
+      <circle cx="-22" cy="-12" r="4" fill="#FFFFFF"/>
+      <circle cx="30" cy="-12" r="4" fill="#FFFFFF"/>
+      <circle cx="-46" cy="16" r="9" fill="#CE4676" opacity="0.45"/>
+      <circle cx="46" cy="16" r="9" fill="#CE4676" opacity="0.45"/>
+      <path d="M -18 20 Q 0 36 18 20" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="wifi" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round">
+      <path d="M -14 -6 Q 0 -18 14 -6"/>
+      <path d="M -26 -16 Q 0 -38 26 -16"/>
+      <circle cx="0" cy="4" r="5" fill="#3A4B47" stroke="none"/>
+    </g>
+    <g id="sketch">
+      <rect x="-75" y="-58" width="150" height="116" rx="22" fill="#FFFFFF" stroke="#32127A" stroke-width="5" stroke-dasharray="12 9"/>
+      <circle cx="-26" cy="-8" r="11" fill="#32127A"/>
+      <circle cx="26" cy="-8" r="11" fill="#32127A"/>
+      <path d="M -18 20 Q 0 36 18 20" fill="none" stroke="#32127A" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="box">
+      <rect x="-80" y="-52" width="160" height="104" rx="10" stroke="#3A4B47" stroke-width="5"/>
+      <g stroke="#3A4B47" stroke-width="3" opacity="0.35">
+        <path d="M -56 -40 V 40"/><path d="M -36 -40 V 40"/><path d="M 36 -40 V 40"/><path d="M 56 -40 V 40"/>
+      </g>
+      <rect x="-26" y="-26" width="52" height="46" rx="10" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+      <circle cx="-9" cy="-8" r="4.5" fill="#3A4B47"/>
+      <circle cx="9" cy="-8" r="4.5" fill="#3A4B47"/>
+      <path d="M -8 6 Q 0 13 8 6" fill="none" stroke="#3A4B47" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="1090" cy="80" r="150" fill="#BCD4E6" opacity="0.6"/>
+  <circle cx="90" cy="70" r="110" fill="#BCD4E6" opacity="0.5"/>
+  <rect x="0" y="470" width="1200" height="160" fill="#91A3B0" opacity="0.3"/>
+
+  <!-- the road -->
+  <path d="M -40 600 C 250 600 260 520 520 525 S 860 560 1240 500" fill="none" stroke="#4C516D" stroke-width="80" stroke-linecap="round"/>
+  <path d="M -40 600 C 250 600 260 520 520 525 S 860 560 1240 500" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="30 26"/>
+
+  <!-- stop 1: simulation twin on a laptop -->
+  <g transform="translate(190 300)">
+    <rect x="-130" y="-120" width="260" height="170" rx="16" fill="#4C516D" stroke="#3A4B47" stroke-width="5"/>
+    <rect x="-112" y="-102" width="224" height="134" rx="8" fill="#BCD4E6"/>
+    <use xlink:href="#sketch" transform="translate(0 -35) scale(0.75)"/>
+    <path d="M -160 50 H 160 L 140 80 H -140 Z" fill="#8C8C8C" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <text x="190" y="430" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">simulation</text>
+
+  <!-- stop 2: emulation twins in containers -->
+  <use xlink:href="#box" transform="translate(510 330) scale(0.8)" fill="#0067A5"/>
+  <use xlink:href="#box" transform="translate(650 330) scale(0.8)" fill="#00A693"/>
+  <use xlink:href="#box" transform="translate(580 240) scale(0.8)" fill="#D99058"/>
+  <use xlink:href="#box" transform="translate(720 240) scale(0.8)" fill="#317873"/>
+  <use xlink:href="#box" transform="translate(650 150) scale(0.8)" fill="#1C39BB"/>
+  <text x="600" y="430" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">emulation</text>
+
+  <!-- stop 3: the real board at the finish flag -->
+  <g transform="translate(-30 0)">
+  <path d="M 1110 380 V 150" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#3A4B47" stroke-width="4">
+    <rect x="1110" y="150" width="90" height="60" fill="#FFFFFF"/>
+  </g>
+  <g fill="#4A4A4A">
+    <rect x="1110" y="150" width="22.5" height="20"/><rect x="1155" y="150" width="22.5" height="20"/>
+    <rect x="1132.5" y="170" width="22.5" height="20"/><rect x="1177.5" y="170" width="22.5" height="20"/>
+    <rect x="1110" y="190" width="22.5" height="20"/><rect x="1155" y="190" width="22.5" height="20"/>
+  </g>
+  </g>
+  <use xlink:href="#board" transform="translate(960 300)" fill="#870074"/>
+  <use xlink:href="#wifi" transform="translate(960 205)"/>
+  <text x="960" y="430" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#3A4B47" text-anchor="middle">real</text>
+
+  <!-- the same firmware travels along: small arrows between stops -->
+  <g fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 345 250 Q 385 220 425 250"/>
+    <path d="M 410 236 L 427 252 L 405 260"/>
+    <path d="M 790 250 Q 830 220 870 250"/>
+    <path d="M 855 236 L 872 252 L 850 260"/>
+  </g>
+</svg>

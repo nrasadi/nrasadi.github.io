@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="bit">
+      <rect x="0" y="0" width="40" height="64" rx="10" stroke="#3A4B47" stroke-width="4"/>
+      <circle cx="13" cy="26" r="4" fill="#3A4B47"/>
+      <circle cx="27" cy="26" r="4" fill="#3A4B47"/>
+      <path d="M13 40 q7 7 14 0" fill="none" stroke="#3A4B47" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="gap">
+      <rect x="0" y="0" width="40" height="64" rx="10" fill="#F2F2F2" stroke="#8C8C8C" stroke-width="4" stroke-dasharray="8 7"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <ellipse cx="600" cy="590" rx="580" ry="36" fill="#BCD4E6"/>
+
+  <!-- top: register with padding gaps -->
+  <g transform="translate(60 120)">
+    <rect x="0" y="0" width="560" height="104" rx="22" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6"/>
+    <g transform="translate(20 20)">
+      <use href="#bit" fill="#CE4676"/>
+      <use href="#gap" x="44"/>
+      <use href="#bit" x="88" fill="#0067A5"/>
+      <use href="#gap" x="132"/>
+      <use href="#bit" x="176" fill="#00A693"/>
+      <use href="#gap" x="220"/>
+      <use href="#bit" x="264" fill="#D99058"/>
+      <use href="#gap" x="308"/>
+      <use href="#bit" x="352" fill="#CE4676"/>
+      <use href="#gap" x="396"/>
+      <use href="#bit" x="440" fill="#0067A5"/>
+      <use href="#gap" x="484"/>
+    </g>
+    <!-- worried face on the side -->
+    <g transform="translate(600 4)">
+      <circle cx="50" cy="48" r="46" fill="#91A3B0" stroke="#3A4B47" stroke-width="5"/>
+      <circle cx="34" cy="42" r="6" fill="#3A4B47"/>
+      <circle cx="66" cy="42" r="6" fill="#3A4B47"/>
+      <path d="M34 72 q16 -12 32 0" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+      <path d="M88 20 q6 12 0 18 q-6 -6 0 -18z" fill="#BCD4E6" stroke="#3A4B47" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- bottom: fully packed register -->
+  <g transform="translate(60 320)">
+    <rect x="0" y="0" width="560" height="104" rx="22" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6"/>
+    <g transform="translate(20 20)">
+      <use href="#bit" fill="#CE4676"/>
+      <use href="#bit" x="44" fill="#D99058"/>
+      <use href="#bit" x="88" fill="#0067A5"/>
+      <use href="#bit" x="132" fill="#00A693"/>
+      <use href="#bit" x="176" fill="#00A693"/>
+      <use href="#bit" x="220" fill="#CE4676"/>
+      <use href="#bit" x="264" fill="#D99058"/>
+      <use href="#bit" x="308" fill="#0067A5"/>
+      <use href="#bit" x="352" fill="#CE4676"/>
+      <use href="#bit" x="396" fill="#00A693"/>
+      <use href="#bit" x="440" fill="#0067A5"/>
+      <use href="#bit" x="484" fill="#D99058"/>
+    </g>
+    <g transform="translate(600 4)">
+      <circle cx="50" cy="48" r="46" fill="#00A693" stroke="#3A4B47" stroke-width="5"/>
+      <circle cx="34" cy="40" r="6" fill="#3A4B47"/>
+      <circle cx="66" cy="40" r="6" fill="#3A4B47"/>
+      <path d="M30 60 q20 22 40 0" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- arrow from packed register to CPU -->
+  <path d="M340 440 C 340 500, 560 520, 790 430" fill="none" stroke="#3A4B47" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <path d="M770 426 l22 2 l-8 20" fill="none" stroke="#3A4B47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- CPU character -->
+  <g transform="translate(840 150)">
+    <g stroke="#3A4B47" stroke-width="10" stroke-linecap="round">
+      <line x1="60" y1="0" x2="60" y2="-30"/><line x1="120" y1="0" x2="120" y2="-30"/><line x1="180" y1="0" x2="180" y2="-30"/><line x1="240" y1="0" x2="240" y2="-30"/>
+      <line x1="60" y1="300" x2="60" y2="330"/><line x1="120" y1="300" x2="120" y2="330"/><line x1="180" y1="300" x2="180" y2="330"/><line x1="240" y1="300" x2="240" y2="330"/>
+      <line x1="0" y1="70" x2="-30" y2="70"/><line x1="0" y1="150" x2="-30" y2="150"/><line x1="0" y1="230" x2="-30" y2="230"/>
+      <line x1="300" y1="70" x2="330" y2="70"/><line x1="300" y1="150" x2="330" y2="150"/><line x1="300" y1="230" x2="330" y2="230"/>
+    </g>
+    <rect x="0" y="0" width="300" height="300" rx="40" fill="#32127A" stroke="#3A4B47" stroke-width="6"/>
+    <rect x="40" y="40" width="220" height="220" rx="26" fill="#4C516D" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="110" cy="125" r="18" fill="#FFFFFF"/>
+    <circle cx="190" cy="125" r="18" fill="#FFFFFF"/>
+    <circle cx="114" cy="129" r="9" fill="#3A4B47"/>
+    <circle cx="194" cy="129" r="9" fill="#3A4B47"/>
+    <path d="M105 180 q45 45 90 0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="80" cy="175" r="13" fill="#CE4676" opacity="0.6"/>
+    <circle cx="220" cy="175" r="13" fill="#CE4676" opacity="0.6"/>
+  </g>
+</svg>

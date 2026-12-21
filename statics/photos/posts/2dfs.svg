@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="bot">
+      <path d="M-4 20 L-14 -30 M100 20 L110 -30" stroke="#3A4B47" stroke-width="7" stroke-linecap="round"/>
+      <rect x="0" y="0" width="96" height="66" rx="12" fill="#317873" stroke="#3A4B47" stroke-width="5"/>
+      <rect x="38" y="44" width="20" height="14" rx="2" fill="#4A4A4A"/>
+      <circle cx="32" cy="24" r="8" fill="#FFFFFF" stroke="#3A4B47" stroke-width="3"/>
+      <circle cx="64" cy="24" r="8" fill="#FFFFFF" stroke="#3A4B47" stroke-width="3"/>
+      <circle cx="34" cy="22" r="3.5" fill="#3A4B47"/>
+      <circle cx="66" cy="22" r="3.5" fill="#3A4B47"/>
+      <path d="M38 38 Q48 44 58 38" fill="none" stroke="#3A4B47" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="18" y="66" width="12" height="20" rx="3" fill="#3A4B47"/>
+      <rect x="66" y="66" width="12" height="20" rx="3" fill="#3A4B47"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="410" cy="320" r="270" fill="#BCD4E6"/>
+  <circle cx="1060" cy="120" r="120" fill="#BCD4E6" opacity="0.6"/>
+  <rect x="0" y="560" width="1200" height="70" fill="#91A3B0"/>
+  <path d="M0 560 H1200" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- the image as a cabinet -->
+  <rect x="210" y="100" width="400" height="460" rx="22" fill="#0067A5" stroke="#3A4B47" stroke-width="6"/>
+  <circle cx="360" cy="148" r="15" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+  <circle cx="460" cy="148" r="15" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+  <circle cx="364" cy="150" r="6" fill="#3A4B47"/>
+  <circle cx="464" cy="150" r="6" fill="#3A4B47"/>
+  <path d="M385 176 Q410 196 435 176" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="330" cy="176" r="9" fill="#CE4676" opacity="0.7"/>
+  <circle cx="490" cy="176" r="9" fill="#CE4676" opacity="0.7"/>
+
+  <!-- drawers: the 2D field -->
+  <g stroke="#3A4B47" stroke-width="5" stroke-linejoin="round">
+    <rect x="236" y="214" width="80" height="74" rx="8" fill="#D99058"/>
+    <rect x="324" y="214" width="80" height="74" rx="8" fill="#4C516D" stroke-dasharray="9 7"/>
+    <rect x="412" y="214" width="80" height="74" rx="8" fill="#00A693"/>
+    <rect x="500" y="214" width="80" height="74" rx="8" fill="#CE4676"/>
+    <rect x="236" y="296" width="80" height="74" rx="8" fill="#00A693"/>
+    <rect x="324" y="296" width="80" height="74" rx="8" fill="#CE4676"/>
+    <rect x="412" y="296" width="80" height="74" rx="8" fill="#D99058"/>
+    <rect x="500" y="296" width="80" height="74" rx="8" fill="#4C516D" stroke-dasharray="9 7"/>
+    <rect x="236" y="378" width="80" height="74" rx="8" fill="#CE4676"/>
+    <rect x="324" y="378" width="80" height="74" rx="8" fill="#D99058"/>
+    <rect x="412" y="378" width="80" height="74" rx="8" fill="#4C516D" stroke-dasharray="9 7"/>
+    <rect x="500" y="378" width="80" height="74" rx="8" fill="#00A693"/>
+  </g>
+  <g fill="#F2F2F2" stroke="#3A4B47" stroke-width="3">
+    <rect x="261" y="245" width="30" height="10" rx="5"/>
+    <rect x="437" y="245" width="30" height="10" rx="5"/>
+    <rect x="525" y="245" width="30" height="10" rx="5"/>
+    <rect x="261" y="327" width="30" height="10" rx="5"/>
+    <rect x="349" y="327" width="30" height="10" rx="5"/>
+    <rect x="437" y="327" width="30" height="10" rx="5"/>
+    <rect x="261" y="409" width="30" height="10" rx="5"/>
+    <rect x="349" y="409" width="30" height="10" rx="5"/>
+    <rect x="525" y="409" width="30" height="10" rx="5"/>
+  </g>
+
+  <!-- ordinary layers at the bottom -->
+  <rect x="236" y="464" width="344" height="34" rx="6" fill="#91A3B0" stroke="#3A4B47" stroke-width="5"/>
+  <rect x="236" y="506" width="344" height="34" rx="6" fill="#8C8C8C" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- paths from empty slots to the boards -->
+  <path d="M612 300 C 680 290, 726 310, 736 352" fill="none" stroke="#4C516D" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+  <path d="M612 240 C 740 200, 860 250, 886 352" fill="none" stroke="#4C516D" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+  <path d="M612 180 C 800 110, 1010 220, 1036 352" fill="none" stroke="#4C516D" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+
+  <!-- three boards, each carrying the drawer it needs -->
+  <use href="#bot" x="690" y="470"/>
+  <use href="#bot" x="840" y="470"/>
+  <use href="#bot" x="990" y="470"/>
+  <g stroke="#3A4B47" stroke-width="5" stroke-linejoin="round">
+    <rect x="678" y="362" width="120" height="74" rx="8" fill="#CE4676"/><rect x="723" y="394" width="30" height="10" rx="5" fill="#F2F2F2" stroke-width="3"/>
+    <rect x="828" y="362" width="120" height="74" rx="8" fill="#00A693"/><rect x="873" y="394" width="30" height="10" rx="5" fill="#F2F2F2" stroke-width="3"/>
+    <rect x="978" y="362" width="120" height="74" rx="8" fill="#D99058"/><rect x="1023" y="394" width="30" height="10" rx="5" fill="#F2F2F2" stroke-width="3"/>
+  </g>
+
+  <!-- stopwatch -->
+  <circle cx="1060" cy="140" r="58" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6"/>
+  <rect x="1048" y="68" width="24" height="16" rx="4" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+  <path d="M1060 140 V100 M1060 140 L1088 156" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="1060" cy="140" r="6" fill="#F38400" stroke="#3A4B47" stroke-width="3"/>
+  <path d="M960 110 H990 M948 140 H984 M960 170 H990" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+</svg>

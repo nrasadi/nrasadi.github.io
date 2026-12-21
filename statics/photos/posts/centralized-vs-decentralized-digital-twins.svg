@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="gear">
+      <circle r="22" fill="#D99058" stroke="#3A4B47" stroke-width="4"/>
+      <path d="M 0 -32 V -20 M 0 20 V 32 M -32 0 H -20 M 20 0 H 32 M -23 -23 L -14 -14 M 14 14 L 23 23 M -23 23 L -14 14 M 14 -14 L 23 -23" stroke="#3A4B47" stroke-width="8" stroke-linecap="round"/>
+      <circle r="8" fill="#F2F2F2" stroke="#3A4B47" stroke-width="3"/>
+    </g>
+    <g id="mini">
+      <rect x="-20" y="-18" width="40" height="36" rx="9" fill="#91A3B0" stroke="#3A4B47" stroke-width="3"/>
+      <circle cx="-7" cy="-3" r="3" fill="#3A4B47"/>
+      <circle cx="7" cy="-3" r="3" fill="#3A4B47"/>
+      <path d="M -6 7 Q 0 11 6 7" fill="none" stroke="#3A4B47" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <!-- track lanes -->
+  <rect x="0" y="200" width="1200" height="390" fill="#B4745E"/>
+  <path d="M 0 200 H 1200 M 0 330 H 1200 M 0 460 H 1200 M 0 590 H 1200" stroke="#FFFFFF" stroke-width="6"/>
+  <!-- finish line -->
+  <g>
+    <rect x="1060" y="200" width="60" height="390" fill="#FFFFFF"/>
+    <path d="M 1060 200 h 30 v 30 h -30 z M 1090 230 h 30 v 30 h -30 z M 1060 260 h 30 v 30 h -30 z M 1090 290 h 30 v 30 h -30 z M 1060 320 h 30 v 30 h -30 z M 1090 350 h 30 v 30 h -30 z M 1060 380 h 30 v 30 h -30 z M 1090 410 h 30 v 30 h -30 z M 1060 440 h 30 v 30 h -30 z M 1090 470 h 30 v 30 h -30 z M 1060 500 h 30 v 30 h -30 z M 1090 530 h 30 v 30 h -30 z M 1060 560 h 30 v 30 h -30 z" fill="#3A4B47"/>
+    <path d="M 1150 590 V 90" stroke="#3A4B47" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 1150 95 L 1080 120 L 1150 145 Z" fill="#00A693" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <!-- the cluster to predict, in a cloud -->
+  <g>
+    <path d="M 450 170 q -45 0 -45 -40 q 0 -40 50 -40 q 15 -55 80 -50 q 50 -40 110 0 q 65 -10 75 45 q 50 0 50 45 q 0 40 -45 40 z" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="480" y="100" width="64" height="56" rx="12" fill="#00A693" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="560" y="100" width="64" height="56" rx="12" fill="#D99058" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="640" y="100" width="64" height="56" rx="12" fill="#CE4676" stroke="#3A4B47" stroke-width="4"/>
+    <g fill="#3A4B47"><circle cx="502" cy="124" r="4"/><circle cx="522" cy="124" r="4"/><circle cx="582" cy="124" r="4"/><circle cx="602" cy="124" r="4"/><circle cx="662" cy="124" r="4"/><circle cx="682" cy="124" r="4"/></g>
+    <path d="M 504 138 q 8 6 16 0 M 584 138 q 8 6 16 0 M 664 138 q 8 6 16 0" fill="none" stroke="#3A4B47" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- stopwatch -->
+  <g transform="translate(120 100)">
+    <rect x="-12" y="-62" width="24" height="16" rx="4" fill="#4C516D" stroke="#3A4B47" stroke-width="4"/>
+    <circle r="48" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6"/>
+    <path d="M 0 0 V -32 M 0 0 L 24 14" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+    <circle r="7" fill="#3A4B47"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="30" font-weight="700">
+    <!-- lane 1: handcrafted simulator, slow white box with gears -->
+    <rect x="150" y="225" width="150" height="90" rx="14" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6"/>
+    <use href="#gear" x="195" y="265"/>
+    <use href="#gear" x="255" y="275"/>
+    <circle cx="190" cy="318" r="12" fill="#4A4A4A" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="262" cy="318" r="12" fill="#4A4A4A" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 318 236 q 10 12 0 20 q -10 -8 0 -20 z" fill="#BCD4E6" stroke="#3A4B47" stroke-width="3"/>
+    <path d="M 120 250 q -15 -10 -30 0 M 125 280 q -20 -8 -35 4" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <text x="330" y="292" fill="#FFFFFF">Simulator</text>
+
+    <!-- lane 2: decentralized twin, gray box of small robots -->
+    <rect x="420" y="348" width="190" height="98" rx="16" fill="#8C8C8C" stroke="#3A4B47" stroke-width="6"/>
+    <use href="#mini" x="460" y="380"/>
+    <use href="#mini" x="515" y="380"/>
+    <use href="#mini" x="570" y="380"/>
+    <use href="#mini" x="487" y="420"/>
+    <use href="#mini" x="543" y="420"/>
+    <path d="M 400 370 h -50 M 405 400 h -70 M 400 430 h -40" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <text x="625" y="420" fill="#FFFFFF">Decentralized</text>
+
+    <!-- lane 3: centralized twin, fast black box robot -->
+    <rect x="880" y="478" width="150" height="100" rx="20" fill="#3A4B47" stroke="#3A4B47" stroke-width="6"/>
+    <circle cx="930" cy="515" r="13" fill="#FFFFFF"/>
+    <circle cx="980" cy="515" r="13" fill="#FFFFFF"/>
+    <circle cx="934" cy="515" r="6" fill="#3A4B47"/>
+    <circle cx="984" cy="515" r="6" fill="#3A4B47"/>
+    <path d="M 930 548 Q 955 566 980 548" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 955 478 V 458" stroke="#3A4B47" stroke-width="5"/>
+    <circle cx="955" cy="452" r="9" fill="#F38400" stroke="#3A4B47" stroke-width="4"/>
+    <path d="M 860 500 h -120 M 850 530 h -170 M 860 560 h -110" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <text x="480" y="545" fill="#FFFFFF">Centralized</text>
+  </g>
+</svg>

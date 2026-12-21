@@ -1,5 +1,10 @@
 ---
 title: "On Abstraction Trade-Offs in Data-Driven Performance Modeling of Multi-Tier Microservices"
+seo_title: "Abstraction Trade-Offs in Microservice Performance Modeling (NoF 2026)"
+teaser:
+  src: /statics/photos/papers/microservice-abstraction-tradeoffs.png
+  alt: "Diagram of a chain of four microservices. The Joint Model links one model per service with feed-forward and feedback arrows, and the Global Model is one block that predicts mean request completion time and pod counts."
+  caption: "The Joint Model and the Global Model for an example chain of microservices (Figure 1 of the paper)."
 slug: "microservice-abstraction-tradeoffs"
 topic: "Cloud autoscaling and digital twins"
 tags: "Cloud Computing, Digital Twins, Learning (Artificial Intelligence), Resource Allocation, Kubernetes, Simulation, Prective Models, Chained Services, Performance Modeling, Data-Driven Approaches"
@@ -19,11 +24,11 @@ bibtex: |
     address={Rome, Italy},
     year={2026}
   }
-summary: "We compare two data-driven end-to-end performance models for multi-tier microservices and show when the modular Joint Model is the better choice."
-problem: "Request-level simulation of microservice control planes, such as the 5G Core or the O-RAN RIC, becomes too slow at scale. Data-driven models are faster, but it is unclear how they generalize to multi-tier applications with inter-service dependencies and autoscaling."
-contributions: ["Two end-to-end modeling approaches, the Joint Model and the Global Model, with different levels of architectural abstraction.", "Prediction of request completion time and resource consumption over long horizons, on two applications and two families of ML models."]
-results: ["Both models reach comparable accuracy and are relatively insensitive to the forecasting model.", "The Joint Model is modular but sensitive to errors in inter-service traffic prediction; the Global Model must be retrained when services change.", "Best Paper Award at NoF 2026."]
-cite_when: "Cite for data-driven performance modeling of microservices, digital twins for 5G Core and O-RAN control planes, and the abstraction trade-off in end-to-end system models."
+summary: "We compare per-service and whole-application learned models that predict latency and pod counts of chained Kubernetes microservices."
+problem: "Request-level simulation of microservice control planes such as the 5G core becomes too slow at scale. Whether data-driven models still work for chained services with autoscaling is unclear."
+contributions: ["The Joint Model, which chains one forecasting model per service along the call graph.", "The Global Model, which predicts latency and pod counts of the whole application with one model.", "An evaluation on BookInfo and Online Boutique with LSTM and Lag-Llama backends."]
+results: ["Both models reach end-to-end latency errors below 4.3 ms for BookInfo and below 21.7 ms for Online Boutique.", "In the Joint Model, errors in predicted traffic between services propagate along the call chain.", "Best Paper Award at NoF 2026."]
+cite_when: "Cite this work for data-driven performance modeling of microservices, digital twins for 5G core and O-RAN control planes, or the choice between modular and global system models."
 ---
 Microservice architectures underpin modern cloud-native network control planes, including the 5G Core Network and the O-RAN RAN Intelligent Controller, where efficient operation is essential for meeting performance targets, while reducing costs at scale. Improving this efficiency requires tools that let operators reason about system behavior before committing to a configuration. Despite being a straightforward solution, traditional request-level simulation approaches quickly become too slow for large-scale systems, due to the high number of concurrent requests. Data-driven performance models have emerged as a high-level, more scalable alternative: they use machine learning (ML) to learn input-output relationships between Key Performance Metrics (KPMs) directly from observed system behavior. Before applying such approaches to critical network control planes, it is important to understand how they generalize beyond individual microservices, to even simple multi-tier architectures with inter-service dependencies and per-service autoscaling.
 In this work, we propose and evaluate two data-driven end-to-end modeling approaches for multi-tier applications, named the Joint Model and the Global Model, which differ in their degree of architectural abstraction. Both approaches are designed to predict operational KPMs, including end-to-end request completion time and resource consumption over long horizons. We evaluate their accuracy across two representative microservice applications, with two underlying ML model families.

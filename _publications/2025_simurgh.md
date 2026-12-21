@@ -24,10 +24,15 @@ bibtex: "
 misc:
     - title: "* Equal Contribution"
     - title: "Acceptance Rate: 33% (lowest among all workshops at SIGCOMM 2025)"
-summary: "Simurgh is a multi-agent adversarial benchmarking framework that searches for traffic patterns that make microservice autoscalers fail."
-problem: "Autoscaler control logic can be exploited, and passive monitoring does not reveal which traffic patterns cause SLO violations or extra cost. Searching for such anti-patterns is hard because the space of traffic patterns is large."
-contributions: ["An adversarial benchmarking framework that evolves traffic patterns from live application and infrastructure signals.", "Parallel systems, each with a local controller and optimizer, coordinated by a global controller toward one adversarial objective."]
-results: ["Effective on two applications and three optimization methods, with signs of good generalization in preliminary results."]
-cite_when: "Cite for adversarial benchmarking of autoscalers, observability for microservices, and automated search for workload anti-patterns."
+seo_title: "Simurgh: Adversarial Benchmarking for Autoscalers (SIGCOMM NGNO 2025)"
+summary: "Parallel agents search for traffic patterns that push Kubernetes autoscalers into SLO violations or wasted replicas."
+problem: "Passive monitoring shows failures only after they happen. The space of possible traffic patterns grows as the request range to the power of the test length, so random stress tests rarely find the patterns that hurt autoscalers."
+contributions: ["Four heuristics that shrink the search space using episodes, metric intervals, rate levels and known autoscaler behavior.", "A multi-agent framework with parallel environments, local optimizers and a global controller.", "A weighted objective that trades off replica cost, attack requests, SLO violations and latency."]
+results: ["With the gray-box heuristic, the cost-only objective rises from 0.53 to 0.67.", "Patterns found by Bayesian optimization transfer to a cluster more than 10x larger and to a different application."]
+cite_when: "Cite when you need automated search for harmful workloads, proactive observability, or stress testing of autoscalers in microservices and serverless platforms."
+teaser:
+  src: "/statics/photos/papers/simurgh.png"
+  alt: "Simurgh architecture with a global controller, several agents with local optimizers and collectors, and parallel Kubernetes environments"
+  caption: "Figure 3 of the paper, the Simurgh architecture."
 ---
 Microservices autoscaling is essential for dynamically adjusting resources to meet fluctuating workload demands to maintain service-level objectives (SLO), such as latency, while minimizing resource usage. However, the control logic of modern autoscalers is susceptible to exploitation. Assessing its performance requires more than passive monitoring; the rapid evolution of application development has outpaced the availability of observability tools to benchmark and identify corner cases in autoscaling configurations relative to an application's behavior. In this work, we aim to address a critical yet underexplored question: Can we systematically identify adversarial inputs, i.e., traffic anti-patterns that disproportionately increase SLO violations or operational costs---or both? We propose an adversarial benchmarking framework designed to generate traffic patterns tailored for finding autoscaling anti-patterns. It evolves strategies based on real-time observability signals from both the application and infrastructure layers. This problem is inherently complex due to its large solution space. To address this, we introduce heuristics that relax the problem while leveraging multiple parallel systems, each paired with a local controller and optimizer. These controllers act as individual agents being managed by a global controller, asynchronously generate diverse traffic patterns while collectively optimizing toward a shared adversarial objective. We evaluate our framework on two applications and three optimization methods. Our preliminary empirical results illustrate its effectiveness and suggest a good degree of generalizability.

@@ -1,5 +1,10 @@
 ---
 title: "KAPETÁNIOS: Automated Kubernetes Adaptation through a Digital Twin"
+seo_title: "KAPETÁNIOS: Digital Twin for Kubernetes Autoscaler Tuning (NoF 2022)"
+teaser:
+  src: /statics/photos/papers/kapetanios.png
+  alt: "Architecture diagram with a production cluster, a canary cluster with measurement sidecars, the digital twin with measurements, ML, and learned behaviors, the translator, the HPAEvolver, and the simulation."
+  caption: "The main components of KAPETÁNIOS and the flow of data, requests, models, and control (Figure 1 of the paper)."
 slug: "kapetanios"
 topic: "Cloud autoscaling and digital twins"
 doi: "10.1109/NoF55974.2022.9942649"
@@ -21,10 +26,10 @@ bibtex: "
   doi={10.1109/NoF55974.2022.9942649}
 }
 "
-summary: "A demo of a Kubernetes cluster that uses a digital twin and machine learning to tune its Horizontal Pod Autoscaler, cutting pod seconds by about 37%."
-problem: "Horizontal Pod Autoscaler settings that fit one workload perform poorly when the workload changes, and tuning them by hand on a live cluster is risky."
-contributions: ["A digital twin of the cluster that gathers performance statistics and learns a workload model.", "Automatic adjustment of HPA parameters from that model."]
-results: ["About 37% fewer requested pod seconds with request latency mostly unaffected."]
-cite_when: "Cite for digital twins of Kubernetes clusters, automated autoscaler tuning, and self-operating cloud infrastructure."
+summary: "A demo in which a Kubernetes cluster learns its workload in a digital twin and retunes its autoscaler, cutting requested pod seconds by about 37%."
+problem: "Autoscaler settings tuned for one workload become inefficient when the application or its traffic changes. Finding new settings by hand on a live cluster is slow and risky."
+contributions: ["A canary cluster with sidecars that record request times and CPU load at high resolution.", "A digital twin that learns workload models with machine learning and feeds them into simulations.", "An HPAEvolver that searches HPA settings in simulation and applies the best one to the cluster."]
+results: ["Requested pod seconds drop by about 37%, from about 476 s to about 298 s.", "The average request completion time stays at about 0.07 s."]
+cite_when: "Cite this work for digital twins of Kubernetes clusters, automated tuning of the Horizontal Pod Autoscaler, or self-adapting cloud infrastructure."
 ---
 We present a self-operating Kubernetes (K8s) cluster that uses digital twinning and machine learning to autonomously adapt its Horizontal Pod Autoscaler (HPA) to workload changes. The demo uses a digital twin of a K8s cluster to gather performance statistics and learn a model for the workload. With the model, the cluster autonomously adjusts HPA parameters for better performance. The demo illustrates this process and shows that the requested pod seconds decrease by ∼37%, while the request latency stays mostly unaffected.

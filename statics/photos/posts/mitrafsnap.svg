@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="client">
+      <circle cx="0" cy="0" r="38" stroke="#3A4B47" stroke-width="5"/>
+      <circle cx="-12" cy="-6" r="6" fill="#FFFFFF" stroke="#3A4B47" stroke-width="3"/>
+      <circle cx="12" cy="-6" r="6" fill="#FFFFFF" stroke="#3A4B47" stroke-width="3"/>
+      <circle cx="-11" cy="-5" r="2.5" fill="#3A4B47"/>
+      <circle cx="13" cy="-5" r="2.5" fill="#3A4B47"/>
+      <path d="M-10 12 Q0 20 10 12" fill="none" stroke="#3A4B47" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="420" cy="330" r="280" fill="#BCD4E6"/>
+  <rect x="0" y="560" width="1200" height="70" fill="#91A3B0"/>
+  <path d="M0 560 H1200" stroke="#3A4B47" stroke-width="5"/>
+
+  <!-- crane that brings the new layer -->
+  <rect x="20" y="30" width="300" height="24" rx="4" fill="#F38400" stroke="#3A4B47" stroke-width="5"/>
+  <rect x="20" y="30" width="26" height="530" fill="#F38400" stroke="#3A4B47" stroke-width="5"/>
+  <path d="M20 80 L46 120 M46 80 L20 120 M20 160 L46 200 M46 160 L20 200 M20 240 L46 280 M46 240 L20 280 M20 320 L46 360 M46 320 L20 360 M20 400 L46 440 M46 400 L20 440 M20 480 L46 520 M46 480 L20 520" stroke="#3A4B47" stroke-width="3"/>
+  <rect x="150" y="50" width="28" height="16" fill="#4A4A4A" stroke="#3A4B47" stroke-width="3"/>
+  <path d="M164 66 V352" stroke="#3A4B47" stroke-width="4"/>
+  <path d="M164 300 L110 356 M164 300 L218 356" stroke="#3A4B47" stroke-width="2.5"/>
+
+
+  <!-- new layer arriving, glowing -->
+  <rect x="88" y="342" width="152" height="56" rx="14" fill="#00A693" opacity="0.25"/>
+  <rect x="98" y="352" width="132" height="36" rx="6" fill="#00A693" stroke="#3A4B47" stroke-width="5"/>
+  <path d="M120 340 l-8 -14 M164 336 v-16 M208 340 l8 -14" stroke="#00A693" stroke-width="5" stroke-linecap="round"/>
+  <path d="M246 370 H272 M262 360 L274 370 L262 380" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- layer stack on the back of the container -->
+  <g stroke="#3A4B47" stroke-width="5">
+    <rect x="280" y="310" width="120" height="36" rx="6" fill="#91A3B0"/>
+    <rect x="280" y="352" width="120" height="36" rx="6" fill="#F2F2F2" stroke-dasharray="8 7"/>
+    <rect x="280" y="394" width="120" height="36" rx="6" fill="#8C8C8C"/>
+    <rect x="280" y="436" width="120" height="36" rx="6" fill="#91A3B0"/>
+    <rect x="280" y="478" width="120" height="36" rx="6" fill="#8C8C8C"/>
+  </g>
+
+  <!-- the running container -->
+  <rect x="380" y="190" width="250" height="330" rx="26" fill="#0067A5" stroke="#3A4B47" stroke-width="6"/>
+  <path d="M430 190 V520 M480 190 V520 M530 190 V520 M580 190 V520" stroke="#3A4B47" stroke-width="3" opacity="0.35"/>
+  <rect x="420" y="226" width="170" height="104" rx="18" fill="#FFFFFF" stroke="#3A4B47" stroke-width="5"/>
+  <circle cx="470" cy="270" r="12" fill="#3A4B47"/>
+  <circle cx="540" cy="270" r="12" fill="#3A4B47"/>
+  <circle cx="474" cy="266" r="4" fill="#FFFFFF"/>
+  <circle cx="544" cy="266" r="4" fill="#FFFFFF"/>
+  <path d="M480 298 Q505 318 530 298" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="505" cy="372" r="14" fill="#00A693" stroke="#3A4B47" stroke-width="4"/>
+  <rect x="420" y="520" width="34" height="40" rx="6" fill="#3A4B47"/>
+  <rect x="556" y="520" width="34" height="40" rx="6" fill="#3A4B47"/>
+
+  <!-- arm with a tray of answers -->
+  <path d="M628 380 Q690 380 716 340" fill="none" stroke="#3A4B47" stroke-width="12" stroke-linecap="round"/>
+  <path d="M680 336 H770" stroke="#3A4B47" stroke-width="8" stroke-linecap="round"/>
+  <rect x="690" y="300" width="30" height="34" rx="4" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+  <rect x="728" y="306" width="30" height="28" rx="4" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+
+  <!-- answers flying to clients -->
+  <path d="M780 300 C 860 230, 930 250, 960 300" fill="none" stroke="#4C516D" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>
+  <path d="M790 340 C 900 360, 1010 380, 1050 410" fill="none" stroke="#4C516D" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>
+  <rect x="852" y="234" width="28" height="22" rx="4" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4" transform="rotate(-12 866 245)"/>
+  <rect x="930" y="356" width="28" height="22" rx="4" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4" transform="rotate(10 944 367)"/>
+
+  <path d="M760 350 C 800 420, 830 440, 856 470" fill="none" stroke="#4C516D" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>
+  <use href="#client" x="990" y="330" fill="#D99058"/>
+  <use href="#client" x="1090" y="440" fill="#CE4676"/>
+  <use href="#client" x="890" y="500" fill="#00A693"/>
+</svg>

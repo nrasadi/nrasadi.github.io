@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="face">
+      <circle cx="-12" cy="-4" r="5" fill="#3A4B47"/>
+      <circle cx="12" cy="-4" r="5" fill="#3A4B47"/>
+      <path d="M -10 9 Q 0 17 10 9" fill="none" stroke="#3A4B47" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#BCD4E6"/>
+  <!-- sun and clouds -->
+  <circle cx="440" cy="90" r="44" fill="#F38400" stroke="#3A4B47" stroke-width="5"/>
+  <path d="M 120 120 q 0 -40 45 -40 q 20 -30 60 -10 q 45 -5 45 35 q 25 10 10 35 h -150 q -30 -5 -10 -20 z" fill="#FFFFFF" stroke="#3A4B47" stroke-width="5"/>
+  <!-- sea -->
+  <path d="M 0 470 Q 50 450 100 470 T 200 470 T 300 470 T 400 470 T 500 470 T 600 470 T 700 470 T 800 470 T 900 470 T 1000 470 T 1100 470 T 1200 470 V 630 H 0 Z" fill="#0067A5" stroke="#3A4B47" stroke-width="5"/>
+  <path d="M 60 540 q 30 -14 60 0 M 300 580 q 30 -14 60 0 M 900 560 q 30 -14 60 0" fill="none" stroke="#BCD4E6" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- production ship -->
+  <g>
+    <path d="M 90 400 H 640 L 590 500 H 150 Z" fill="#4C516D" stroke="#3A4B47" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="230" cy="450" r="14" fill="#BCD4E6" stroke="#3A4B47" stroke-width="5"/>
+    <circle cx="300" cy="450" r="14" fill="#BCD4E6" stroke="#3A4B47" stroke-width="5"/>
+    <circle cx="370" cy="450" r="14" fill="#BCD4E6" stroke="#3A4B47" stroke-width="5"/>
+    <!-- pods as containers with faces -->
+    <rect x="130" y="320" width="90" height="80" rx="14" fill="#00A693" stroke="#3A4B47" stroke-width="5"/>
+    <use href="#face" x="175" y="360"/>
+    <rect x="230" y="320" width="90" height="80" rx="14" fill="#D99058" stroke="#3A4B47" stroke-width="5"/>
+    <use href="#face" x="275" y="360"/>
+    <rect x="330" y="320" width="90" height="80" rx="14" fill="#CE4676" stroke="#3A4B47" stroke-width="5"/>
+    <use href="#face" x="375" y="360"/>
+    <rect x="180" y="235" width="90" height="80" rx="14" fill="#317873" stroke="#3A4B47" stroke-width="5"/>
+    <use href="#face" x="225" y="275"/>
+    <!-- new pod dropping in, dashed -->
+    <rect x="300" y="190" width="90" height="80" rx="14" fill="#FFFFFF" stroke="#3A4B47" stroke-width="5" stroke-dasharray="12 9"/>
+    <path d="M 345 290 v 18 m -10 -10 l 10 10 l 10 -10" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- wheelhouse and captain -->
+    <rect x="460" y="300" width="150" height="100" rx="12" fill="#F2F2F2" stroke="#3A4B47" stroke-width="5"/>
+    <!-- captain robot -->
+    <rect x="490" y="215" width="90" height="80" rx="18" fill="#91A3B0" stroke="#3A4B47" stroke-width="5"/>
+    <use href="#face" x="535" y="258"/>
+    <path d="M 482 218 Q 535 170 588 218 Z" fill="#32127A" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="478" y="210" width="114" height="14" rx="7" fill="#32127A" stroke="#3A4B47" stroke-width="5"/>
+    <circle cx="535" cy="196" r="7" fill="#F38400" stroke="#3A4B47" stroke-width="3"/>
+    <!-- helm wheel -->
+    <g transform="translate(535 345)">
+      <circle r="38" fill="none" stroke="#B4745E" stroke-width="9"/>
+      <circle r="38" fill="none" stroke="#3A4B47" stroke-width="3"/>
+      <path d="M -50 0 H 50 M 0 -50 V 50 M -35 -35 L 35 35 M -35 35 L 35 -35" stroke="#B4745E" stroke-width="8" stroke-linecap="round"/>
+      <circle r="10" fill="#B4745E" stroke="#3A4B47" stroke-width="4"/>
+    </g>
+    <!-- mast and flag -->
+    <path d="M 160 235 V 120" stroke="#3A4B47" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 163 125 L 235 145 L 163 165 Z" fill="#00A693" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- thought bubble with twin ship -->
+  <circle cx="640" cy="215" r="12" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+  <circle cx="675" cy="180" r="18" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+  <rect x="705" y="60" width="440" height="330" rx="60" fill="#FFFFFF" stroke="#3A4B47" stroke-width="6"/>
+  <text x="925" y="108" text-anchor="middle" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#32127A">Digital twin</text>
+  <!-- small twin ship, dashed -->
+  <path d="M 745 285 H 985 L 960 335 H 770 Z" fill="#BCD4E6" stroke="#4C516D" stroke-width="5" stroke-dasharray="10 7" stroke-linejoin="round"/>
+  <rect x="770" y="235" width="50" height="45" rx="9" fill="#BCD4E6" stroke="#4C516D" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="828" y="235" width="50" height="45" rx="9" fill="#BCD4E6" stroke="#4C516D" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="886" y="235" width="50" height="45" rx="9" fill="#BCD4E6" stroke="#4C516D" stroke-width="4" stroke-dasharray="8 6"/>
+  <!-- dial / gauge showing tuning -->
+  <g transform="translate(1065 270)">
+    <path d="M -55 0 A 55 55 0 0 1 55 0" fill="#F2F2F2" stroke="#3A4B47" stroke-width="5"/>
+    <path d="M -55 0 A 55 55 0 0 1 -28 -47" fill="none" stroke="#CE4676" stroke-width="10"/>
+    <path d="M 28 -47 A 55 55 0 0 1 55 0" fill="none" stroke="#00A693" stroke-width="10"/>
+    <path d="M 0 0 L 32 -36" stroke="#3A4B47" stroke-width="6" stroke-linecap="round"/>
+    <circle r="8" fill="#3A4B47"/>
+  </g>
+  <!-- small chart in twin -->
+  <path d="M 760 205 L 810 185 L 850 195 L 900 150 L 950 165" fill="none" stroke="#00A693" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 760 215 L 810 205 L 850 210 L 900 180 L 950 190" fill="none" stroke="#D99058" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <!-- arrow from twin back to ship -->
+  <path d="M 860 400 Q 820 470 660 420" fill="none" stroke="#32127A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 680 405 L 655 420 L 682 437" fill="none" stroke="#32127A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

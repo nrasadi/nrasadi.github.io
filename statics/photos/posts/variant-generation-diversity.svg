@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <g id="student">
+      <line x1="60" y1="-10" x2="60" y2="-34" stroke="#3A4B47" stroke-width="5"/>
+      <circle cx="60" cy="-38" r="9" fill="#D99058" stroke="#3A4B47" stroke-width="4"/>
+      <rect x="0" y="0" width="120" height="100" rx="26" fill="#00A693" stroke="#3A4B47" stroke-width="6"/>
+      <rect x="18" y="108" width="84" height="80" rx="18" fill="#317873" stroke="#3A4B47" stroke-width="6"/>
+      <circle cx="40" cy="45" r="10" fill="#FFFFFF" stroke="#3A4B47" stroke-width="3"/>
+      <circle cx="80" cy="45" r="10" fill="#FFFFFF" stroke="#3A4B47" stroke-width="3"/>
+      <circle cx="42" cy="47" r="4" fill="#3A4B47"/>
+      <circle cx="82" cy="47" r="4" fill="#3A4B47"/>
+      <path d="M45 72 q15 13 30 0" fill="none" stroke="#3A4B47" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <ellipse cx="600" cy="590" rx="580" ry="36" fill="#BCD4E6"/>
+
+  <!-- teacher robot -->
+  <g transform="translate(70 150)">
+    <line x1="110" y1="0" x2="110" y2="-30" stroke="#3A4B47" stroke-width="6"/>
+    <!-- mortarboard -->
+    <path d="M30 -40 L110 -75 L190 -40 L110 -5 Z" fill="#3A4B47"/>
+    <path d="M175 -38 v40" stroke="#F38400" stroke-width="6" stroke-linecap="round"/>
+    <rect x="0" y="0" width="220" height="170" rx="40" fill="#32127A" stroke="#3A4B47" stroke-width="6"/>
+    <circle cx="75" cy="75" r="20" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="145" cy="75" r="20" fill="#FFFFFF" stroke="#3A4B47" stroke-width="4"/>
+    <circle cx="80" cy="80" r="8" fill="#3A4B47"/>
+    <circle cx="150" cy="80" r="8" fill="#3A4B47"/>
+    <path d="M80 125 q30 25 60 0" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+    <rect x="30" y="180" width="160" height="200" rx="30" fill="#4C516D" stroke="#3A4B47" stroke-width="6"/>
+    <!-- arm pointing -->
+    <path d="M190 230 q60 -10 90 -50" fill="none" stroke="#3A4B47" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="284" cy="176" r="15" fill="#32127A" stroke="#3A4B47" stroke-width="5"/>
+  </g>
+
+  <!-- knowledge sparks from teacher to students -->
+  <g fill="none" stroke="#870074" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 14">
+    <path d="M370 320 C 420 280, 440 280, 470 300"/>
+    <path d="M370 330 C 520 230, 600 240, 640 290"/>
+    <path d="M370 340 C 600 200, 760 220, 810 290"/>
+    <path d="M370 350 C 650 190, 920 210, 980 290"/>
+  </g>
+
+  <!-- four same-size students, each with its own trick -->
+  <!-- 1: sunglasses (color filter) -->
+  <g transform="translate(450 330)">
+    <use href="#student"/>
+    <rect x="22" y="33" width="36" height="24" rx="8" fill="#0067A5" stroke="#3A4B47" stroke-width="4"/>
+    <rect x="62" y="33" width="36" height="24" rx="8" fill="#0067A5" stroke="#3A4B47" stroke-width="4"/>
+    <line x1="58" y1="42" x2="62" y2="42" stroke="#3A4B47" stroke-width="4"/>
+  </g>
+  <!-- 2: tilted robot (rotation) -->
+  <g transform="translate(620 330) rotate(-10 60 190)">
+    <use href="#student"/>
+  </g>
+  <!-- 3: crop frame -->
+  <g transform="translate(790 330)">
+    <use href="#student"/>
+    <path d="M10 -6 h-16 v20 M110 -6 h16 v20 M10 106 h-16 v-20 M110 106 h16 v-20" fill="none" stroke="#F38400" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- 4: favourite class (star badge) -->
+  <g transform="translate(960 330)">
+    <use href="#student"/>
+    <path d="M60 128 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 l18 -2 z" fill="#F38400" stroke="#3A4B47" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- shared answer bubble -->
+  <g transform="translate(640 0)">
+    <path d="M30 120 C -10 120, -10 60, 40 55 C 45 10, 130 0, 160 40 C 190 0, 290 5, 290 60 C 340 60, 345 120, 290 120 Z" fill="#FFFFFF" stroke="#3A4B47" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M110 90 l22 22 l48 -54" fill="none" stroke="#00A693" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#3A4B47" stroke-width="4">
+    <circle cx="560" cy="180" r="8"/><circle cx="610" cy="145" r="11"/>
+    <circle cx="700" cy="180" r="8"/><circle cx="725" cy="148" r="10"/>
+    <circle cx="880" cy="180" r="8"/><circle cx="860" cy="148" r="10"/>
+    <circle cx="1040" cy="180" r="8"/><circle cx="990" cy="140" r="11"/>
+  </g>
+</svg>

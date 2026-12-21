@@ -25,10 +25,15 @@ bibtex: "
   doi = {10.1145/3744969.3748419},
 }
 "
-summary: "WaveSurfer schedules short traffic pulses around the reaction times of microservice autoscalers, making attacks up to 5.3x more effective."
-problem: "Microservice autoscalers balance quality and cost with heuristics that rarely consider adversaries. Pulsing traffic that is timed to the controller can exploit them."
-contributions: ["A near-optimal, traffic-aware, bi-level pulsing attack scheduler at seconds scale."]
-results: ["Up to 5.3x higher attack effectiveness by exploiting benign traffic, clearly ahead of uniform DoS and earlier pulsing attacks."]
-cite_when: "Cite for pulsing or low-rate attacks on autoscaling, economic denial of sustainability in the cloud, and robustness of Kubernetes autoscalers."
+seo_title: "WaveSurfer: Pulsing Attacks on Kubernetes Autoscaling (SIGCOMM 2025)"
+summary: "Short traffic pulses placed on top of natural peaks make the Kubernetes autoscaler waste far more resources per attack request."
+problem: "Autoscalers add replicas fast and remove them slowly to stay stable. This caution lets shaped traffic keep capacity allocated, and earlier pulsing attacks assume floods much larger than normal traffic."
+contributions: ["A pulse-over-pulse pattern that leads the autoscaler to over-provision.", "A traffic-aware scheduler that aligns attack pulses with peaks in benign traffic.", "An effectiveness metric that relates extra resource use to the number of attack requests."]
+results: ["Up to 5.3x higher effectiveness than a constant flood and 3.6x higher than classic on-off pulses.", "Measured on four Kubernetes nodes with three applications and two real traces."]
+cite_when: "Cite when you discuss resource-exhaustion or pulsing attacks on cloud autoscaling, economic denial of sustainability, or robustness of Kubernetes autoscalers."
+teaser:
+  src: "/statics/photos/papers/wavesurfer.png"
+  alt: "Four traffic plots comparing a constant attack, YoYo, a traffic-oblivious pattern and WaveSurfer, with benign traffic in blue and attack traffic in red"
+  caption: "Figure 5 of the paper, benign and attack traffic for four attack patterns."
 ---
 Microservice autoscaling balances service quality and operational costs through heuristic-based solutions that often overlook robustness. We adopt an adversarial perspective to expose vulnerabilities in autoscaling by identifying a near-optimal, seconds-scale traffic-aware bi-level pulsing attack scheduler that significantly outperforms traditional uniform DoS and existing pulsing attacks. Our proposed attack, which we call WaveSurfer, can exploit benign traffic patterns to increase attack effectiveness by up to 5.3x. This work highlights the urgent need for robust autoscaling mechanisms that can withstand sophisticated adversarial patterns.

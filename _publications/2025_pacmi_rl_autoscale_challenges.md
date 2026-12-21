@@ -23,10 +23,15 @@ bibtex: "
 "
 misc:
     - title: "* Equal Contribution"
-summary: "Why RL autoscalers rarely reach production: drift, orchestration interference, and delayed metrics make autoscaling a partially observable problem."
-problem: "Reinforcement learning promises adaptive autoscaling, yet production systems almost never use it. We trace this gap to systemic issues that break core RL assumptions."
-contributions: ["Three challenges: generalization failure under workload and system drift, orchestration interference that hides cause and effect, and unreliable, delayed metric feedback.", "An empirical study of two PPO-based autoscalers on real and synthetic workloads."]
-results: ["These factors cause policy instability and performance loss, and together they frame autoscaling as a Partially Observable Markov Decision Process."]
-cite_when: "Cite for practical limits of reinforcement learning in cloud autoscaling, ML for systems adoption, and partial observability in resource management."
+seo_title: "Challenges of RL-Based Autoscalers in Kubernetes (SOSP PACMI 2025)"
+summary: "Workload and system drift, orchestration delays and late metrics explain why RL autoscalers rarely reach production."
+problem: "Reinforcement learning autoscalers do well in the lab, yet production clusters still use threshold rules. Real clusters break the RL assumptions of a stationary environment, a fully observable state and fast feedback."
+contributions: ["Three systemic challenges: drift, orchestration interference and unreliable, delayed metrics.", "Experiments with two PPO autoscalers on matrix multiplication and YOLOv5 under real traces.", "Design advice that treats autoscaling as a POMDP, with memory, readiness-aware state and decoupled metrics."]
+results: ["With 25% higher load amplitude, PPO reaches 17.5% SLO violations against 6.5-8.5% for the Kubernetes HPA.", "Pod readiness delays drive SLO violations to an average of 81.8% in the YOLOv5 run."]
+cite_when: "Cite when you discuss practical limits of reinforcement learning for cloud autoscaling, partial observability in resource management, or adoption of ML for systems."
+teaser:
+  src: "/statics/photos/papers/rl-autoscaler-challenges.png"
+  alt: "Bar chart of CPU utilization, average replicas and SLO violations of a PPO autoscaler under baseline, increased amplitude, bursty load and larger matrices"
+  caption: "Figure 1 of the paper, PPO performance under workload drift."
 ---
 Reinforcement learning (RL) offers a promising, adaptive alternative to heuristic-based autoscaling, yet its practical adoption in production environments remains negligible. In this paper, we argue that this gap between promise and practice is caused by three systemic challenges that violate fundamental RL assumptions: (i) generalization failures under workload and system drift; (ii) orchestration interference that obscures causality; and (iii) unreliable, delayed metric feedback. We substantiate these claims through an empirical study of two PPO-based autoscalers on real-world and synthetic workloads, demonstrating how these factors lead to policy instability and performance degradation. Our findings reveal that these challenges collectively frame autoscaling as a Partially Observable Markov Decision Process. We conclude that robust RL-based autoscaling requires a paradigm shift from purely algorithmic solutions toward systems-aware designs that model the partial observability and non-stationarity inherent in service autoscaling.
