@@ -16,6 +16,7 @@ place: "IEEE Computer Architecture Letters (CAL)"
 date: "2024/02"
 # pdf: "https://arxiv.org/pdf/2211.06982.pdf"
 link: "https://ieeexplore.ieee.org/abstract/document/10449368"
+code: "https://github.com/shkatebi97/FullPack"
 bibtex: |
   @article{katebi2024fullpack,
     title={FullPack: Full Vector Utilization for Sub-Byte Quantized Vector-Matrix Multiplication on General Purpose CPUs},

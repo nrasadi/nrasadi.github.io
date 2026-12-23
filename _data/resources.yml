@@ -58,7 +58,7 @@
         - "Up to 6.7x faster matrix-vector multiplication, and 1.56 to 2.11x faster DeepSpeech end to end."
         - "NEON kernels for ARMv8, added to TensorFlow Lite."
       links:
-        - { type: code, url: "https://github.com/EfficientDNN/FullPack" }
+        - { type: code, url: "https://github.com/shkatebi97/FullPack" }
         - { type: paper, url: "/publication/fullpack" }
 
 - id: browser-tools
