@@ -13,16 +13,30 @@ type: "r"
 # status: "a"
 date: "2022/02"
 pdf: "https://arxiv.org/pdf/2211.06982.pdf"
-link: "https://ieeexplore.ieee.org/abstract/document/10449368"
+link: "https://arxiv.org/abs/2211.06982"
 code: "https://github.com/shkatebi97/FullPack"
 bibtex: |
   @article{katebi2024fullpack,
-    title={FullPack: Full Vector Utilization for Sub-Byte Quantized Vector-Matrix Multiplication on General Purpose CPUs},
+    title={FullPack: Full Vector Utilization for Sub-Byte Quantized Matrix-Vector Multiplication on General Purpose CPUs},
     author={Katebi, Hossein and Asadi, Navidreza and Goudarzi, Maziar},
     journal={IEEE Computer Architecture Letters},
+    volume={23},
+    number={2},
+    pages={142--145},
     year={2024},
-    publisher={IEEE}
+    publisher={IEEE},
+    doi={10.1109/LCA.2024.3370402}
   }
+
+  @article{katebi2022fullpack,
+    title={FullPack: Full Vector Utilization for Sub-Byte Quantized Inference on General Purpose CPUs},
+    author={Katebi, Hossein and Asadi, Navidreza and Goudarzi, Maziar},
+    journal={arXiv preprint arXiv:2211.06982},
+    year={2022},
+    doi={10.48550/arXiv.2211.06982}
+  }
+doi: "10.48550/arXiv.2211.06982"
+cite_also: fullpack   # the other FullPack paper; both are offered for citation
 misc:
     - title: "Full paper version. A shorter version is accepted at IEEE CAL."
 summary: "The full version of FullPack, with packing layouts and kernels for 4-, 2-, and 1-bit models and a detailed study on a cycle-accurate simulator."

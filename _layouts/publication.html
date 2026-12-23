@@ -3,7 +3,9 @@ layout: default
 ---
 {%- include pub-data.html pub=page -%}
 {%- assign author_plain = page.authors | remove: "*" -%}
-{%- capture plain_citation -%}{{ author_plain }}. {{ page.title }}.{% if page.place %} {{ page.place }},{% endif %} {{ pub_year }}.{% if page.doi %} https://doi.org/{{ page.doi }}{% endif %}{%- endcapture -%}
+{%- capture plain_citation -%}{{ author_plain }}. {{ page.title }}.{% if page.place %} {{ page.place }},{% endif %} {{ pub_year }}.{% if page.doi %} https://doi.org/{{ page.doi }}{% endif %}{%- if page.cite_also -%}{%- assign also = site.publications | where: "slug", page.cite_also | first -%}{%- if also %}
+
+{{ also.authors | remove: "*" }}. {{ also.title }}.{% if also.place %} {{ also.place }},{% endif %} {{ also.date | date: "%Y" }}.{% if also.doi %} https://doi.org/{{ also.doi }}{% endif %}{%- endif -%}{%- endif -%}{%- endcapture -%}
 {%- assign abstract = content | strip -%}
 
 <article class="w3-container box w3-mobile page-prose paper-page">

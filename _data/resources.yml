@@ -59,7 +59,8 @@
         - "NEON kernels for ARMv8, added to TensorFlow Lite."
       links:
         - { type: code, url: "https://github.com/shkatebi97/FullPack" }
-        - { type: paper, url: "/publication/fullpack" }
+        - { type: paper, url: "/publication/fullpack", label: "Paper (IEEE CAL)" }
+        - { type: paper, url: "/publication/fullpack-arxiv", label: "Preprint (arXiv)" }
 
 - id: browser-tools
   title: Browser tools

@@ -8,6 +8,8 @@
   <span class="callout-label">Paper</span>
   <a class="callout-title" href="{{ cp.url | relative_url }}">{{ cp.title }}</a>
   <span class="venue" style="font-size:.85em;">{{ cp.place | default: "Preprint" }}, {{ cp.date | date: "%Y" }}</span>
+  {% if cp.cite_also %}{% assign ca = site.publications | where: "slug", cp.cite_also | first %}{% if ca %}<br><a class="callout-title" href="{{ ca.url | relative_url }}">{{ ca.title }}</a>
+  <span class="venue" style="font-size:.85em;">{{ ca.place | default: "Preprint" }}, {{ ca.date | date: "%Y" }}</span>{% endif %}{% endif %}
   <div class="btn-row" style="margin-bottom:0;">
     <a class="btn btn-sm" href="{{ cp.url | relative_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper page</a>
     {% if cp.code %}<a class="btn btn-sm" href="{{ cp.code }}" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>{% endif %}
