@@ -6,7 +6,7 @@ doi: "10.1145/3630048.3630181"
 tags: "Decentralized Federated Learning, Gossip Learning, Communication Efficient, Embedded Systems, Microcontroller, Adaptive Learning Rate"
 authors: "Lars Wulfert, Navidreza Asadi, Wen-Yu Chung, Christian Wiede, Anton Grabmaier"
 type: "c"
-place: "ACM CoNEXT Distributed ML Workshop 2023"
+place: "ACM CoNEXT DistributedML 2023"
 date: "2023/12/02"
 # status: "a"
 pdf: https://dl.acm.org/doi/pdf/10.1145/3630048.3630181
@@ -22,7 +22,7 @@ bibtex: |
     url = {https://doi.org/10.1145/3630048.3630181},
     doi = {10.1145/3630048.3630181},
     keywords = {decentralized federated learning, communication efficient, microcontroller, adaptive learning rate, embedded systems, gossip learning},
-    series = {DistributedML 2023}
+    booktitle = {ACM CoNEXT DistributedML 2023}
   }
 misc:
     - title: "Acceptance Rate: 35%"

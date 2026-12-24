@@ -14,7 +14,7 @@ visible: true
 
 Our earlier work on [variant parallelism](/ml_systems/Variant-Parallelism-Distributed-Inference-on-IoT-Devices) (VP) distributes inference over nearby devices by giving each device its own small variant of a model and averaging their answers on a master device. The variants there differed mainly in size, which suits a home full of different devices. Consider instead a production line with ten identical camera boards, all from one vendor and one batch. The natural choice is then ten copies of one small variant, and copies tend to repeat one another's errors, so averaging them adds little. We also generated the variants by hand, with quite a bit of trial and error.
 
-[Variant Generation and Diversity Strategies for Enhanced Variant Parallelism in Edge AI](/publication/variant-generation-diversity), IEEE Globecom 2025 A4E Workshop
+[Variant Generation and Diversity Strategies for Enhanced Variant Parallelism in Edge AI](/publication/variant-generation-diversity), IEEE Globecom A4E 2025
 {: .download}
 
 In this workshop paper with Sagnik Dutta and Wolfgang Kellerer, we look at two questions: _how can we generate good variants systematically, and make variants of the same size different enough that their ensemble beats each of them alone?_

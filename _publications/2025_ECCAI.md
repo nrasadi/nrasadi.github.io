@@ -28,7 +28,7 @@ bibtex: |
   doi = {10.1145/3769696.3771218},
   keywords = {edge–cloud collaboration, computer vision, cv deployment, cloud services, split computing, early exiting},
   location = {Hong Kong},
-  series = {ECCAI '25}
+  booktitle = {ACM CoNEXT ECCAI 2025}
   }
 summary: "We measured latency, accuracy, and cost of one vision model on AWS cloud, Lambda, 5G edge, and hybrid deployments in Germany."
 problem: "Teams that move AI services to the cloud must choose among cloud, edge, and hybrid setups, serverless or server-based. Few real measurements show how these choices trade latency against cost."

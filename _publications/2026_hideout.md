@@ -15,7 +15,7 @@ bibtex: |
   @inproceedings{asadi2026hideout,
     title={{{HideOut} - User Protection Against Localization with Throughput Guarantees in Mobile Networks}},
     author={Asadi, Navidreza and Guardiani, Michele and Kellerer, Wolfgang and Mohammadi, Jafar},
-    booktitle={ACM Conference on Computer and Communications Security - AISec 2026},
+    booktitle={ACM CCS AISec 2026},
     year={2026}
   }
 misc:

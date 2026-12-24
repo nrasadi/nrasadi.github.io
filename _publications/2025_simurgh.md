@@ -6,7 +6,7 @@ doi: "10.1145/3748496.3748991"
 tags: "Cloud Computing, Deep Learning, Distributed Systems, Adversarial Benchmarking, Containers, Orchestration, Scalability,  Anti-Patterns, Microservices, Autoscaling, ML Applications, Performance Evaluation, Resource Allocation"
 authors: "Navidreza Asadi*, Răzvan-Mihai Ursu*, Leon Wong, Wolfgang Kellerer"
 type: "c"
-place: "ACM SIGCOMM 2025 Next-Generation Network Observability Workshop (SIGCOMM-NGNO 2025)"
+place: "ACM SIGCOMM NGNO 2025"
 date: "2025/09/09"
 # status: "a"
 # award: "Best Poster Award"
@@ -16,7 +16,7 @@ bibtex: |
   @inproceedings{asadi2025simurgh,
     title={Simurgh: Multi-Agent Adversarial Benchmarking for Proactive Microservice Observability},
     author={Asadi, Navidreza and Ursu, Răzvan-Mihai and Wong, Leon and Kellerer, Wolfgang},
-    booktitle={Proceedings of the 1st Workshop on Next-Generation Network Observability at ACM SIGCOMM 2025},
+    booktitle={ACM SIGCOMM NGNO 2025},
     year={2025}
   }
 misc:

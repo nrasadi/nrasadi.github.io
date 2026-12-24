@@ -14,7 +14,7 @@ visible: true
 
 Federated learning (FL) lets many devices train one model together while their data stays on the device. Each device trains on its own samples and shares only the model weights, and in the classic setup a central server collects these weights and averages them. For a few phones this works well. For a swarm of small sensors, though, the server becomes a single point of failure and a traffic bottleneck, and quite often it belongs to a party that the device owners do not fully trust.
 
-[Adaptive Decentralized Federated Gossip Learning for Resource-Constrained IoT Devices](/publication/decentralized-federated-gossip-learning), DistributedML workshop at ACM CoNEXT 2023
+[Adaptive Decentralized Federated Gossip Learning for Resource-Constrained IoT Devices](/publication/decentralized-federated-gossip-learning), ACM CoNEXT DistributedML 2023
 {: .download}
 
 In decentralized federated learning (DFL), there is no server. Devices average their models with the models they receive from their peers. Gossip is a cheap way to spread models in such a network, since after a training round a device sends its model to a few randomly picked neighbors. Traffic stays low, but the random exchange slows down learning and often ends at a lower accuracy. On a board with a few hundred kilobytes of memory and a shared radio channel, both problems become worse.

@@ -14,7 +14,7 @@ visible: true
 
 Autoscaling adjusts the number of replicas of a service to follow demand, so that latency stays within the service-level objective (SLO) while the operator pays for as few resources as possible. In Kubernetes, the default is the Horizontal Pod Autoscaler (HPA), a threshold rule on CPU utilization. Reinforcement learning (RL) looks like a natural replacement, since an agent can learn the trade-off between latency and cost from experience instead of hand-tuned thresholds, and quite a few papers report good results in the lab. Production clusters, however, still run threshold rules.
 
-[Challenges in Designing Robust RL-Based Autoscalers](/publication/rl-autoscaler-challenges), ACM SOSP 2025 PACMI Workshop
+[Challenges in Designing Robust RL-Based Autoscalers](/publication/rl-autoscaler-challenges), ACM SOSP PACMI 2025
 {: .download}
 
 In this workshop paper, written with Dalal Ali as co-first author, the question we ask is: _why do RL autoscalers that work in the lab rarely make it into real clusters?_

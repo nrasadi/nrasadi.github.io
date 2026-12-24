@@ -14,7 +14,7 @@ visible: true
 
 In decentralized federated learning (DFL), peers train one model together without a server, and on microcontrollers the bottleneck is pretty much always communication. Memory is small, the radio is shared, and sending a full model after every round is expensive. A common way around this is segmentation, where a device sends only one part of its model at a time. In our [work on gossip learning](/ml_systems/Gossip-Learning-on-Microcontrollers), a microcontroller pushed one segment to a couple of peers after each training round, and it picked that segment at random. A random pick, however, treats a weight that barely affects the output the same as one that the model depends on.
 
-[Gist: Optimizing Segmentation for Decentralized Federated Learning on Tiny Devices](/publication/gist), FLEdge-AI workshop at ACM MobiCom 2025 (Best Paper Award)
+[Gist: Optimizing Segmentation for Decentralized Federated Learning on Tiny Devices](/publication/gist), ACM MobiCom FLEdge-AI 2025 (Best Paper Award)
 {: .download}
 
 This paper asks: _If a device can send only a small part of its update, which part should it send, and how should the receiver use it?_

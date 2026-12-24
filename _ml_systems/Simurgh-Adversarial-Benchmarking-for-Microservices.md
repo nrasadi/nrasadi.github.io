@@ -14,7 +14,7 @@ visible: true
 
 Observability tools for microservices are mostly passive. They collect metrics, logs, and traces, show what happened after a latency spike, and let operators set alarms for the next time. They do not tell which traffic will cause the next spike. For an autoscaler this matters, since its reaction depends on the exact shape of the traffic it sees.
 
-[Simurgh: Multi-Agent Adversarial Benchmarking for Proactive Microservice Observability](/publication/simurgh), ACM SIGCOMM 2025 Workshop on Next-Generation Network Observability
+[Simurgh: Multi-Agent Adversarial Benchmarking for Proactive Microservice Observability](/publication/simurgh), ACM SIGCOMM NGNO 2025
 {: .download}
 
 Our earlier work, such as the [KAPETÁNIOS demo](/ml_systems/Kapetanios-Kubernetes-Digital-Twin) and the hybrid autoscaler [HYPA](/ml_systems/HYPA-Hybrid-Kubernetes-Pod-Autoscaling), tuned or improved autoscalers under ordinary traffic. With Simurgh we look at the other side. Răzvan-Mihai Ursu and I share first authorship of this paper.

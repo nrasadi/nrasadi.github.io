@@ -14,7 +14,7 @@ visible: true
 
 This is a short one. At the KuVS Würzburg Workshop on 6G Networks (WueWoWas '24), we presented a short paper led by Răzvan-Mihai Ursu that puts three of our earlier works next to each other, and it received the Best Paper Award of the workshop.
 
-[Towards Data-Driven Approaches for Network Digital Twins of Microservice-Based Architectures](/publication/data-driven-network-digital-twins), WueWoWas '24
+[Towards Data-Driven Approaches for Network Digital Twins of Microservice-Based Architectures](/publication/data-driven-network-digital-twins), WueWoWas 2024
 {: .download}
 
 Microservices now run far beyond web shops. The 5G core network and the RAN Intelligent Controller of Open RAN are also built from containerized services, and Kubernetes often manages them. Kubernetes exposes many settings, such as autoscaler thresholds, load balancing policies, and resource limits per pod. Good values depend on the application and on its traffic, and a wrong choice costs either money or latency.

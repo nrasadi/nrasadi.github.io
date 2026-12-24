@@ -6,7 +6,7 @@ doi: "10.1145/3766882.3767176"
 tags: "Cloud Computing, Reinforcement Learning, Deep Learning, Distributed Systems, Adversarial Benchmarking, Containers, Orchestration, Scalability,  Anti-Patterns, Microservices, Autoscaling, ML Applications, Performance Evaluation, Resource Allocation, Partial Observability, Non-Stationary Environments"
 authors: "Navidreza Asadi*, Dalal Ali*, Răzvan-Mihai Ursu, Wolfgang Kellerer"
 type: "c"
-place: "ACM SOSP 2025 Practical Adoption Challenges of ML for Systems Workshop (SOSP-PACMI '25)"
+place: "ACM SOSP PACMI 2025"
 date: "2025/10/13"
 # award: "Best Poster Award"
 pdf: https://dl.acm.org/doi/pdf/10.1145/3766882.3767176
@@ -15,7 +15,7 @@ bibtex: |
   @inproceedings{asadi2025challenges,
     title={Challenges in Designing Robust RL-Based Autoscalers},
     author={Asadi, Navidreza and Ali, Dalal and Ursu, Razvan-Mihai and Kellerer, Wolfgang},
-    booktitle={ACM SOSP 2025 Proceedings of the 4th Workshop on Practical Adoption Challenges of ML for Systems},
+    booktitle={ACM SOSP PACMI 2025},
     year={2025}
   }
 misc:

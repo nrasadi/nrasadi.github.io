@@ -16,7 +16,7 @@ bibtex: |
   @inproceedings{kheibary2025versatile,
   title={Enabling a Secure and Resilient Internet of Everything: A Multi-Layer Non-Cryptocurrency Blockchain Approach},
   author={Kheibary, Porya Elahi and Asadi, Navidreza and Kellerer, Wolfgang},
-  booktitle={IEEE Conference},
+  booktitle={IEEE BRAINS 2025},
   year={2025}
   }
 summary: "Versatile Network is a blockchain without a cryptocurrency for the Internet of Everything. Data streams stay local and free, and validators keep the shared state."

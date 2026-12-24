@@ -10,7 +10,7 @@ topic: "Cloud autoscaling and digital twins"
 tags: "Cloud Computing, Digital Twins, Learning (Artificial Intelligence), Resource Allocation, Kubernetes"
 authors: "Răzvan-Mihai Ursu, Navidreza Asadi, Leon Wong, Wolfgang Kellerer"
 type: "c"
-place: "WueWoWas '24"
+place: "WueWoWas 2024"
 date: "2024/10"
 award: "Best Paper Award"
 # status: "a"
@@ -18,7 +18,7 @@ bibtex: |
   @inproceedings{ursu2024towards,
     title={Towards Data-Driven Approaches for Network Digital Twins of Microservice-Based Architectures},
     author={Ursu, Răzvan-Mihai and Asadi, Navidreza and Wong, Leon and Kellerer, Wolfgang},
-    booktitle={2024 KuVS Fachgespräch - Würzburg Workshop on 6G Networks (WueWoWas '24)},
+    booktitle={WueWoWas 2024},
     year={2024},
   }
 summary: "We outline how data-driven models of applications, load balancers, and autoscalers form a network digital twin for Kubernetes clusters."
