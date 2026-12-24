@@ -32,10 +32,14 @@
    "at": "2026-12-22",
    "fresh": false,
    "telegram": 11
+  },
+  "article:Which-One-Is-the-Winner-CNN-or-Vision-Transformer": {
+   "at": "2026-12-24",
+   "fresh": false,
+   "telegram": 14
   }
  },
  "queue": [
-  "article:Which-One-Is-the-Winner-CNN-or-Vision-Transformer",
   "article:Are-Machine-Learning-Methods-Better-than-Simple-Heuristics-for-TimeSeries-Prediction-in-Networking-Problems",
   "article:HYPA-Hybrid-Kubernetes-Pod-Autoscaling",
   "article:Behind-the-Scenes-Scaling-ChatGPT",
