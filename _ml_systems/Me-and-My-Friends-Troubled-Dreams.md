@@ -16,7 +16,7 @@ social_text: |
   I’m deeply taken aback.
 
   I reach out to catch a sheet in midair, just to see what’s on it.
-  Just then, every time, someone with a grave, convincing face suddenly steps in front of me, clutching a folder stamped in large letters: TOP SECRET.
+  Just then, every time, someone with a grave, convincing face suddenly steps in front of me, clutching a folder stamped in large letters: TOP SECRET.”
 date: 2026-12-24
 categories:
   - Story
