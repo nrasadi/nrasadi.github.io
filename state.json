@@ -18,6 +18,11 @@
    "at": "2026-12-21",
    "telegram": 6
   },
+  "article:Me-and-My-Friends-Troubled-Dreams": {
+   "at": "2026-12-24",
+   "fresh": true,
+   "telegram": 13
+  },
   "article:Reading-Glucometers-with-a-Phone-and-the-Cloud": {
    "at": "2026-12-21",
    "fresh": false,
@@ -77,6 +82,7 @@
   "article:ICLR2024-Stats-and-Papers",
   "article:Kapetanios-Kubernetes-Digital-Twin",
   "article:Making-Model-Variants-Diverse-for-Edge-Ensembles",
+  "article:Me-and-My-Friends-Troubled-Dreams",
   "article:MitraFSnap-In-Place-Container-Updates",
   "article:Non-Cryptocurrency-Blockchain-for-the-Internet-of-Everything",
   "article:Reading-Glucometers-with-a-Phone-and-the-Cloud",
