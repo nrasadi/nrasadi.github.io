@@ -114,7 +114,7 @@ def collect():
                 tags = [t.strip() for t in tags.split(",")]
             items[f"{kind}:{name}"] = dict(
                 id=f"{kind}:{name}", kind=kind, date=as_date(fm.get("date")), title=fm.get("title", name),
-                text=fm.get("description") or hook(body_of(p)), url=SITE + prefix + slug, venue="", award="",
+                text=(fm.get("social_text") or "").strip() or fm.get("description") or hook(body_of(p)), url=SITE + prefix + slug, venue="", award="",
                 photo=png_for((fm.get("photo") or {}).get("link")), tags=tags, paper=fm.get("paper_slug"))
     return items, papers
 
@@ -184,6 +184,19 @@ def caption_body(item, papers, fresh):
     return "\n".join(lines), "Read the note" if item["kind"] == "note" else "Read the article"
 
 
+def too_long(text):
+    """Photo captions allow 1024 visible characters (UTF-16 units); longer posts go out as a message."""
+    return len(html.unescape(re.sub(r"<[^>]+>", "", text)).encode("utf-16-le")) // 2 > 1024
+
+
+def big_picture(item):
+    """Link preview that shows the item's picture large, above the text of a normal message."""
+    photo = item.get("photo") or ""
+    inside = photo and os.path.abspath(photo).startswith(os.path.abspath(ROOT) + os.sep)
+    url = SITE + "/" + os.path.relpath(photo, ROOT).replace(os.sep, "/") if inside else item["url"]
+    return json.dumps({"url": url, "prefer_large_media": True, "show_above_text": True})
+
+
 def send_telegram(item, text, button):
     import requests
     markup = json.dumps({"inline_keyboard": [[{"text": button + " →", "url": item["url"]}]]})
@@ -191,7 +204,9 @@ def send_telegram(item, text, button):
     chat = os.environ.get("TELEGRAM_CHAT_ID") or "@mlsysblog"
     api = f"https://api.telegram.org/bot{token}"
     data = {"chat_id": chat, "parse_mode": "HTML", "reply_markup": markup}
-    if item["photo"]:
+    if too_long(text):
+        r = requests.post(api + "/sendMessage", data={**data, "text": text, "link_preview_options": big_picture(item)}, timeout=60)
+    elif item["photo"]:
         with open(item["photo"], "rb") as fh:
             r = requests.post(api + "/sendPhoto", data={**data, "caption": text}, files={"photo": fh}, timeout=60)
     else:
@@ -412,8 +427,11 @@ def refresh(state, items, papers, dry):
         if dry:
             print("[edit]", item_id, "\n" + text)
             continue
-        r = requests.post(api + "/editMessageCaption", data={"chat_id": chat, "message_id": rec["telegram"], "caption": text,
-                                                           "parse_mode": "HTML", "reply_markup": markup}, timeout=30).json()
+        data = {"chat_id": chat, "message_id": rec["telegram"], "parse_mode": "HTML", "reply_markup": markup}
+        if too_long(text):
+            r = requests.post(api + "/editMessageText", data={**data, "text": text, "link_preview_options": big_picture(items[item_id])}, timeout=30).json()
+        else:
+            r = requests.post(api + "/editMessageCaption", data={**data, "caption": text}, timeout=30).json()
         print("edit", item_id, r.get("ok"), r.get("description", ""))
 
 
