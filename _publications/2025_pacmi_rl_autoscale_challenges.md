@@ -16,7 +16,6 @@ bibtex: |
     title={Challenges in Designing Robust RL-Based Autoscalers},
     author={Asadi, Navidreza and Ali, Dalal and Ursu, Razvan-Mihai and Kellerer, Wolfgang},
     booktitle={ACM SOSP 2025 Proceedings of the 4th Workshop on Practical Adoption Challenges of ML for Systems},
-    pages={44--49},
     year={2025}
   }
 misc:

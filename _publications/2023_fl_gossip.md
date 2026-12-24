@@ -21,8 +21,6 @@ bibtex: |
     address = {New York, NY, USA},
     url = {https://doi.org/10.1145/3630048.3630181},
     doi = {10.1145/3630048.3630181},
-    pages = {27–33},
-    numpages = {7},
     keywords = {decentralized federated learning, communication efficient, microcontroller, adaptive learning rate, embedded systems, gossip learning},
     series = {DistributedML 2023}
   }

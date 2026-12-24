@@ -26,8 +26,6 @@ bibtex: |
   address = {New York, NY, USA},
   url = {https://doi.org/10.1145/3769696.3771218},
   doi = {10.1145/3769696.3771218},
-  pages = {30–37},
-  numpages = {8},
   keywords = {edge–cloud collaboration, computer vision, cv deployment, cloud services, split computing, early exiting},
   location = {Hong Kong},
   series = {ECCAI '25}

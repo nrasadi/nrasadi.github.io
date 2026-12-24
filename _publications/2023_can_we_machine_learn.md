@@ -21,7 +21,6 @@ bibtex: |
     title={Towards Digital Network Twins: Can we Machine Learn Network Function Behaviors?},
     author={Ursu, Razvan-Mihai and Zerwas, Johannes and Kraemer, Patrick and Asadi, Navidreza and Rodgers, Phil and Wong, Leon and Kellerer, Wolfgang},
     booktitle={2023 IEEE 9th International Conference on Network Softwarization (NetSoft)},
-    pages={438--443},
     year={2023},
     organization={IEEE},
     doi={10.1109/NetSoft57336.2023.10175422}

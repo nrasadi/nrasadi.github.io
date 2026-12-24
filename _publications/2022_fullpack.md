@@ -22,7 +22,6 @@ bibtex: |
     journal={IEEE Computer Architecture Letters},
     volume={23},
     number={2},
-    pages={142--145},
     year={2024},
     publisher={IEEE},
     doi={10.1109/LCA.2024.3370402}

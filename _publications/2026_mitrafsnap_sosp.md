@@ -16,10 +16,9 @@ date: "2026/09/29"
 bibtex: |
   @inproceedings{asadi2026sosp,
     title={Build Less, Pull Less, Restart Never: Fast Container Image Distribution and In-Place Updates},
-    author={Asadi, Navidreza and Garchu, Bohdan and Bartolomeo, Giovanni and Ott, Jörg and Kellerer, Wolfgang},
+    author={Asadi, Navidreza and Garchu, Bohdan and Bartolomeo, Giovanni and Ott, J{\"o}rg and Kellerer, Wolfgang},
     booktitle={The 32nd ACM Symposium on Operating Systems Principles (SOSP)},
-    year={2026},
-    publisher={Association for Computing Machinery}
+    year={2026}
   }
 summary: "MitraFSnap builds container images of large models quickly, pulls them lazily, and updates a running container in place without a restart."
 problem: "Large files such as model weights make container images slow to build and pull. An update to these files normally replaces the container, so the service stops and loads everything again."

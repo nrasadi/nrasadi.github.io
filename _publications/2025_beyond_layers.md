@@ -18,9 +18,7 @@ bibtex: |
     author       = {Bartolomeo, Giovanni and Asadi, Navidreza and Kellerer, Wolfgang and Ott, J{\"o}rg and Mohan, Nitinder},
     title        = {Beyond Layers: Container Registries for Files Distribution and On-Demand Image Partitioning},
     howpublished = {ACM European Conference on Computer Systems (EuroSys '25)},
-    year         = {2025},
-    month        = mar,
-    url          = {https://2025.eurosys.org/posters/final/eurosys25posters-final13.pdf}
+    year         = {2025}
   }
 misc:
     - title: "* Equal Contribution"

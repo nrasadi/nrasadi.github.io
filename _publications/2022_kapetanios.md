@@ -20,7 +20,6 @@ bibtex: |
     title={KAPETANIOS: Automated Kubernetes Adaptation through a Digital Twin},
     author={Zerwas, Johannes and Kraemer, Patrick and Ursu, Razvan-Mihai and Asadi, Navidreza and Rodgers, Phil and Wong, Leon and Kellerer, Wolfgang},
     booktitle={2022 13th International Conference on Network of the Future (NoF)},
-    pages={1--3},
     year={2022},
     organization={IEEE},
     doi={10.1109/NoF55974.2022.9942649}
