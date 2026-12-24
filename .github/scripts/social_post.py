@@ -153,9 +153,10 @@ def caption(item, papers, fresh):
 
 
 def caption_body(item, papers, fresh):
+    # Posts stay in the channel, so headers never say "new".
     e = html.escape
     if item["kind"] == "paper":
-        head = f"📄 <b>New paper at {e(item['venue'])}</b>" if item["venue"] else "📄 <b>New paper</b>"
+        head = f"📄 <b>Paper at {e(item['venue'])}</b>" if item["venue"] else "📄 <b>Paper</b>"
         lines = [head, "", f"<b>{e(item['title'])}</b>"]
         if item["award"]:
             lines.append(f"🏆 {e(item['award'])}")
@@ -165,9 +166,7 @@ def caption_body(item, papers, fresh):
         return "\n".join(lines), "Read the paper"
     pf = papers.get(item.get("paper") or "")
     if item["kind"] == "note":
-        head = "📝 <b>New note</b>"
-    elif fresh:
-        head = "🆕 <b>New on ML ∪ Systems</b>"
+        head = "📝 <b>Note from ML ∪ Systems</b>"
     else:
         head = "📚 <b>From the ML ∪ Systems blog</b>"
     lines = [head, "", f"<b>{e(item['title'])}</b>"]
@@ -253,10 +252,10 @@ def send_matrix(item, text, button):
 def short_post(item, limit):
     """Plain text for X and LinkedIn: a header, the title, the summary if it fits, the link, and hashtags."""
     if item["kind"] == "paper":
-        head = f"📄 New paper at {item['venue']}" if item["venue"] else "📄 New paper"
+        head = f"📄 Paper at {item['venue']}" if item["venue"] else "📄 Paper"
         tags = "#paper"
     else:
-        head = "📝 New note" if item["kind"] == "note" else "✍️ ML ∪ Systems"
+        head = "📝 Note" if item["kind"] == "note" else "✍️ ML ∪ Systems"
         tags = hashtags(item["tags"])
     url_cost = 23 if limit <= 280 else len(item["url"])  # X counts every link as 23 characters
     fixed = len(head) + len(item["title"]) + url_cost + len(tags) + 8
