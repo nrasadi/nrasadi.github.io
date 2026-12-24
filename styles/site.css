@@ -250,3 +250,11 @@ i.fa-google-scholar:hover { color: #4285f4 !important; }
   main .w3-container.w3-mobile { padding-left: 0; padding-right: 0; }
   .paper-page .paper-authors { text-align: left; }
 }
+
+/* Persian text: Vazirmatn (SIL Open Font License), hosted here and loaded only on pages that contain Persian */
+@font-face {
+  font-family: "Vazirmatn"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/statics/fonts/Vazirmatn/vazirmatn-v33-nl-variable.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+[lang="fa"] { font-family: "Vazirmatn", "Raleway", sans-serif; }

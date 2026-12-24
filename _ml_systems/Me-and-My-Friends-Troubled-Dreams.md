@@ -88,4 +88,4 @@ Why does the official take this box from me night after night?
 Can’t he see the scattered sheets from past nights lying on the ground and drifting in the wind?
 What more could he possibly want?”
 
-I tell my friend: “Worry not, <span lang="fa" dir="rtl">‘کاین آب رفته باز نیاید به جوی خویش’</span> (for water once gone never returns to its stream).”
+I tell my friend: “Worry not, ‘<span lang="fa" dir="rtl">کاین آب رفته باز نیاید به جوی خویش</span>’ (for water once gone never returns to its stream).”
