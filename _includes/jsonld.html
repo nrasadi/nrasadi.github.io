@@ -90,7 +90,7 @@
 {%- endfor %}
       ],
 {%- if page.place %}
-      "isPartOf": {"@type": {% if page.type == "j" %}"Periodical"{% else %}"Event"{% endif %}, "name": {{ page.place | jsonify }}},
+      "isPartOf": {"@type": {% if page.type == "j" %}"Periodical"{% else %}"PublicationVolume"{% endif %}, "name": {{ page.place | jsonify }}},
 {%- endif %}
 {%- if page.doi %}
       "sameAs": {{ "https://doi.org/" | append: page.doi | jsonify }},
