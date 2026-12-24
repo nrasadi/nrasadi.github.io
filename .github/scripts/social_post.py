@@ -345,11 +345,12 @@ def send(item, text, button, dry, fresh=True):
 
 
 def wait_live(url, minutes=15):
-    """New pages appear a minute or two after the push, once GitHub Pages has deployed."""
+    """New pages appear a minute or two after the push, once GitHub Pages has deployed.
+    Cloudflare answers 403 to the default Python user agent, so we set our own."""
     end = time.time() + minutes * 60
     while time.time() < end:
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0 (mlsys-post-bot)"}), timeout=20) as r:
                 if r.status == 200:
                     return True
         except Exception:
