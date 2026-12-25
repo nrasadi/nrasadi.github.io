@@ -4,6 +4,11 @@
   "telegram": 4
  },
  "posted": {
+  "article:Are-Machine-Learning-Methods-Better-than-Simple-Heuristics-for-TimeSeries-Prediction-in-Networking-Problems": {
+   "at": "2026-12-25",
+   "fresh": false,
+   "telegram": 15
+  },
   "article:BlackBox-Network-Analysis-using-Generative-Adversarial-Networks": {
    "at": "2026-12-23",
    "fresh": false,
@@ -40,7 +45,6 @@
   }
  },
  "queue": [
-  "article:Are-Machine-Learning-Methods-Better-than-Simple-Heuristics-for-TimeSeries-Prediction-in-Networking-Problems",
   "article:HYPA-Hybrid-Kubernetes-Pod-Autoscaling",
   "article:Behind-the-Scenes-Scaling-ChatGPT",
   "article:CoNEXT23-Rising-Star-Keynote-Application-Centric-Networking",
