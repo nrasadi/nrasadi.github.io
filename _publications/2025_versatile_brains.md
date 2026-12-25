@@ -10,7 +10,6 @@ place: "IEEE BRAINS 2025 Conference"
 date: "2025/11/01"
 # status: "s"
 # award: ""
-pdf: "files/papers/NavidrezaAsadi_BRAINS2025_Versatile.pdf"
 # link: ""
 bibtex: |
   @inproceedings{kheibary2025versatile,
