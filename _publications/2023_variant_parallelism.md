@@ -23,11 +23,13 @@ code: "https://github.com/VariantParallelism/variant-parallelism"
 artifact: "https://github.com/VariantParallelism/variant-parallelism/blob/main/ARTIFACT.md"
 demo: "https://github.com/VariantParallelism/demo"
 bibtex: |
-  @article{asadi2023variant,
+  @article{asadi2024variant,
     title={Variant Parallelism: Lightweight Deep Convolutional Models for Distributed Inference on IoT Devices},
     author={Asadi, Navidreza and Goudarzi, Maziar},
     journal={IEEE Internet of Things Journal},
-    year={2023},
+    volume={11},
+    number={1},
+    year={2024},
     publisher={IEEE},
     doi={10.1109/JIOT.2023.3285877},
     url={https://ieeexplore.ieee.org/abstract/document/10153399}
