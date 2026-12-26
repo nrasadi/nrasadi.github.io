@@ -22,7 +22,9 @@ layout: default
 
   <div class="paper-actions" role="group" aria-label="Paper links">
     {% if page.pdf %}<a href="{{ pub_pdf }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> {% if pub_pdf_direct %}PDF{% else %}Paper{% endif %}</a>{% endif %}
+    {% if page.project %}<a href="{{ page.project }}" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> Project page</a>{% endif %}
     {% if page.code %}<a href="{{ page.code }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>{% endif %}
+    {% if page.artifact %}<a href="{{ page.artifact }}" target="_blank" rel="noopener"><i class="fas fa-box-open" aria-hidden="true"></i> Artifact</a>{% endif %}
     {% if page.demo %}<a href="{{ page.demo }}" target="_blank" rel="noopener"><i class="fas fa-play" aria-hidden="true"></i> Demo</a>{% endif %}
     {% if page.link %}<a href="{{ page.link }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> {% if page.link contains "github.io" %}Project page{% else %}Publisher{% endif %}</a>{% endif %}
     {% if page.video %}<a href="{{ page.video }}" target="_blank" rel="noopener"><i class="fas fa-video" aria-hidden="true"></i> Video</a>{% endif %}
@@ -81,7 +83,7 @@ layout: default
   {%- assign notes = site.notes | where: "paper_slug", page.slug -%}
   {%- assign tools = site.resources | where: "paper_slug", page.slug -%}
   {%- assign companion = posts.size | plus: notes.size | plus: tools.size -%}
-  {% if companion > 0 or page.code or page.link %}
+  {% if companion > 0 or page.code or page.link or page.project %}
   <section class="paper-section">
     <h2 id="resources">More on this work</h2>
     <ul>
@@ -89,6 +91,9 @@ layout: default
       {% for p in notes %}<li>Note: <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
       {% for p in tools %}<li>Tool: <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
       {% if page.code %}<li>Source code: <a href="{{ page.code }}" rel="noopener">{{ page.code | remove: "https://" }}</a></li>{% endif %}
+      {% if page.artifact %}<li>Artifact: <a href="{{ page.artifact }}" rel="noopener">how to reproduce the results</a></li>{% endif %}
+      {% if page.demo %}<li>Live demo: <a href="{{ page.demo }}" rel="noopener">{{ page.demo | remove: "https://" }}</a></li>{% endif %}
+      {% if page.project %}<li>Project page: <a href="{{ page.project }}" rel="noopener">{{ page.project | remove: "https://" }}</a></li>{% endif %}
       {% if page.link contains "github.io" %}<li>Project page: <a href="{{ page.link }}" rel="noopener">{{ page.link | remove: "https://" }}</a></li>{% endif %}
     </ul>
   </section>

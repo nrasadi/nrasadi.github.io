@@ -45,3 +45,5 @@ We trained on two A100 GPUs with ResNet50 on CIFAR10, CIFAR100 and ImageNet-1K. 
 Distillation matters even more for the ensemble than for single variants. An ensemble of ten same-size variants trained without it reaches 80.2% on CIFAR10, and with distillation it reaches 90%, close to 10 points higher.
 
 There is still a gap to the teacher. In VIP, diversity comes only from the data, and I expect more from variants that also differ in where they run and what they cost, as in our [edge and cloud measurements](/ml_systems/Edge-or-Cloud-for-Computer-Vision-Cost-and-Latency). The idea of independent models that give full answers on their own goes back further, to the [phone and cloud pair that read glucometers](/ml_systems/Reading-Glucometers-with-a-Phone-and-the-Cloud).
+
+VIP shares its [project page](https://variantparallelism.github.io) and [code](https://github.com/VariantParallelism/variant-parallelism) with VP. The [artifact guide](https://github.com/VariantParallelism/variant-parallelism/blob/main/ARTIFACT.md) covers both papers, and in the [live demo](https://github.com/VariantParallelism/demo) you can stop devices and watch how the ensemble copes.

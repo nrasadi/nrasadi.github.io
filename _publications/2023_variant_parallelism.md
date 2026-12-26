@@ -18,6 +18,10 @@ IF: 10.6
 # status: "a"
 pdf: "https://arxiv.org/pdf/2210.08376.pdf"
 link: "https://ieeexplore.ieee.org/abstract/document/10153399"
+project: "https://variantparallelism.github.io"
+code: "https://github.com/VariantParallelism/variant-parallelism"
+artifact: "https://github.com/VariantParallelism/variant-parallelism/blob/main/ARTIFACT.md"
+demo: "https://github.com/VariantParallelism/demo"
 bibtex: |
   @article{asadi2023variant,
     title={Variant Parallelism: Lightweight Deep Convolutional Models for Distributed Inference on IoT Devices},

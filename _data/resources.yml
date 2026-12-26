@@ -49,6 +49,19 @@
         - { type: project, url: "https://tinygist.github.io" }
         - { type: code, url: "https://github.com/TinyGist/tinyGist" }
         - { type: paper, url: "/publication/tinygist" }
+    - name: Variant Parallelism
+      tag: Edge AI
+      desc: "Distributed inference on edge and IoT devices that keeps answering when devices fail."
+      points:
+        - "Each device runs a small but complete variant of the model and sends back a few bytes."
+        - "Live demo with seven emulated devices that you can stop or slow down."
+        - "Artifact with one command per paper to train the models and draw the figures."
+      links:
+        - { type: project, url: "https://variantparallelism.github.io" }
+        - { type: code, url: "https://github.com/VariantParallelism/variant-parallelism" }
+        - { type: demo, url: "https://github.com/VariantParallelism/demo" }
+        - { type: paper, url: "/publication/variant-parallelism", label: "Paper (VP)" }
+        - { type: paper, url: "/publication/variant-generation-diversity", label: "Paper (VIP)" }
 
     - name: FullPack
       tag: Quantization
@@ -111,12 +124,6 @@
       desc: "Splits a Keras model into submodels that run on different devices."
       links:
         - { type: code, url: "https://github.com/nrasadi/split-keras-tensorflow-model" }
-    - name: Variant Parallelism
-      tag: Edge AI
-      desc: "Code for distributed CNN inference with model variants on IoT devices."
-      links:
-        - { type: code, url: "https://github.com/scalable-ml/variant-parallelism" }
-        - { type: paper, url: "/publication/variant-parallelism" }
     - name: Glucometer reading
       tag: Mobile and cloud
       desc: "Reads glucometer screens with an ensemble of mobile and cloud models, with its image dataset."
