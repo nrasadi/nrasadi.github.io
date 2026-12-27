@@ -1,6 +1,7 @@
 ---
 title: Notes
 layout: full_width
+sitemap: false # remove this line with the first note
 seo_title: "Short Notes on ML Systems and Edge AI | Navidreza Asadi"
 description: "Short technical notes by Navidreza Asadi on machine learning systems, decentralized learning, containers, and autoscaling, each with a permanent link."
 ---
