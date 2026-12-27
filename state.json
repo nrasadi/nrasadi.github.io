@@ -9,6 +9,11 @@
    "fresh": false,
    "telegram": 15
   },
+  "article:Behind-the-Scenes-Scaling-ChatGPT": {
+   "at": "2026-12-27",
+   "fresh": false,
+   "telegram": 17
+  },
   "article:BlackBox-Network-Analysis-using-Generative-Adversarial-Networks": {
    "at": "2026-12-23",
    "fresh": false,
@@ -50,7 +55,6 @@
   }
  },
  "queue": [
-  "article:Behind-the-Scenes-Scaling-ChatGPT",
   "article:CoNEXT23-Rising-Star-Keynote-Application-Centric-Networking",
   "article:Gossip-Learning-on-Microcontrollers",
   "article:FullPack-Sub-Byte-Quantized-Inference-on-CPUs",
