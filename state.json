@@ -38,6 +38,11 @@
    "fresh": true,
    "telegram": 13
   },
+  "article:Paper-Deadline-Tracker-for-Conference-Submissions": {
+   "at": "2026-12-28",
+   "fresh": true,
+   "telegram": 18
+  },
   "article:Reading-Glucometers-with-a-Phone-and-the-Cloud": {
    "at": "2026-12-21",
    "fresh": false,
@@ -101,6 +106,7 @@
   "article:Me-and-My-Friends-Troubled-Dreams",
   "article:MitraFSnap-In-Place-Container-Updates",
   "article:Non-Cryptocurrency-Blockchain-for-the-Internet-of-Everything",
+  "article:Paper-Deadline-Tracker-for-Conference-Submissions",
   "article:Reading-Glucometers-with-a-Phone-and-the-Cloud",
   "article:Simurgh-Adversarial-Benchmarking-for-Microservices",
   "article:Variant-Parallelism-Distributed-Inference-on-IoT-Devices",
