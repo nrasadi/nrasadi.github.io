@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F2F2F2"/>
+  <circle cx="1040" cy="95" r="46" fill="#D99058" opacity=".55"/>
+  <g fill="#BCD4E6"><ellipse cx="470" cy="90" rx="80" ry="26"/><ellipse cx="520" cy="72" rx="50" ry="26"/><ellipse cx="800" cy="130" rx="70" ry="22"/><ellipse cx="770" cy="114" rx="40" ry="22"/></g>
+  <rect y="430" width="1200" height="200" fill="#5E716A" opacity=".35"/>
+  <!-- road as a timeline bar -->
+  <g stroke="none"><rect x="0" y="468" width="450" height="92" fill="#F38400"/><rect x="450" y="468" width="190" height="92" fill="#870074"/><rect x="640" y="468" width="240" height="92" fill="#00A693"/><rect x="880" y="468" width="320" height="92" fill="#4C516D"/></g>
+  <path d="M0 468H1200M0 560H1200" stroke="#3A4B47" stroke-width="6"/>
+  <path d="M20 514H1190" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="38 30" stroke-linecap="round"/>
+  <!-- flags -->
+  <g stroke="#3A4B47" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M450 468V270" fill="none"/><path d="M450 274L532 302L450 332Z" fill="#F38400"/>
+    <path d="M640 468V270" fill="none"/><path d="M640 274L722 302L640 332Z" fill="#870074"/>
+    <path d="M880 468V270" fill="none"/><path d="M880 274L962 302L880 332Z" fill="#00A693"/>
+  </g>
+  <!-- tent -->
+  <g stroke="#3A4B47" stroke-width="6" stroke-linejoin="round">
+    <path d="M985 330L1080 235L1175 330Z" fill="#1C39BB"/>
+    <path d="M1000 330H1160V468H1000Z" fill="#FFFFFF"/>
+    <path d="M1000 330H1040V468H1000ZM1120 330H1160V468H1120Z" fill="#BCD4E6"/>
+    <path d="M1055 468V400Q1080 372 1105 400V468Z" fill="#4C516D"/>
+    <path d="M1080 235V190" fill="none"/><path d="M1080 192L1122 206L1080 221Z" fill="#CE4676"/>
+  </g>
+  <!-- calendar character -->
+  <g stroke="#3A4B47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M85 430V466M145 430V466" fill="none"/>
+    <path d="M190 330Q222 310 226 268" fill="none"/><path d="M40 345Q18 370 26 396" fill="none"/>
+    <rect x="40" y="255" width="150" height="178" rx="18" fill="#FFFFFF"/>
+    <path d="M40 305V273Q40 255 58 255H172Q190 255 190 273V305Z" fill="#CE4676"/>
+    <path d="M80 240V270M150 240V270" fill="none" stroke-width="9"/>
+    <circle cx="90" cy="345" r="5" fill="#3A4B47"/><circle cx="140" cy="345" r="5" fill="#3A4B47"/>
+    <path d="M98 366Q115 382 132 366" fill="none"/>
+  </g>
+  <g fill="#91A3B0"><rect x="62" y="398" width="20" height="16" rx="3"/><rect x="92" y="398" width="20" height="16" rx="3"/><rect x="122" y="398" width="20" height="16" rx="3" fill="#F38400"/><rect x="152" y="398" width="20" height="16" rx="3"/></g>
+  <!-- running paper -->
+  <g transform="rotate(7 320 330)" stroke="#3A4B47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 432Q290 470 252 474" fill="none"/><path d="M345 432Q382 452 372 494" fill="none"/>
+    <path d="M254 456L236 490Q226 500 220 488L238 454Z" fill="#CC3333"/>
+    <path d="M358 492H394Q412 494 408 510H358Z" fill="#CC3333"/>
+    <path d="M250 330Q212 342 222 378" fill="none"/><path d="M392 325Q428 340 440 308" fill="none"/>
+    <path d="M250 225H358L392 259V432H250Z" fill="#FFFFFF"/><path d="M358 225V259H392Z" fill="#BCD4E6"/>
+    <circle cx="302" cy="298" r="6" fill="#3A4B47"/><circle cx="352" cy="298" r="6" fill="#3A4B47"/>
+    <path d="M288 284L306 277M348 277L366 284" fill="none" stroke-width="5"/>
+    <ellipse cx="328" cy="324" rx="11" ry="9" fill="#882D17" stroke-width="4"/>
+    <path d="M276 360H366M276 382H366M276 404H336" stroke="#91A3B0" fill="none"/>
+  </g>
+  <path d="M432 212q13 20 0 30q-14-10 0-30Z" fill="#0067A5" stroke="#3A4B47" stroke-width="3"/>
+  <!-- alarm clock -->
+  <g stroke="#3A4B47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M735 452L722 468M807 452L820 468" fill="none"/>
+    <path d="M722 366Q718 340 746 342ZM820 366Q824 340 796 342Z" fill="#D99058"/>
+    <circle cx="771" cy="408" r="54" fill="#FFFFFF"/>
+    <path d="M771 372V388M771 408L771 384M771 408L790 396" fill="none"/>
+    <circle cx="752" cy="416" r="4" fill="#3A4B47"/><circle cx="790" cy="416" r="4" fill="#3A4B47"/>
+    <path d="M758 434Q771 426 784 434" fill="none" stroke-width="5"/>
+    <path d="M700 358L686 346M694 384L676 380M842 358L856 346M848 384L866 380" fill="none" stroke="#CC3333"/>
+  </g>
+</svg>

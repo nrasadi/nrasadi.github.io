@@ -677,7 +677,9 @@ function parseConferenceDateRange(text) {
     }
   }
 
-  return null;
+  // Events that take a single day, e.g. "February 23, 2027".
+  const day = parseDateText(trimmed);
+  return day ? { start: day, end: day } : null;
 }
 
 function getConferenceTimeline(row) {
@@ -756,7 +758,7 @@ function getConferenceTimeline(row) {
     addSegment("conferenceStart", "Notification to Conference", notification || timelineAnchor, conferenceStart, segmentColors[3]);
   }
 
-  if (conferenceEnd && (!conferenceStart || conferenceEnd.getTime() !== conferenceStart.getTime())) {
+  if (conferenceEnd) {
     addSegment("conferenceEnd", "Conference", conferenceStart, conferenceEnd, segmentColors[4]);
   }
 

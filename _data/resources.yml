@@ -90,6 +90,7 @@
         - { type: app, url: "/resources/paper_deadline_tracker", label: "Open the tracker" }
         - { type: example, url: "/resources/paper_deadline_tracker?example", label: "Open with example data" }
         - { type: data, url: "/resources/paper_deadline_tracker/example.csv", label: "Example CSV" }
+        - { type: paper, url: "/ml_systems/Paper-Deadline-Tracker-for-Conference-Submissions", label: "Article" }
     - name: Thesis Evaluation Sheet
       tag: Teaching
       desc: "Grade a BSc or MSc thesis on weighted criteria."
