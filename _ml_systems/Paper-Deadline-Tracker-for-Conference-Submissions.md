@@ -1,6 +1,6 @@
 ---
 title: "Paper Deadline Tracker: Plan Your Conference Submissions"
-description: "A free tracker for paper deadlines in your browser. It shows each submission on a timeline, from the abstract to the conference, without an account."
+description: "A free web page for planning conference submissions. It draws abstract deadlines, paper deadlines, notifications and conference dates as a timeline."
 date: 2026-12-28
 categories:
   - Tool
@@ -11,36 +11,32 @@ photo:
 visible: true
 ---
 
-A conference paper comes with at least four dates. There is one for the abstract, one for the paper, one for the decision, and one for the conference itself. Many systems and security venues also have two or more submission cycles per year. With two or three papers in progress, this quickly becomes a dozen dates spread over call-for-papers pages, a spreadsheet, and somebody's memory.
+Most computer science conferences ask for an abstract about a week before the full paper, and the decision comes two to four months later. Systems and security conferences often have two or more submission cycles per year, and in general a paper cannot be under review at two of them at the same time. Because of this rule, the decision date of one conference matters for the submission deadline of the next one.
 
-Public lists such as [CCF Deadlines](https://ccfddl.com/) are good at telling us when a venue closes. They cannot know which paper we want to send there, how far the draft is, or where it goes next if it is rejected. I made a small tracker for this second part, and it is free to use.
+There are good public lists of deadlines, such as [CCF Deadlines](https://ccfddl.com/), but they do not know about our own papers. For those, people usually keep a spreadsheet, and it is hard to see in a spreadsheet which dates overlap. I made a small web page that draws the same table as a timeline.
 
-[Open the Paper Deadline Tracker](/resources/paper_deadline_tracker), or start with the [example data](/resources/paper_deadline_tracker?example)
+[Paper Deadline Tracker](/resources/paper_deadline_tracker), also available with [example data](/resources/paper_deadline_tracker?example)
 {: .download}
-
-## Why a timeline helps
-
-A list sorted by deadline answers the question "what is due next?". Planning needs a different view, since the decision of one venue often determines whether we can still make the deadline of another. Most venues do not accept a paper that is under review elsewhere.
-
-The 2026/27 season is a good example. NSDI sent its fall decisions on December 8, and the abstract deadline of the first CCS cycle is January 11. A rejected NSDI paper therefore has almost five weeks for a revision. EuroSys sends its fall decisions on January 29. By then, the abstract deadlines of both CCS (January 11) and ICML (January 14) have passed, and the second CCS cycle in April is the next chance among these venues. It is better to know this in September than to find out in January.
-
-In the tracker, each submission is one bar. Orange runs until the abstract, purple until the paper, teal until the decision, and gray until the conference, shown in blue. Overlaps like the ones above are then easy to spot.
 
 ![Timeline of the deadline tracker with example data. Each conference is a horizontal bar with colored segments for the abstract, the paper, the notification, and the conference.](/statics/photos/posts/deadline-tracker-timeline.png)
 
-## How to use it
+Each row is one submission. The orange part ends at the abstract deadline, the purple part at the paper deadline, and the teal part when the authors are notified. Gray is the time until the conference, and the conference itself is blue.
 
-1. Add a row for each planned submission with its dates, the link to the submission site, a status, and notes. The status goes from planning and writing to submitted, accepted, rejected, or withdrawn.
-2. Set how early you want a warning. By default, a deadline is marked as soon at 21 days and as critical at 7 days.
-3. Save the table as a CSV file. You can open it again later, edit it in a spreadsheet, or keep it in the shared folder of a project.
-4. Export the dates to your calendar, or download the plan as an image for the next group meeting.
+## An example from this season
 
-You enter the dates by hand, so check them on the official page of the venue. It takes a few minutes per season, and deadlines do move.
+Suppose we submitted a paper to the fall deadline of EuroSys 2027. The authors are notified on January 29. If the paper is rejected, it is already too late for ICML and for the first cycle of CCS, since their abstracts are due on January 14 and January 11. The second cycle of CCS, with abstracts due on April 12, is still possible. For a paper at NSDI the situation is different, because the notification was on December 8 and there are almost five weeks left until the first CCS deadline.
 
-## Where the data goes
+All of these dates are public when we choose where to submit, so we can look at the fallback options at that point.
 
-The plan stays on your device. The tracker keeps a copy in the storage of your browser and does not send your entries to a server. A list of unpublished papers and their rejections is quite private, and I would not want to upload mine either.
+## Using the tracker
 
-This has two consequences. If you clear the browser data, the copy is gone, so save the CSV file. The calendar export also contains your notes, and you may want to remove them before you share that file.
+For each submission you fill in the dates, the location, the submission link, a status (for example writing, submitted or rejected) and your notes. Deadlines that are less than three weeks away are highlighted, and those within one week get a stronger color. Both limits can be changed. The table can be saved as a CSV file, exported to Google Calendar, Outlook and other calendars, or downloaded as an image together with the timeline.
 
-The tracker is one of several [free tools](/resources) on this website, next to grading sheets for theses and posters. If a date in the example is wrong or something is missing for your field, please tell me through the contact form in the menu.
+A few notes:
+
+- The dates have to be typed in by hand. Please take them from the website of the conference and check them again later, as deadlines are sometimes extended.
+- There is no account and your entries are not uploaded. They are stored in your browser, which also means that they disappear if you clear the browser data, unless you have saved the CSV file.
+- The calendar file includes your notes. Remove them first if you want to share it with others.
+- The dates in the example come from real conferences, but the papers, notes and statuses are made up.
+
+If you find a mistake or miss a feature, you can reach me through the contact form in the menu. There are also grading sheets for theses and posters on the [resources page](/resources).
