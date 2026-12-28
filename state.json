@@ -24,6 +24,11 @@
    "fresh": false,
    "telegram": 10
   },
+  "article:CoNEXT23-Rising-Star-Keynote-Application-Centric-Networking": {
+   "at": "2026-12-28",
+   "fresh": false,
+   "telegram": 19
+  },
   "article:HYPA-Hybrid-Kubernetes-Pod-Autoscaling": {
    "at": "2026-12-26",
    "fresh": false,
@@ -60,7 +65,6 @@
   }
  },
  "queue": [
-  "article:CoNEXT23-Rising-Star-Keynote-Application-Centric-Networking",
   "article:Gossip-Learning-on-Microcontrollers",
   "article:FullPack-Sub-Byte-Quantized-Inference-on-CPUs",
   "article:ICLR2024-Stats-and-Papers",
