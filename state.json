@@ -29,6 +29,11 @@
    "fresh": false,
    "telegram": 19
   },
+  "article:Gossip-Learning-on-Microcontrollers": {
+   "at": "2026-12-29",
+   "fresh": false,
+   "telegram": 20
+  },
   "article:HYPA-Hybrid-Kubernetes-Pod-Autoscaling": {
    "at": "2026-12-26",
    "fresh": false,
@@ -65,7 +70,6 @@
   }
  },
  "queue": [
-  "article:Gossip-Learning-on-Microcontrollers",
   "article:FullPack-Sub-Byte-Quantized-Inference-on-CPUs",
   "article:ICLR2024-Stats-and-Papers",
   "article:Data-Driven-Network-Digital-Twins-for-Kubernetes",
