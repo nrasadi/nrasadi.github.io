@@ -29,6 +29,11 @@
    "fresh": false,
    "telegram": 19
   },
+  "article:FullPack-Sub-Byte-Quantized-Inference-on-CPUs": {
+   "at": "2026-12-30",
+   "fresh": false,
+   "telegram": 22
+  },
   "article:Gossip-Learning-on-Microcontrollers": {
    "at": "2026-12-29",
    "fresh": false,
@@ -75,7 +80,6 @@
   }
  },
  "queue": [
-  "article:FullPack-Sub-Byte-Quantized-Inference-on-CPUs",
   "article:ICLR2024-Stats-and-Papers",
   "article:Data-Driven-Network-Digital-Twins-for-Kubernetes",
   "article:Beyond-Layers-Container-Registries-for-Files",
