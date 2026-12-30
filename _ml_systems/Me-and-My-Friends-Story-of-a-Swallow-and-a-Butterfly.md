@@ -1,6 +1,6 @@
 ---
 title: "Closing Year 2026: Me and My Friend’s Story of a Swallow and a Butterfly"
-description: "A short story about a friend who walks into the winter woods and overhears a swallow and a butterfly talking about a burned grove, endurance, and the hope of spring."
+description: "A short story about a friend who walks into the winter woods and overhears a swallow and a butterfly talking about a burned forest, endurance, and the hope of spring."
 social_text: |
   A friend of mine, who has been under heavy deadline pressure lately, told me he walked into the woods this week to chill out a bit and overheard a swallow and a butterfly having a serious conversation in the middle of winter.
 
@@ -57,40 +57,40 @@ You see more light and shadow at once, and you accept others, with all their fla
 The butterfly gave a soft flutter of its wings. “What a lovely serenity; yet I also hear the warmth of a steady fire and an unwavering pulse beating in your voice.”
 
 The swallow lifted its head, fixed a resolute gaze on the far horizon, and said, “You heard right.
-This very year, even as we were learning that wider vision, a heavy fire fell upon our ancient grove, that timeworn forest from whose soil our roots still drink.
-On one side, greedy termites and weasels within the grove have for years been gnawing at the trunks, both in secret and in plain sight, plundering the timber of our own forest to hollow it out from within.
+This very year, even as we were learning that wider vision, a heavy fire fell upon our ancient forest, that timeworn land from whose soil our roots still drink.
+On one side, greedy termites and weasels within the forest have for years been gnawing at the trunks, both in secret and in plain sight, plundering the timber of our own forest to hollow it out from within.
 On the other side, this year a pack of vile and ferocious predators charged the edge of the woods by night, bent on reducing its greenery to ash.
 
-“You know, I have flown far and seen enough groves. Every grove in the world has its beauty, and most of their creatures are, like us, pure of heart, wishing for nothing more than gentle sunlight and a safe nest.
+“You know, I have flown far and seen enough forests. Every forest in the world has its beauty, and most of their creatures are, like us, pure of heart, wishing for nothing more than gentle sunlight and a safe nest.
 
 “What kindled this fire of endurance within us is that pack of wolves in sheep’s clothing and vultures disguised as doves, who appear virtuous from afar, yet in the darkness of their hearts fell upon the trees with claws of flame.
 
-“In that lawless midnight raid, countless tulips were torn apart before they could even lift their heads to the sky; each one was a whole world of color and hope, scattered petal by petal onto the earth beneath the hooves and claws of those predators, yet their names and colors remained etched in the soil of the grove.
+“In that lawless midnight raid, countless tulips were torn apart before they could even lift their heads to the sky; each one was a whole world of color and hope, scattered petal by petal onto the earth beneath the hooves and claws of those predators, yet their names and colors remained etched in the soil of the forest.
 
-“Had it not been for the courage of the noble lions and leopards, and the awakening and vigilance of the creatures within the grove who stood their ground and never once closed their eyes so the forest might endure, perhaps no trace of all that green would remain today. Even so, how many meadows have been trampled.
+“Had it not been for the courage of the noble lions and leopards, and the awakening and vigilance of the creatures within the forest who stood their ground and never once closed their eyes so the forest might endure, perhaps no trace of all that green would remain today. Even so, how many meadows have been trampled.
 
-“Even now, those predators in sheep’s clothing trample every ancient law of field and sky. They have blocked the headwaters of the streams with stones and mud, raising such a suffocating wall of smoke and drought around the grove that water, seed, and a free breeze can scarcely reach the innocent nests.”
+“Even now, those predators in sheep’s clothing trample every ancient law of field and sky. They have blocked the headwaters of the streams with stones and mud, raising such a suffocating wall of smoke and drought around the forest that water, seed, and a free breeze can scarcely reach the innocent nests.”
 
 My friend said that right at that moment, his foot, numb from the winter cold, shifted slightly on its own and made the dry leaves rustle underneath.
 His heart sank, and he held his breath so the pair would not fly away.
 The swallow only turned its head for a second, looked calmly toward the tree as if it knew him, and without any fear, turned back to the butterfly.
 
-The butterfly murmured, “Yet you are leagues away from that grove...”
+The butterfly murmured, “Yet you are leagues away from that forest...”
 
-The swallow answered firmly, “Many believe just that, thinking that if you glide through a peaceful sky and rest on a safe branch, your bond with the grove is broken. They do not know that the smoke of these nights recognizes no borders, and that the tremor of the roots travels underground to strike right inside our chests. Even so, what keeps my spirit brimming with strength and hope is this: rising straight out of those warm ashes and scorched stones are flowers that split solid stone, young shoots that refuse to break and strive with all their might to stand and bloom.”
+The swallow answered firmly, “Many believe just that, thinking that if you glide through a peaceful sky and rest on a safe branch, your bond with the forest is broken. They do not know that the smoke of these nights recognizes no borders, and that the tremor of the roots travels underground to strike right inside our chests. Even so, what keeps my spirit brimming with strength and hope is this: rising straight out of those warm ashes and scorched stones are flowers that split solid stone, young shoots that refuse to break and strive with all their might to stand and bloom.”
 
 The butterfly asked, “How did you hold your ground?”
 
 A gleam of resolve lit the swallow’s eyes. “As for myself, I do not know; I would not call it that.
 They, however, truly rewrote the meaning of endurance.
 In the thick of those nights of smoke and turmoil, there were months when I did not close my eyes until dawn, sleeping only a brief while across an entire day and night.
-One eye stayed fixed on the sky above the ancient grove, and the other on weaving a melody I had long nurtured in my mind.
-Strangely enough, right out of those sleepless nights, precious achievements were born. Together with songmates from other groves, I crafted a collective flight formation and presented it at the most renowned council of Simurghs, a place whose heights no bird from my woodland had ever reached before.
+One eye stayed fixed on the sky above the ancient forest, and the other on weaving a melody I had long nurtured in my mind.
+Strangely enough, right out of those sleepless nights, precious achievements were born. Together with songmates from other forests, I crafted a collective flight formation and presented it at the most renowned council of Simurghs, a place whose heights no bird from my woodland had ever reached before.
 
 “You know, inside us burns a fire of feeling it is not yet enough.
 Not out of discouragement, but because we know our work is not finished.
 
-“We tell ourselves that your song truly bears fruit only when your ancient grove stands proud and at ease, and your companions behind that narrow barrier can breathe freely.
+“We tell ourselves that your song truly bears fruit only when your ancient forest stands proud and at ease, and your companions behind that narrow barrier can breathe freely.
 So we must sing louder, beat our wings more steadily, and take one step further.”
 
 The butterfly nodded. “And I know the double standards of these times have set a hard test before us as well.”
@@ -98,10 +98,10 @@ The butterfly nodded. “And I know the double standards of these times have set
 The swallow said, “Yes. Those same false doves, no matter how proudly they display their white plumage in the mirror of clear ponds and sing hymns of compassion and justice, know full well whose roots are poisoned by this manmade drought.
 Its target is not the bloated termites in high burrows, but the nests of defenseless sparrows and gazelles.
 
-“Things have gone so far that they have even barred the passage of shared song, rolling stones across the gate of learning the tongue of other skies, so that no fledgling from that grove can obtain the key to converse with birds of distant plains.
+“Things have gone so far that they have even barred the passage of shared song, rolling stones across the gate of learning the tongue of other skies, so that no fledgling from that forest can obtain the key to converse with birds of distant plains.
 A sweeping confinement, reaching so far that it seeks to bind the very wings of words.
 
-“How paradoxical that at the very same moment, distinguished, finest birds risen from our grove are building the sturdiest nests in the grandest woodlands of the world, keeping the lamps of those lands aglow through the craft of their wings and beaks, while the keepers of those very woodlands bolt the simplest doorway of shared song against their nestmates.
+“How paradoxical that at the very same moment, distinguished, finest birds risen from our forest are building the sturdiest nests in the grandest woodlands of the world, keeping the lamps of those lands aglow through the craft of their wings and beaks, while the keepers of those very woodlands bolt the simplest doorway of shared song against their nestmates.
 
 “Yet no matter how many gates they lock, a bird that knows the art of flight will always find its way to the sky.”
 
@@ -118,7 +118,7 @@ It spread its wings and replied in a clear, hopeful voice, “Your words are tru
 The roots are alive deep in the earth, and the sky is wider than any wall.
 We neither sit back in defeat nor surrender our hope to the wind; we stand with all our strength and press forward toward victory and brighter days.
 
-“A day will come when the spring breeze sweeps the smoke from above the grove, the dammed streams rush back to the sea, the passage of shared song opens once more, and the tulips rise in calm and peace.
+“A day will come when the spring breeze sweeps the smoke from above the forest, the dammed streams rush back to the sea, the passage of shared song opens once more, and the tulips rise in calm and peace.
 
 “Until our true spring arrives, we will fly with steadier hearts and stronger wings.”
 
