@@ -1,0 +1,53 @@
+{%- comment -%}
+  Ranks posts and papers by closeness to the current page. Sets `related_posts` and `related_pubs`.
+  Parameters: slug (the paper of this page, may be empty), tags, topic.
+  Score: 2 per shared tag, 3 for a paper on the same topic. Ties go to the newest.
+  A paper has the tags of its article. Never call `where` with an empty value:
+  the Jekyll version on GitHub Pages then matches every item.
+{%- endcomment -%}
+{%- assign rr_slug = include.slug | default: "" -%}
+{%- assign rr_topic = include.topic | default: "" -%}
+{%- assign rr_posts = site.ml_systems | where_exp: "p", "p.visible != false" | sort: "date" | reverse -%}
+{%- assign rr_papers = site.publications | where_exp: "p", "p.visible != false" | sort: "date" | reverse -%}
+
+{%- assign rr_keys = "" | split: "" -%}
+{%- for p in rr_posts -%}
+  {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+  {%- assign rr_score = 0 -%}
+  {%- for t in include.tags -%}{%- if p.tags contains t -%}{%- assign rr_score = rr_score | plus: 2 -%}{%- endif -%}{%- endfor -%}
+  {%- if rr_topic != "" and p.paper_slug -%}
+    {%- assign rr_p = rr_papers | where: "slug", p.paper_slug | first -%}
+    {%- if rr_p.topic == rr_topic -%}{%- assign rr_score = rr_score | plus: 3 -%}{%- endif -%}
+  {%- endif -%}
+  {%- if rr_score > 0 -%}
+    {%- assign rr_key = rr_score | times: 1000 | plus: 999 | minus: forloop.index0 -%}
+    {%- assign rr_keys = rr_keys | push: rr_key -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign rr_keys = rr_keys | sort | reverse -%}
+{%- assign related_posts = "" | split: "" -%}
+{%- for k in rr_keys -%}
+  {%- assign rr_mod = k | modulo: 1000 -%}{%- assign rr_i = 999 | minus: rr_mod -%}
+  {%- assign related_posts = related_posts | push: rr_posts[rr_i] -%}
+{%- endfor -%}
+
+{%- assign rr_keys = "" | split: "" -%}
+{%- if rr_slug != "" -%}
+{%- for p in rr_papers -%}
+  {%- if p.slug == rr_slug -%}{%- continue -%}{%- endif -%}
+  {%- assign rr_score = 0 -%}
+  {%- if p.topic == rr_topic -%}{%- assign rr_score = 3 -%}{%- endif -%}
+  {%- assign rr_a = rr_posts | where: "paper_slug", p.slug | first -%}
+  {%- for t in include.tags -%}{%- if rr_a.tags contains t -%}{%- assign rr_score = rr_score | plus: 2 -%}{%- endif -%}{%- endfor -%}
+  {%- if rr_score > 0 -%}
+    {%- assign rr_key = rr_score | times: 1000 | plus: 999 | minus: forloop.index0 -%}
+    {%- assign rr_keys = rr_keys | push: rr_key -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- assign rr_keys = rr_keys | sort | reverse -%}
+{%- assign related_pubs = "" | split: "" -%}
+{%- for k in rr_keys -%}
+  {%- assign rr_mod = k | modulo: 1000 -%}{%- assign rr_i = 999 | minus: rr_mod -%}
+  {%- assign related_pubs = related_pubs | push: rr_papers[rr_i] -%}
+{%- endfor -%}

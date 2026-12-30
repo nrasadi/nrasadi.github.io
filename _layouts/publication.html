@@ -99,16 +99,14 @@ layout: default
   </section>
   {% endif %}
 
-  {%- assign related = "" | split: "" -%}
-  {%- for p in site.publications -%}
-    {%- if p.url != page.url and p.visible != false and p.topic == page.topic -%}{%- assign related = related | push: p -%}{%- endif -%}
-  {%- endfor -%}
-  {% if related.size > 0 %}
+  {%- assign own_post = site.ml_systems | where: "paper_slug", page.slug | first -%}
+  {%- if own_post == nil and page.cite_also -%}{%- assign own_post = site.ml_systems | where: "paper_slug", page.cite_also | first -%}{%- endif -%}
+  {%- include related-rank.html slug=page.slug tags=own_post.tags topic=page.topic -%}
+  {% if related_pubs.size > 0 %}
   <section class="paper-section">
     <h2 id="related">Related papers</h2>
     <ul>
-      {% assign related = related | sort: "date" | reverse %}
-      {% for p in related limit: 4 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="venue" style="font-size:.85em;">({{ p.place | default: "preprint" }}, {{ p.date | date: "%Y" }})</span></li>{% endfor %}
+      {% for p in related_pubs limit: 4 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="venue" style="font-size:.85em;">({{ p.place | default: "preprint" }}, {{ p.date | date: "%Y" }})</span></li>{% endfor %}
     </ul>
   </section>
   {% endif %}
