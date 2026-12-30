@@ -43,6 +43,11 @@
    "at": "2026-12-21",
    "telegram": 6
   },
+  "article:Me-and-My-Friends-Story-of-a-Swallow-and-a-Butterfly": {
+   "at": "2026-12-30",
+   "fresh": true,
+   "telegram": 21
+  },
   "article:Me-and-My-Friends-Troubled-Dreams": {
    "at": "2026-12-24",
    "fresh": true,
@@ -111,6 +116,7 @@
   "article:ICLR2024-Stats-and-Papers",
   "article:Kapetanios-Kubernetes-Digital-Twin",
   "article:Making-Model-Variants-Diverse-for-Edge-Ensembles",
+  "article:Me-and-My-Friends-Story-of-a-Swallow-and-a-Butterfly",
   "article:Me-and-My-Friends-Troubled-Dreams",
   "article:MitraFSnap-In-Place-Container-Updates",
   "article:Non-Cryptocurrency-Blockchain-for-the-Internet-of-Everything",
