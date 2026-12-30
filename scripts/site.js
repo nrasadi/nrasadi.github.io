@@ -138,4 +138,13 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (a) newTab(a);
   }, true);
+
+  /* The basketball in the hobbies list opens a theatre. Nothing is loaded before someone reaches for it. */
+  var filmBall = document.querySelector('.film-ball');
+  if (filmBall) {
+    var theatre = function () { return import('/scripts/theatre.js?v=1'); };
+    ['pointerenter', 'touchstart', 'focus'].forEach(function (e) { filmBall.addEventListener(e, function () { theatre().catch(function () {}); }, { once: true, passive: true }); });
+    filmBall.addEventListener('click', function () { theatre().then(function (t) { t.open(filmBall); }); });
+    if (location.hash === '#basketball') theatre().then(function (t) { t.open(filmBall, true); });
+  }
 })();

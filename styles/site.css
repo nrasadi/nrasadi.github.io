@@ -258,3 +258,13 @@ i.fa-google-scholar:hover { color: #4285f4 !important; }
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
 }
 [lang="fa"] { font-family: "Vazirmatn", "Raleway", sans-serif; }
+
+/* The basketball in the hobbies list opens a theatre */
+.hobby li.with-film::before { content: none; }
+.film-ball { all: unset; cursor: pointer; padding: 12px; margin: -12px calc(.5em - 12px) -12px -12px; }   /* a finger needs about 44 pixels */
+.film-ball span { display: inline-block; }
+.film-ball:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .film-ball:hover span { animation: film-ball .5s cubic-bezier(.3, .6, .5, 1) infinite alternate; }
+  @keyframes film-ball { to { transform: translateY(-7px) rotate(35deg); } }
+}

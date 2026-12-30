@@ -3,7 +3,8 @@
   <h3>{{hobbies.title}}</h3>
   <ul class="hobby">
   {% for hobby in hobbies.items %}
-    <li data-emoji={% if hobby.icon %}"{{hobby.icon}}"{% else %}"🌟"{% endif %}>
+    <li {% if hobby.film %}class="with-film"{% else %}data-emoji={% if hobby.icon %}"{{hobby.icon}}"{% else %}"🌟"{% endif %}{% endif %}>
+      {% if hobby.film %}<button type="button" class="film-ball" data-film="{{ hobby.film }}" aria-label="Play a film about basketball"><span>{{ hobby.icon }}</span></button>{%- endif -%}
       {% if hobby.link %} <a href="{{hobby.link}}" style="decoration:none;">{{hobby.name}}</a>
       {% else %}{{hobby.name}}{% endif %}
     </li>

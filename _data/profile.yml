@@ -69,6 +69,7 @@ hobbies:
     - name: Watching and playing Basketball, NBA in particular
       icon: 🏀
       link:
+      film: https://basketball.asadi.io/film/film.m3u8   # a click on the ball opens the theatre (scripts/theatre.js)
     - name: Reading books and poetries
       icon: 📚
       link:
