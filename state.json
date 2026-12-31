@@ -44,6 +44,11 @@
    "fresh": false,
    "telegram": 16
   },
+  "article:ICLR2024-Stats-and-Papers": {
+   "at": "2026-12-31",
+   "fresh": false,
+   "telegram": 23
+  },
   "article:Kapetanios-Kubernetes-Digital-Twin": {
    "at": "2026-12-21",
    "telegram": 6
@@ -80,7 +85,6 @@
   }
  },
  "queue": [
-  "article:ICLR2024-Stats-and-Papers",
   "article:Data-Driven-Network-Digital-Twins-for-Kubernetes",
   "article:Beyond-Layers-Container-Registries-for-Files",
   "article:Centralized-or-Decentralized-Digital-Twins-for-Kubernetes",
