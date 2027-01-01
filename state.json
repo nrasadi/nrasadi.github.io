@@ -29,6 +29,11 @@
    "fresh": false,
    "telegram": 19
   },
+  "article:Data-Driven-Network-Digital-Twins-for-Kubernetes": {
+   "at": "2027-01-01",
+   "fresh": false,
+   "telegram": 24
+  },
   "article:FullPack-Sub-Byte-Quantized-Inference-on-CPUs": {
    "at": "2026-12-30",
    "fresh": false,
@@ -85,7 +90,6 @@
   }
  },
  "queue": [
-  "article:Data-Driven-Network-Digital-Twins-for-Kubernetes",
   "article:Beyond-Layers-Container-Registries-for-Files",
   "article:Centralized-or-Decentralized-Digital-Twins-for-Kubernetes",
   "article:2DFS-On-Demand-Container-Partitioning-for-ML",
